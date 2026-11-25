@@ -17,20 +17,50 @@
     {
       "id": "monte-troodeloeh",
       "name": "Monte Troodelöh",
-      "summary": "Der höchste geografische Punkt Kölns liegt im Wald. Eine große Findlingsmarkierung und ein Gipfelbuch kennzeichnen die sanfte Erhebung.",
-      "imageNote": "Kein geprüftes Foto vorhanden",
-      "status": "Quelle angegeben",
-      "source": "Stadt Köln – Informationen zum Königsforst",
-      "sourceUrl": "https://www.stadt-koeln.de/artikel/71314/index.html"
+      "category": "Hügel",
+      "image": "assets/Bilder/Monte-troodelöh.jpeg",
+      "imageAlt": "Der Stein mit Bronzetafel am Monte Troodelöh und eine überdachte Sitzbank im Wald.",
+      "summary": "Mit 118,04 Metern ist der Monte Troodelöh Kölns höchste Erhebung. Ein Findling mit Bronzetafel markiert den Gipfel im Wald."
     },
     {
       "id": "wildgehege-brueck",
       "name": "Wildgehege Brück",
-      "summary": "Ein genanntes Ausflugsziel in der Brücker Hardt. Aktuelle Angaben zu Tierarten und Zugang bitte vor dem Besuch prüfen.",
-      "imageNote": "Kein geprüftes Foto vorhanden",
-      "status": "Zu prüfen",
-      "source": "Wahner Heide & Königsforst",
-      "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
+      "category": "Tierpark",
+      "image": "assets/Bilder/Wildgehege-3.jpg",
+      "imageAlt": "Ein Wildschwein sucht im Unterholz nach Nahrung.",
+      "summary": "Das Wildgehege liegt am Rand des Königsforsts und ist ein bekanntes Ausflugsziel. Aktuelle Angaben zu Tierarten und Zugang bitte vor dem Besuch prüfen."
+    },
+    {
+      "id": "matschloch",
+      "name": "Matschloch",
+      "category": "Naturspielplatz",
+      "image": "assets/Bilder/Matschloch-2.webp",
+      "imageAlt": "Flache Bachstelle im Matschloch mit kleiner Holzbrücke und Ästen im Wasser.",
+      "summary": "Am Selbach liegt eine flache Bach- und Uferstelle mit Sand, Kieseln und Totholz. Sie eignet sich als Etappenziel für Familien; der Wasserstand kann variieren."
+    },
+    {
+      "id": "wassertretstelle-giesbach",
+      "name": "Wassertretstelle",
+      "category": "Gewässer",
+      "image": "assets/Bilder/Wassertretstelle.webp",
+      "imageAlt": "Wassertretbecken am Giesbach im Wald.",
+      "summary": "Die Wassertretstelle am Giesbach wird als Ziel auf Wander- und Radtouren genannt. Zustand und Verfügbarkeit sind nicht bestätigt."
+    },
+    {
+      "id": "rather-weiher",
+      "name": "Rather Weiher",
+      "category": "Gewässer",
+      "image": "assets/Bilder/See.JPG",
+      "imageAlt": "Der Rather Weiher im Herbst, umgeben von Bäumen.",
+      "summary": "Der Weiher liegt im westlichen Königsforst nahe Rath/Heumar. Ein kleiner Rundweg, Bänke und eine überdachte Schutzhütte liegen am Ufer."
+    },
+    {
+      "id": "forsthaus-steinhaus",
+      "name": "Forsthaus Steinhaus",
+      "category": "Waldinformation",
+      "image": "assets/Bilder/Vespa-2.jpeg",
+      "imageAlt": "Luftaufnahme des Forsthauses Steinhaus inmitten des Waldes.",
+      "summary": "Das historische Forsthaus am Nordostrand ist ein Besucherportal zum Naturraum Königsforst und Wahner Heide sowie ein möglicher Startpunkt für Wanderungen."
     }
   ],
   "visit": [

@@ -11,25 +11,6 @@ function element(tag, className, text) {
 	return node;
 }
 
-function addStatus(parent, label) {
-	parent.append(element("p", "status", label));
-}
-
-function addSource(parent, label, url) {
-	const source = element("p", "source");
-	source.append(document.createTextNode("Quelle: "));
-	if (url) {
-		const link = element("a", "", label);
-		link.href = url;
-		link.target = "_blank";
-		link.rel = "noopener noreferrer";
-		source.append(link);
-	} else {
-		source.append(document.createTextNode(label));
-	}
-	parent.append(source);
-}
-
 function renderFeatured(items) {
 	if (!Array.isArray(items) || items.length === 0) {
 		throw new Error("Die Liste der vorgestellten Ziele ist leer oder ungültig.");
@@ -37,26 +18,44 @@ function renderFeatured(items) {
 
 	const cards = document.createDocumentFragment();
 	for (const item of items) {
+		if (!item.name || !item.category || !item.summary || !item.image || !item.imageAlt) {
+			throw new Error(`Das Ausflugsziel "${item.name || "unbekannt"}" ist unvollständig.`);
+		}
+
 		const card = element("article", "destination-card");
 		card.setAttribute("role", "listitem");
 
-		const image = element("div", "destination-image image-placeholder");
-		image.setAttribute("role", "img");
-		image.setAttribute("aria-label", `${item.name}: ${item.imageNote}`);
-		image.append(element("span", "", "Fotografie folgt"));
+		const image = element("div", "destination-image");
+		const photo = element("img", "destination-photo");
+		photo.src = item.image;
+		photo.alt = item.imageAlt;
+		image.append(photo);
 
 		const copy = element("div", "destination-copy");
 		copy.append(
-			element("p", "eyebrow", "Vorgestelltes Ziel"),
+			element("p", "eyebrow", item.category),
 			element("h3", "", item.name),
 			element("p", "", item.summary)
 		);
-		if (item.status) addStatus(copy, item.status);
-		if (item.source) addSource(copy, item.source, item.sourceUrl);
+		const showButton = element("button", "destination-show", "Anzeigen");
+		showButton.type = "button";
+		showButton.disabled = true;
+		copy.append(showButton);
 
 		card.append(image, copy);
 		cards.append(card);
 	}
+
+	const moreCard = element("article", "destination-card destination-more-card");
+	moreCard.setAttribute("role", "listitem");
+	moreCard.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
+	const moreContent = element("div", "destination-more-content");
+	moreContent.append(
+		element("span", "destination-more-label", "weitere anschauen"),
+		element("span", "destination-more-arrow", "→")
+	);
+	moreCard.append(moreContent);
+	cards.append(moreCard);
 
 	featuredTrack.replaceChildren(cards);
 	for (const refreshControls of carouselControlRefreshers) refreshControls();
@@ -141,9 +140,44 @@ function initializeMobileMenu() {
 		}
 	});
 
-	window.matchMedia("(min-width: 651px)").addEventListener("change", (event) => {
-		if (event.matches) updateMenu(false);
+	window.addEventListener("resize", () => {
+		if (window.innerWidth > 900) updateMenu(false);
 	});
+}
+
+function initializeEvents() {
+	for (const item of document.querySelectorAll(".event-item")) {
+		const toggle = item.querySelector(".event-summary");
+		if (!toggle) continue;
+
+		let isPinnedOpen = false;
+		let isHovered = false;
+		const updateExpandedState = () => {
+			const isKeyboardFocused = toggle.matches(":focus-visible");
+			const isExpanded = isPinnedOpen || isHovered || isKeyboardFocused;
+			item.classList.toggle("is-expanded", isPinnedOpen);
+			item.classList.toggle("is-hovered", isHovered);
+			item.classList.toggle("is-keyboard-focused", isKeyboardFocused);
+			toggle.setAttribute("aria-expanded", String(isExpanded));
+		};
+
+		toggle.addEventListener("click", () => {
+			isPinnedOpen = !isPinnedOpen;
+			updateExpandedState();
+		});
+		item.addEventListener("pointerenter", (event) => {
+			if (event.pointerType === "touch") return;
+			isHovered = true;
+			updateExpandedState();
+		});
+		item.addEventListener("pointerleave", (event) => {
+			if (event.pointerType === "touch") return;
+			isHovered = false;
+			updateExpandedState();
+		});
+		item.addEventListener("focusin", updateExpandedState);
+		item.addEventListener("focusout", updateExpandedState);
+	}
 }
 
 function initializeImageCarousel() {
@@ -162,18 +196,19 @@ function initializeImageCarousel() {
 	};
 
 	const scrollToCard = (direction) => {
-		const trackLeft = track.getBoundingClientRect().left;
+		const snapStart = track.getBoundingClientRect().left
+			+ Number.parseFloat(window.getComputedStyle(track).scrollPaddingLeft);
 		const currentIndex = cards.reduce((closestIndex, card, index) => {
-			const cardLeft = card.getBoundingClientRect().left - trackLeft + track.scrollLeft;
-			const closestCardLeft = cards[closestIndex].getBoundingClientRect().left - trackLeft + track.scrollLeft;
-			return Math.abs(cardLeft - track.scrollLeft) < Math.abs(closestCardLeft - track.scrollLeft)
+			const cardLeft = card.getBoundingClientRect().left;
+			const closestCardLeft = cards[closestIndex].getBoundingClientRect().left;
+			return Math.abs(cardLeft - snapStart) < Math.abs(closestCardLeft - snapStart)
 				? index
 				: closestIndex;
 		}, 0);
 		const target = cards[currentIndex + direction];
 		if (!target) return;
 
-		const targetLeft = target.getBoundingClientRect().left - trackLeft + track.scrollLeft;
+		const targetLeft = track.scrollLeft + target.getBoundingClientRect().left - snapStart;
 		track.scrollTo({
 			left: targetLeft,
 			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
@@ -204,18 +239,34 @@ function initializeCarousels() {
 			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
 		};
 
-		previous.addEventListener("click", () => {
+		const scroll = (direction) => {
+			const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+			if (track.classList.contains("destination-track")) {
+				const cards = [...track.children];
+				const snapStart = track.getBoundingClientRect().left
+					+ Number.parseFloat(window.getComputedStyle(track).scrollPaddingLeft);
+				const currentIndex = cards.reduce((closestIndex, card, index) => {
+					const distance = Math.abs(card.getBoundingClientRect().left - snapStart);
+					const closestDistance = Math.abs(cards[closestIndex].getBoundingClientRect().left - snapStart);
+					return distance < closestDistance ? index : closestIndex;
+				}, 0);
+				const target = cards[currentIndex + direction];
+				if (!target) return;
+				track.scrollTo({
+					left: track.scrollLeft + target.getBoundingClientRect().left - snapStart,
+					behavior
+				});
+				return;
+			}
+
 			track.scrollBy({
-				left: -track.clientWidth * 0.85,
-				behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+				left: direction * track.clientWidth * 0.85,
+				behavior
 			});
-		});
-		next.addEventListener("click", () => {
-			track.scrollBy({
-				left: track.clientWidth * 0.85,
-				behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-			});
-		});
+		};
+
+		previous.addEventListener("click", () => scroll(-1));
+		next.addEventListener("click", () => scroll(1));
 		track.addEventListener("scroll", updateControls, { passive: true });
 		window.addEventListener("resize", updateControls);
 		updateControls();
@@ -227,7 +278,7 @@ async function loadFeatured() {
 	if (!featuredTrack) return;
 
 	try {
-		const response = await fetch("data/koenigsforst.json");
+		const response = await fetch("data/koenigsforst.json", { cache: "no-cache" });
 		if (!response.ok) {
 			throw new Error(`Ziele konnten nicht geladen werden: HTTP ${response.status}`);
 		}
@@ -241,6 +292,7 @@ async function loadFeatured() {
 
 initializeNoticePanel();
 initializeMobileMenu();
+initializeEvents();
 initializeImageCarousel();
 initializeCarousels();
 loadFeatured();
