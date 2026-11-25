@@ -17,55 +17,65 @@
         <img src="assets/forest-mark.png" alt="">
       </a>
       <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
-      <a class="wordmark" href="index.html" aria-label="Königsforst – Startseite">
-        <img src="assets/wordmark-koenigsforst.png" alt="Königsforst">
-      </a>
-      <nav class="main-nav" aria-label="Hauptnavigation">
-        <span class="nav-upcoming" aria-disabled="true">Routen <span>folgt</span></span>
-        <span class="nav-upcoming" aria-disabled="true">Aktivitäten <span>folgt</span></span>
-        <span class="nav-upcoming" aria-disabled="true">Sehenswertes <span>folgt</span></span>
-        <span class="nav-upcoming" aria-disabled="true">Hinweise <span>folgt</span></span>
+      <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen">
+        <span class="burger-icon" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
+        <span class="nav-upcoming" aria-disabled="true">Routen</span>
+        <span class="nav-upcoming" aria-disabled="true">Aktivitäten</span>
+        <span class="nav-upcoming" aria-disabled="true">Sehenswertes</span>
+        <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
     <section class="hero-stage" aria-labelledby="meldungen-titel">
-      <img class="hero-image" src="assets/hero-koenigsforst.png" alt="Sonnenlicht fällt durch das dichte Blätterdach eines Waldstücks.">
+      <img class="hero-image" src="assets/Bilder/Wald-Frühjahr.JPG" alt="Grüne Baumkronen und kräftige Äste im Frühlingswald.">
       <div class="hero-shade" aria-hidden="true"></div>
-      <aside class="notice-panel">
-        <p class="eyebrow">Gut vorbereitet unterwegs</p>
-        <h1 id="meldungen-titel">Meldungen</h1>
-        <ul class="notice-list">
-          <li>
-            <span class="notice-mark" aria-hidden="true">!</span>
-            <div><h2>Sperrungen</h2><p>Noch nicht bestätigt</p></div>
-          </li>
-          <li>
-            <span class="notice-mark" aria-hidden="true">↗</span>
-            <div><h2>Wegbedingungen</h2><p>Bitte vor Ort beachten</p></div>
-          </li>
-          <li>
-            <span class="notice-mark" aria-hidden="true">i</span>
-            <div><h2>Besuch planen</h2><p>Hinweise werden ergänzt</p></div>
-          </li>
-        </ul>
-        <p class="notice-footnote">Aktuelle Details sind noch nicht bestätigt.</p>
+      <a class="hero-wordmark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/wordmark-koenigsforst.png" alt="Königsforst">
+      </a>
+      <svg class="hero-edge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 104 C106 74 174 72 268 100 C363 129 420 116 510 69 C580 32 631 45 711 86 C793 128 847 123 929 86 C1021 45 1085 57 1165 96 C1264 143 1334 112 1440 78 L1440 160 L0 160 Z"></path>
+      </svg>
+      <aside class="notice-panel" data-notice-panel>
+        <div class="notice-content" id="meldungen-inhalt">
+          <p class="eyebrow">Gut vorbereitet unterwegs</p>
+          <h1 id="meldungen-titel">Meldungen</h1>
+          <ul class="notice-list">
+            <li>
+              <span class="notice-mark" aria-hidden="true">!</span>
+              <div><h2>Sperrungen</h2><p>Noch nicht bestätigt</p></div>
+            </li>
+            <li>
+              <span class="notice-mark" aria-hidden="true">↗</span>
+              <div><h2>Wegbedingungen</h2><p>Bitte vor Ort beachten</p></div>
+            </li>
+            <li>
+              <span class="notice-mark" aria-hidden="true">i</span>
+              <div><h2>Besuch planen</h2><p>Hinweise werden ergänzt</p></div>
+            </li>
+          </ul>
+        </div>
+        <button class="notice-toggle" type="button" data-notice-toggle aria-controls="meldungen-inhalt" aria-expanded="true" aria-label="Meldungen einklappen">
+          <span aria-hidden="true">←</span>
+        </button>
       </aside>
     </section>
 
     <ul class="quick-facts" aria-label="Wissenswertes auf einen Blick">
       <li class="quick-fact">
-        <strong>3</strong>
-        <span>Wegarten: Wandern, Radfahren und Reiten</span>
+        <strong>2519 ha</strong>
+        <span>Fläche</span>
       </li>
       <li class="quick-fact">
-        <strong>118,04 <small>m</small></strong>
-        <span>Monte Troodelöh – höchster Punkt Kölns</span>
+        <strong>50+</strong>
+        <span>Routen</span>
       </li>
       <li class="quick-fact">
-        <strong>1991</strong>
-        <span>Ausweisung als Naturschutzgebiet</span>
+        <strong>30+</strong>
+        <span>Aktivitäten</span>
       </li>
     </ul>
 
@@ -75,28 +85,45 @@
         <h2 id="homepage-titel">Abenteuer im Königsforst</h2>
       </div>
       <div class="intro-copy">
-        <p class="intro-lead">Ein Wald zum Durchatmen, Entdecken und Draußensein.</p>
-        <p>Der Königsforst liegt östlich von Köln und reicht bis in den Rheinisch-Bergischen Kreis. Auf Wegen, an Gewässern und an besonderen Orten lässt sich seine vielfältige Landschaft entdecken.</p>
+        <p>Der Königsforst ist ein rund 2.519 Hektar großes, geschütztes Waldgebiet im Osten Kölns. Er liegt teils auf Kölner Stadtgebiet, teils im Rheinisch-Bergischen Kreis und ist nach der benachbarten Wahner Heide der zweitgrößte Teilbereich des Naturraums Bergische Heideterrasse. Geschlossene Mischwaldbereiche wechseln sich mit Lichtungen und weiteren Offenlandflächen ab; naturnahe Bachläufe prägen die Landschaft. Seit 1991 ist der Königsforst als Naturschutzgebiet ausgewiesen und außerdem als Flora-Fauna-Habitat-Gebiet geschützt. Der Schutz zielt auf den Erhalt und die Weiterentwicklung der Waldlebensgemeinschaften und Biotope sowie auf die Funktion des Waldes als Wasserspeicher für den Grundwasserhaushalt. Zugleich ist der Königsforst ein bedeutendes Naherholungsgebiet mit einem umfangreichen Wegenetz zum Wandern, Radfahren und Reiten. Zu den bekannten Zielen zählen das Wildgehege Brück und der Monte Troodelöh, Kölns höchste Erhebung.</p>
       </div>
+      <figure class="forest-map">
+        <img src="assets/Grafiken/Allgemeine-waldkarte.png" alt="Übersichtskarte des Königsforsts mit der Wahner Heide und dem Wildgehege Brück.">
+      </figure>
     </section>
 
     <section class="photo-story page-width" aria-labelledby="waldmomente-titel">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Ein erster Eindruck</p>
+          <p class="eyebrow">Fotogalerie</p>
           <h2 id="waldmomente-titel">Waldmomente</h2>
         </div>
-        <p class="section-note">Weitere Aufnahmen folgen.</p>
       </div>
-      <div class="photo-grid">
-        <figure class="photo-placeholder photo-placeholder-wide">
-          <div class="placeholder-surface" aria-hidden="true"></div>
-          <figcaption>Fotografie folgt</figcaption>
-        </figure>
-        <figure class="photo-placeholder photo-placeholder-tall">
-          <div class="placeholder-surface" aria-hidden="true"></div>
-          <figcaption>Fotografie folgt</figcaption>
-        </figure>
+      <div class="photo-carousel" data-image-carousel role="group" aria-roledescription="Karussell" aria-label="Waldmomente">
+        <div class="photo-track" data-gallery-track role="list">
+          <figure class="photo-card photo-card-wide" role="listitem">
+            <img src="assets/Bilder/Wald-Frühjahr-2.JPG" alt="Sonnenlicht fällt durch die Bäume auf einen Weg im Wald.">
+            <figcaption>Frühlingswald</figcaption>
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Tafel-web.jpg" alt="Eine Informationstafel in einem hölzernen Unterstand im Wald.">
+            <figcaption>Informationstafel im Wald</figcaption>
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Moos-4-web.jpg" alt="Grünes Moos bedeckt einen Baumstumpf zwischen herabgefallenem Laub.">
+            <figcaption>Moos auf einem Baumstumpf</figcaption>
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Wald-7-web.jpg" alt="Sonnenlicht fällt zwischen Bäumen auf einen umgestürzten Stamm im Wald.">
+            <figcaption>Licht im Wald</figcaption>
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Tipi-Hund-web.jpg" alt="Ein Hund sitzt unter einem selbstgebauten Unterstand aus Ästen.">
+            <figcaption>Unterstand aus Ästen</figcaption>
+          </figure>
+        </div>
+        <button class="gallery-arrow gallery-previous" type="button" data-gallery-prev aria-label="Vorherige Waldmomente" hidden>‹</button>
+        <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Weitere Waldmomente">›</button>
       </div>
     </section>
 
@@ -223,10 +250,10 @@
       <p>Ein digitaler Wegweiser für den Königsforst.</p>
       <nav class="footer-nav" aria-label="Fußnavigation">
         <a href="index.html">Startseite</a>
-        <span aria-disabled="true">Routen <small>folgt</small></span>
-        <span aria-disabled="true">Aktivitäten <small>folgt</small></span>
-        <span aria-disabled="true">Sehenswertes <small>folgt</small></span>
-        <span aria-disabled="true">Hinweise <small>folgt</small></span>
+        <span aria-disabled="true">Routen</span>
+        <span aria-disabled="true">Aktivitäten</span>
+        <span aria-disabled="true">Sehenswertes</span>
+        <span aria-disabled="true">Hinweise</span>
       </nav>
     </div>
   </footer>
