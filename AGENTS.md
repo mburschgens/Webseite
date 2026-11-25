@@ -10,7 +10,9 @@ This file explains HOW to build and maintain this project.
 
 - Use plain HTML, CSS and vanilla JavaScript.
 - No frameworks, build steps or npm packages.
-- Use one `index.html`, one `style.css` and one `app.js`.
+- Use five separate HTML pages: `index.html` (homepage), `routen.html`, `aktivitaeten.html`, `sehenswertes.html` and `hinweise.html`.
+- Use one shared `style.css` and one shared `app.js` for styling and interactions across the pages.
+- Keep the global navigation and footer consistent on every page. Prefer lightweight, static HTML markup so navigation and page content do not depend on JavaScript or a build step.
 - The website must work when hosted on GitHub Pages.
 - Keep the existing project structure unless a change is necessary and has been explained.
 - Do not delete existing files or data without checking whether they are still used.
