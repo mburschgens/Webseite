@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entdecke Wanderwege, Radtouren und Reitwege im Königsforst.">
+  <title>Routen im Königsforst</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
+      <a class="brand-mark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <a class="brand-wordmark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo.png" alt="">
+      </a>
+      <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen">
+        <span class="burger-icon" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
+        <a class="nav-upcoming" href="routen.html" aria-current="page">Routen</a>
+        <span class="nav-upcoming" aria-disabled="true">Aktivitäten</span>
+        <span class="nav-upcoming" aria-disabled="true">Sehenswertes</span>
+        <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" class="routes-page">
+    <header class="routes-heading page-width">
+      <p class="eyebrow">Unterwegs im Wald</p>
+      <h1>Wege durch den Königsforst</h1>
+      <p>Zu Fuß, mit dem Rad oder auf dem Pferd: Finde eine passende Art, den Wald zu entdecken.</p>
+    </header>
+
+    <nav class="route-type-nav page-width" aria-label="Routenarten">
+      <a href="#wandern">Wandern <span aria-hidden="true">↓</span></a>
+      <a href="#radfahren">Radfahren <span aria-hidden="true">↓</span></a>
+      <a href="#reiten">Reiten <span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <figure class="routes-map page-width">
+      <img src="assets/Grafiken/Allgemeine-waldkarte.png" alt="Schematische Flächenübersicht mit den Beschriftungen Königsforst, Wildgehege Brück und Wahner Heide." width="1057" height="897">
+      <figcaption>
+        <strong>Orientierung im Königsforst</strong>
+        <span>Die Übersicht ist schematisch und zeigt keine Routenverläufe oder genaue Lagebeziehungen.</span>
+      </figcaption>
+    </figure>
+
+    <div class="route-map-notice page-width">
+      <span class="route-notice-mark" aria-hidden="true">i</span>
+      <p>Eine verlässliche Lagekarte mit eingezeichneten Wegen liegt noch nicht vor. Bitte nutze die Quellen bei den Routen für aktuelle Wegbeschreibungen.</p>
+    </div>
+
+    <div class="route-directory" data-route-directory>
+      <p class="route-intro page-width">Ob kurze Runde oder längere Tour: Such dir einen Weg aus und plane dein Walderlebnis Schritt für Schritt.</p>
+
+      <section class="route-category page-width" id="wandern" data-route-type="walking" aria-labelledby="wandern-titel">
+        <div class="route-category-heading">
+          <div>
+            <p class="eyebrow">Zu Fuß</p>
+            <h2 id="wandern-titel">Wandern</h2>
+          </div>
+          <label class="route-sort">
+            <span>Sortieren nach</span>
+            <select data-route-sort aria-label="Wanderrouten sortieren">
+              <option value="recommended">Empfehlung</option>
+              <option value="distance-asc">Kürzeste Strecke</option>
+              <option value="distance-desc">Längste Strecke</option>
+              <option value="duration-asc">Kürzeste Dauer</option>
+              <option value="difficulty-asc">Leichteste Schwierigkeit</option>
+            </select>
+          </label>
+        </div>
+        <img class="route-category-image" src="assets/Bilder/Wald-9.jpg" alt="" loading="lazy" width="2048" height="1152">
+        <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
+        <div class="route-track" data-route-track aria-live="polite"></div>
+      </section>
+
+      <section class="route-category page-width" id="radfahren" data-route-type="cycling" aria-labelledby="radfahren-titel">
+        <div class="route-category-heading">
+          <div>
+            <p class="eyebrow">Auf zwei Rädern</p>
+            <h2 id="radfahren-titel">Radfahren</h2>
+          </div>
+          <p class="route-entry-count" data-route-count></p>
+        </div>
+        <img class="route-category-image" src="assets/Bilder/Wald-7-web.jpg" alt="" loading="lazy" width="1800" height="1350">
+        <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
+        <div class="route-track" data-route-track aria-live="polite"></div>
+      </section>
+
+      <section class="route-category page-width" id="reiten" data-route-type="horse" aria-labelledby="reiten-titel">
+        <div class="route-category-heading">
+          <div>
+            <p class="eyebrow">Im Sattel</p>
+            <h2 id="reiten-titel">Reiten</h2>
+          </div>
+          <p class="route-entry-count" data-route-count></p>
+        </div>
+        <img class="route-category-image" src="assets/Bilder/Reitweg.jpg" alt="" loading="lazy" width="1600" height="1200">
+        <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
+        <div class="route-track" data-route-track aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand-area">
+      <a class="footer-brand" href="index.html" aria-label="Königsforst – zurück zum Anfang">
+        <img class="footer-wordmark" src="assets/Grafiken/Logo.png" alt="">
+        <img class="footer-symbol" src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <p class="footer-credit">Ein studentisches Projekt der KISD</p>
+    </div>
+    <div class="footer-main">
+      <div class="footer-columns page-width">
+        <section class="footer-column" aria-labelledby="footer-routen">
+          <h2 id="footer-routen">Routen</h2>
+          <ul>
+            <li>Wandern</li>
+            <li>Radfahren</li>
+            <li>Reiten</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-aktivitaeten">
+          <h2 id="footer-aktivitaeten">Aktivitäten</h2>
+          <ul>
+            <li>Wanderungen</li>
+            <li>Sport</li>
+            <li>Erleben &amp; Entdecken</li>
+            <li>Für Familien</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-sehenswertes">
+          <h2 id="footer-sehenswertes">Sehenswertes</h2>
+          <ul>
+            <li>Hütte</li>
+            <li>Gewässer</li>
+            <li>Naturdenkmal</li>
+            <li>Hügel</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-hinweise">
+          <h2 id="footer-hinweise">Hinweise</h2>
+          <ul>
+            <li>FAQ</li>
+            <li>Flora und Fauna</li>
+            <li>Lost &amp; Found</li>
+            <li>Notfall</li>
+          </ul>
+        </section>
+        <section class="footer-column footer-contact" aria-labelledby="footer-kontakt">
+          <h2 id="footer-kontakt">Kontakt</h2>
+          <p>Noch Fragen offen, etwas verloren oder gefunden?</p>
+          <ul class="footer-social" aria-label="Soziale Netzwerke">
+            <li>Instagram</li>
+            <li>Facebook</li>
+            <li>X</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-legal page-width">
+        <li>Impressum</li>
+        <li>Datenschutzerklärung</li>
+        <li>Quellen</li>
+        <li>Newsletter</li>
+        <li>Erklärung zur Barrierefreiheit</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

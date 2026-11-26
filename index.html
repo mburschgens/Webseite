@@ -5,23 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Entdecke den Königsforst: Waldwege, besondere Orte und Hinweise für deinen Besuch.">
   <title>Königsforst – Abenteuer im Wald</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-mark" href="index.html" aria-label="Königsforst – Startseite">
-        <img src="assets/forest-mark.png" alt="">
-      </a>
       <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
+      <a class="brand-mark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <a class="brand-wordmark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo.png" alt="">
+      </a>
       <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen">
         <span class="burger-icon" aria-hidden="true"><span></span></span>
       </button>
       <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
-        <span class="nav-upcoming" aria-disabled="true">Routen</span>
+        <a class="nav-upcoming" href="routen.html">Routen</a>
         <span class="nav-upcoming" aria-disabled="true">Aktivitäten</span>
         <span class="nav-upcoming" aria-disabled="true">Sehenswertes</span>
         <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
@@ -43,15 +46,15 @@
           <ul class="notice-list">
             <li>
               <span class="notice-mark" aria-hidden="true">!</span>
-              <div><h2>Sperrungen</h2><p>Noch nicht bestätigt</p></div>
+              <div><h2>Wildsichtung</h2><p>Ein Wolf wurde im Königsforst gesichtet.</p></div>
             </li>
             <li>
               <span class="notice-mark" aria-hidden="true">↗</span>
-              <div><h2>Wegbedingungen</h2><p>Bitte vor Ort beachten</p></div>
+              <div><h2>Jagdzeiten</h2><p>Aktuell keine Jagd.</p></div>
             </li>
             <li>
               <span class="notice-mark" aria-hidden="true">i</span>
-              <div><h2>Besuch planen</h2><p>Hinweise werden ergänzt</p></div>
+              <div><h2>Wetterwarnungen</h2><p>Überfrierende Nässe auf den Hauptwegen.</p></div>
             </li>
           </ul>
         </div>
@@ -63,15 +66,31 @@
 
     <ul class="quick-facts" aria-label="Wissenswertes auf einen Blick">
       <li class="quick-fact">
-        <strong>2519 ha</strong>
+        <strong>
+          <span class="quick-fact-count" data-count-target="2519">
+            <span class="quick-fact-count-value">2519</span>
+            <span class="quick-fact-count-reserve" aria-hidden="true">2519</span>
+          </span>
+          <small>ha</small>
+        </strong>
         <span>Fläche</span>
       </li>
       <li class="quick-fact">
-        <strong>50+</strong>
+        <strong>
+          <span class="quick-fact-count" data-count-target="50">
+            <span class="quick-fact-count-value">50</span>
+            <span class="quick-fact-count-reserve" aria-hidden="true">50</span>
+          </span><span class="quick-fact-count-suffix" data-count-suffix>+</span>
+        </strong>
         <span>Routen</span>
       </li>
       <li class="quick-fact">
-        <strong>30+</strong>
+        <strong>
+          <span class="quick-fact-count" data-count-target="30">
+            <span class="quick-fact-count-value">30</span>
+            <span class="quick-fact-count-reserve" aria-hidden="true">30</span>
+          </span><span class="quick-fact-count-suffix" data-count-suffix>+</span>
+        </strong>
         <span>Aktivitäten</span>
       </li>
     </ul>
@@ -89,34 +108,50 @@
       </figure>
     </section>
 
-    <section class="photo-story page-width" aria-labelledby="waldmomente-titel">
-      <div class="section-heading">
-        <div>
-          <h2 id="waldmomente-titel">Waldmomente</h2>
-          <p class="eyebrow">Fotogalerie</p>
-        </div>
+    <section class="events-section page-width" aria-labelledby="veranstaltungen-titel">
+      <div class="events-heading">
+        <h2 id="veranstaltungen-titel">Aktuelle Veranstaltungen</h2>
+        <p class="eyebrow">Gemeinsam erleben</p>
       </div>
-      <div class="photo-carousel" data-image-carousel role="group" aria-roledescription="Karussell" aria-label="Waldmomente">
-        <div class="photo-track" data-gallery-track role="list">
-          <figure class="photo-card photo-card-wide" role="listitem">
-            <img src="assets/Bilder/Wald-Frühjahr-2.JPG" alt="Sonnenlicht fällt durch die Bäume auf einen Weg im Wald.">
-          </figure>
-          <figure class="photo-card photo-card-tall" role="listitem">
-            <img src="assets/Bilder/Tafel-web.jpg" alt="Eine Informationstafel in einem hölzernen Unterstand im Wald.">
-          </figure>
-          <figure class="photo-card photo-card-tall" role="listitem">
-            <img src="assets/Bilder/Moos-4-web.jpg" alt="Grünes Moos bedeckt einen Baumstumpf zwischen herabgefallenem Laub.">
-          </figure>
-          <figure class="photo-card photo-card-tall" role="listitem">
-            <img src="assets/Bilder/Wald-7-web.jpg" alt="Sonnenlicht fällt zwischen Bäumen auf einen umgestürzten Stamm im Wald.">
-          </figure>
-          <figure class="photo-card photo-card-tall" role="listitem">
-            <img src="assets/Bilder/Tipi-Hund-web.jpg" alt="Ein Hund sitzt unter einem selbstgebauten Unterstand aus Ästen.">
-          </figure>
-        </div>
-        <button class="gallery-arrow gallery-previous" type="button" data-gallery-prev aria-label="Vorherige Waldmomente" hidden>‹</button>
-        <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Weitere Waldmomente">›</button>
+      <div class="event-list">
+        <article class="event-item">
+          <button class="event-summary" type="button" aria-expanded="false">
+            <span class="event-name">Veranstaltungsname</span>
+            <span class="event-date">Datum eintragen</span>
+          </button>
+          <div class="event-details">
+            <p><span>Anmeldung</span> Noch offen</p>
+            <p><span>Zeit &amp; Dauer</span> Noch offen</p>
+            <p><span>Ort</span> Noch offen</p>
+          </div>
+        </article>
+        <article class="event-item">
+          <button class="event-summary" type="button" aria-expanded="false">
+            <span class="event-name">Veranstaltungsname</span>
+            <span class="event-date">Datum eintragen</span>
+          </button>
+          <div class="event-details">
+            <p><span>Anmeldung</span> Noch offen</p>
+            <p><span>Zeit &amp; Dauer</span> Noch offen</p>
+            <p><span>Ort</span> Noch offen</p>
+          </div>
+        </article>
+        <article class="event-item">
+          <button class="event-summary" type="button" aria-expanded="false">
+            <span class="event-name">Veranstaltungsname</span>
+            <span class="event-date">Datum eintragen</span>
+          </button>
+          <div class="event-details">
+            <p><span>Anmeldung</span> Noch offen</p>
+            <p><span>Zeit &amp; Dauer</span> Noch offen</p>
+            <p><span>Ort</span> Noch offen</p>
+          </div>
+        </article>
       </div>
+      <button class="events-more" type="button" disabled>
+        <span>Weitere Veranstaltungen</span>
+        <span class="route-cta-arrow" aria-hidden="true">→</span>
+      </button>
     </section>
 
     <section class="content-section page-width" aria-labelledby="orte-titel">
@@ -177,75 +212,82 @@
       </button>
     </section>
 
-    <section class="events-section page-width" aria-labelledby="veranstaltungen-titel">
-      <div class="events-heading">
-        <p class="eyebrow">Gemeinsam erleben</p>
-        <h2 id="veranstaltungen-titel">Aktuelle Veranstaltungen</h2>
-      </div>
-      <div class="event-list">
-        <article class="event-item">
-          <button class="event-summary" type="button" aria-expanded="false">
-            <span class="event-name">Veranstaltungsname</span>
-            <span class="event-date">Datum eintragen</span>
-          </button>
-          <div class="event-details">
-            <p><span>Anmeldung</span> Anmeldemöglichkeit ergänzen</p>
-            <p><span>Zeit &amp; Dauer</span> Uhrzeit und Dauer eintragen</p>
-            <p><span>Ort</span> Veranstaltungsort ergänzen</p>
-          </div>
-        </article>
-        <article class="event-item">
-          <button class="event-summary" type="button" aria-expanded="false">
-            <span class="event-name">Veranstaltungsname</span>
-            <span class="event-date">Datum eintragen</span>
-          </button>
-          <div class="event-details">
-            <p><span>Anmeldung</span> Anmeldemöglichkeit ergänzen</p>
-            <p><span>Zeit &amp; Dauer</span> Uhrzeit und Dauer eintragen</p>
-            <p><span>Ort</span> Veranstaltungsort ergänzen</p>
-          </div>
-        </article>
-        <article class="event-item">
-          <button class="event-summary" type="button" aria-expanded="false">
-            <span class="event-name">Veranstaltungsname</span>
-            <span class="event-date">Datum eintragen</span>
-          </button>
-          <div class="event-details">
-            <p><span>Anmeldung</span> Anmeldemöglichkeit ergänzen</p>
-            <p><span>Zeit &amp; Dauer</span> Uhrzeit und Dauer eintragen</p>
-            <p><span>Ort</span> Veranstaltungsort ergänzen</p>
-          </div>
-        </article>
-      </div>
-      <button class="events-more" type="button" disabled>
-        <span>Weitere Veranstaltungen</span>
-        <span class="route-cta-arrow" aria-hidden="true">→</span>
-      </button>
-    </section>
-
     <section class="content-section facts-section page-width" aria-labelledby="fakten-titel">
       <div class="section-heading">
         <div>
-          <h2 id="fakten-titel">Wissenswertes</h2>
-          <p class="eyebrow">Kleines Waldwissen</p>
+          <h2 id="fakten-titel">Kleines Waldlexikon</h2>
+          <p class="eyebrow">Wissenswertes aus dem Wald</p>
         </div>
         <div class="carousel-controls" aria-label="Fakten durchblättern">
           <button class="carousel-button" type="button" data-carousel-prev="fakten-karten" aria-label="Vorherige Fakten">←</button>
           <button class="carousel-button" type="button" data-carousel-next="fakten-karten" aria-label="Nächste Fakten">→</button>
         </div>
       </div>
-      <div class="facts-track" id="fakten-karten" data-carousel aria-label="Fakten über den Königsforst">
-        <article class="fact-card fact-card-feature">
-          <span class="fact-number">01</span>
-          <p>Der Königsforst liegt östlich von Köln und reicht in den Rheinisch-Bergischen Kreis.</p>
+      <div class="facts-track" id="fakten-karten" data-carousel aria-label="Kleines Waldlexikon">
+        <article class="fact-card fact-card-feature fact-card-dense">
+          <div class="fact-card-heading"><span class="fact-number">01</span><h3>Wald &amp; Klima</h3></div>
+          <div class="fact-card-copy">
+            <p>Der Wald ist wichtig für Menschen, Tiere und Pflanzen.</p>
+            <ul>
+              <li>Lebensraum für viele Tiere</li>
+              <li>Speichert CO₂ und hilft beim Klimaschutz</li>
+              <li>Verbessert die Luft</li>
+              <li>Liefert den Rohstoff Holz</li>
+              <li>Ort für Bewegung und Erholung</li>
+            </ul>
+            <p>Der Wald soll auch für die nächsten Generationen gesund und stark bleiben.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card-secondary fact-card-dense">
+          <div class="fact-card-heading"><span class="fact-number">02</span><h3>Regeln im Wald</h3></div>
+          <div class="fact-card-copy">
+            <p>Der Wald ist für alle da.</p>
+            <ul>
+              <li>Müll wieder mitnehmen</li>
+              <li>Nicht grillen, zelten oder lagern</li>
+              <li>Auf gekennzeichneten Wegen bleiben</li>
+              <li>Tiere und Pflanzen nicht stören</li>
+              <li>Hunde grundsätzlich an der Leine führen</li>
+            </ul>
+            <p>So helfen alle mit, den Wald zu schützen.</p>
+          </div>
         </article>
         <article class="fact-card fact-card-secondary">
-          <span class="fact-number">02</span>
-          <p>Der Monte Troodelöh ist mit 118,04 Metern der höchste Punkt Kölns.</p>
+          <div class="fact-card-heading"><span class="fact-number">03</span><h3>Waldtiere</h3></div>
+          <div class="fact-card-copy">
+            <p>Im Königsforst leben unter anderem Rotwild, Wildschweine, Rehe, Hasen, Füchse und Marder.</p>
+          </div>
         </article>
-        <article class="fact-card fact-card-tertiary">
-          <span class="fact-number">03</span>
-          <p>Der Königsforst wurde 1991 als Naturschutzgebiet ausgewiesen.</p>
+        <article class="fact-card fact-card-secondary">
+          <div class="fact-card-heading"><span class="fact-number">04</span><h3>Pflanzenwelt</h3></div>
+          <div class="fact-card-copy">
+            <p>Im Königsforst kannst du verschiedene Wälder entdecken – von Buchen- und Eichenwäldern bis zu Auenwäldern mit Erlen und Eschen.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card-secondary">
+          <div class="fact-card-heading"><span class="fact-number">05</span><h3>Wildtierbegegnung</h3></div>
+          <div class="fact-card-copy">
+            <p>Wenn du ein Wildtier siehst, bleib ruhig und halte Abstand. Berühre oder füttere es nicht und lass ihm einen Fluchtweg. Bist du mit Hund unterwegs, leine ihn an und behalte ihn unter Kontrolle.</p>
+            <p>Findest du ein verletztes Tier, fang es nicht selbst ein. Informiere bei Bedarf die zuständigen Behörden oder die Polizei.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card-secondary">
+          <div class="fact-card-heading"><span class="fact-number">06</span><h3>Wald im Wandel</h3></div>
+          <div class="fact-card-copy">
+            <p>Stürme und Trockenheit haben besonders Fichtenbestände geschwächt. Auf den entstandenen Lichtungen können heimische Pflanzen zurückkehren. Die offenen Flächen bieten auch Tieren Lebensraum, die solche Bereiche brauchen.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card-secondary">
+          <div class="fact-card-heading"><span class="fact-number">07</span><h3>Monte Troodelöh</h3></div>
+          <div class="fact-card-copy">
+            <p>Mit rund 118 Metern ist der Monte Troodelöh der höchste Punkt Kölns. Oben liegt ein Gipfelbuch.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card-secondary">
+          <div class="fact-card-heading"><span class="fact-number">08</span><h3>Was macht ein Förster?</h3></div>
+          <div class="fact-card-copy">
+            <p>Seit über 200 Jahren achten Försterinnen und Förster im Königsforst darauf, dass nur so viel Holz genutzt wird, wie nachwachsen kann. So bleibt die Waldnutzung nachhaltig.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -259,34 +301,131 @@
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Welche Aktivitäten sind im Königsforst möglich?</summary>
-          <p>Wandern, Radfahren und Reiten sind auf den jeweiligen Wegen möglich. Bitte beachte die Beschilderung vor Ort.</p>
+          <summary>Kostet der Königsforst Eintritt?</summary>
+          <p>Der Königsforst kostet keinen Eintritt und du kannst jederzeit in den Wald. Für einzelne Veranstaltungen kann je nach Angebot eine Teilnahmegebühr anfallen; viele Angebote finden auf Spendenbasis statt.</p>
         </details>
         <details class="faq-item">
-          <summary>Wo liegt der Königsforst?</summary>
-          <p>Der Königsforst liegt östlich von Köln und reicht bis in den Rheinisch-Bergischen Kreis.</p>
+          <summary>Gibt es aktuelle Sperrungen oder Baumaßnahmen?</summary>
+          <p>Aktuelle Sperrungen oder Baumaßnahmen sind nicht bestätigt. Wege können zeitweise etwa wegen Forstarbeiten, Baumpflege oder Sturmschäden gesperrt sein. Bitte beachte Beschilderungen und Absperrungen vor Ort.</p>
         </details>
         <details class="faq-item">
-          <summary>Gibt es aktuell Veranstaltungen oder Sperrungen?</summary>
-          <p>Aktuelle Termine und Sperrungen sind derzeit noch nicht bestätigt.</p>
+          <summary>Was kann man im Königsforst unternehmen?</summary>
+          <p>Du kannst wandern, Rad fahren, reiten und Orte wie das Wildgehege Brück oder den Monte Troodelöh entdecken. Entdecke hier alle Routen, Aktivitäten und Sehenswertes.</p>
         </details>
+        <details class="faq-item">
+          <summary>Wie erreiche ich den Königsforst?</summary>
+          <p>Ein möglicher Einstieg liegt an der Haltestelle Königsforst in Rath/Heumar. Dort fahren die KVB-Linie 9 sowie die Busse 154 und 423. Es gibt außerdem mehrere Parkmöglichkeiten. Der Königsforst ist auch ein beliebtes Ziel zum Radfahren.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Darf mein Hund mit in den Wald?</summary>
+          <p>Ja. Hunde sind im Königsforst grundsätzlich an der Leine zu führen. Wandern und Radfahren ist nur auf gekennzeichneten Wegen erlaubt.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Was mache ich, wenn ich ein verletztes Tier finde?</summary>
+          <p>Halte Abstand und fange das Tier nicht selbst ein. Informiere bei Bedarf die zuständigen Behörden oder die Polizei und bring dich nicht selbst in Gefahr.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ich habe etwas verloren. Wo kann ich mich melden?</summary>
+          <p>Wenn du etwas verloren hast und es auf der Strecke nicht wiederfindest, melde dich beim zuständigen Förster oder prüfe die Suchangebote der Stadt Köln. Eine eigene Lost &amp; Found-Seite ergänzen wir später.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="photo-story page-width" aria-labelledby="waldmomente-titel">
+      <div class="section-heading">
+        <div>
+          <h2 id="waldmomente-titel">Waldmomente</h2>
+          <p class="eyebrow">Fotogalerie</p>
+        </div>
+      </div>
+      <div class="photo-carousel" data-image-carousel role="group" aria-roledescription="Karussell" aria-label="Waldmomente">
+        <div class="photo-track" data-gallery-track role="list">
+          <figure class="photo-card photo-card-wide" role="listitem">
+            <img src="assets/Bilder/Wald-Frühjahr-2.JPG" alt="Sonnenlicht fällt durch die Bäume auf einen Weg im Wald.">
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Tafel-web.jpg" alt="Eine Informationstafel in einem hölzernen Unterstand im Wald.">
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Moos-4-web.jpg" alt="Grünes Moos bedeckt einen Baumstumpf zwischen herabgefallenem Laub.">
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Wald-7-web.jpg" alt="Sonnenlicht fällt zwischen Bäumen auf einen umgestürzten Stamm im Wald.">
+          </figure>
+          <figure class="photo-card photo-card-tall" role="listitem">
+            <img src="assets/Bilder/Tipi-Hund-web.jpg" alt="Ein Hund sitzt unter einem selbstgebauten Unterstand aus Ästen.">
+          </figure>
+        </div>
+        <button class="gallery-arrow gallery-previous" type="button" data-gallery-prev aria-label="Vorherige Waldmomente" hidden>‹</button>
+        <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Weitere Waldmomente">›</button>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page-width">
-    <div class="footer-panel">
-      <a class="footer-wordmark" href="index.html" aria-label="Königsforst – zurück zum Anfang">
-        <img src="assets/wordmark-koenigsforst.png" alt="">
+  <footer class="site-footer">
+    <div class="footer-brand-area">
+      <a class="footer-brand" href="index.html" aria-label="Königsforst – zurück zum Anfang">
+        <img class="footer-wordmark" src="assets/Grafiken/Logo.png" alt="">
+        <img class="footer-symbol" src="assets/Grafiken/Logo-Icon.png" alt="">
       </a>
-      <p>Ein digitaler Wegweiser für den Königsforst.</p>
-      <nav class="footer-nav" aria-label="Fußnavigation">
-        <a href="index.html">Startseite</a>
-        <span aria-disabled="true">Routen</span>
-        <span aria-disabled="true">Aktivitäten</span>
-        <span aria-disabled="true">Sehenswertes</span>
-        <span aria-disabled="true">Hinweise</span>
-      </nav>
+      <p class="footer-credit">Ein studentisches Projekt der KISD</p>
+    </div>
+    <div class="footer-main">
+      <div class="footer-columns page-width">
+        <section class="footer-column" aria-labelledby="footer-routen">
+          <h2 id="footer-routen">Routen</h2>
+          <ul>
+            <li>Wandern</li>
+            <li>Radfahren</li>
+            <li>Reiten</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-aktivitaeten">
+          <h2 id="footer-aktivitaeten">Aktivitäten</h2>
+          <ul>
+            <li>Wanderungen</li>
+            <li>Sport</li>
+            <li>Erleben &amp; Entdecken</li>
+            <li>Für Familien</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-sehenswertes">
+          <h2 id="footer-sehenswertes">Sehenswertes</h2>
+          <ul>
+            <li>Hütte</li>
+            <li>Gewässer</li>
+            <li>Naturdenkmal</li>
+            <li>Hügel</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-hinweise">
+          <h2 id="footer-hinweise">Hinweise</h2>
+          <ul>
+            <li>FAQ</li>
+            <li>Flora und Fauna</li>
+            <li>Lost &amp; Found</li>
+            <li>Notfall</li>
+          </ul>
+        </section>
+        <section class="footer-column footer-contact" aria-labelledby="footer-kontakt">
+          <h2 id="footer-kontakt">Kontakt</h2>
+          <p>Noch Fragen offen, etwas verloren oder gefunden?</p>
+          <ul class="footer-social" aria-label="Soziale Netzwerke">
+            <li>Instagram</li>
+            <li>Facebook</li>
+            <li>X</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-legal page-width">
+        <li>Impressum</li>
+        <li>Datenschutzerklärung</li>
+        <li>Quellen</li>
+        <li>Newsletter</li>
+        <li>Erklärung zur Barrierefreiheit</li>
+      </ul>
     </div>
   </footer>
 </body>
