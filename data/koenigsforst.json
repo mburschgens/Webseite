@@ -1,8 +1,8 @@
 {
   "page": {
     "heroIntro": "Der Königsforst lässt sich zu Fuß und mit dem Rad erkunden. Hier findest du Routen, besondere Orte und Naturwissen für deinen Besuch — mit klaren Hinweisen, wenn etwas noch nicht bestätigt ist.",
-    "mapStatus": "Geodaten fehlen",
-    "mapNote": "Eine verlässliche Lagekarte mit eingezeichneten Wegen und Orten liegt noch nicht vor. Die Übersicht zeigt deshalb dokumentierte Wegtypen und führt zu den verfügbaren Routendaten — sie ist keine Karte und bildet keine Lagebeziehungen ab.",
+    "mapStatus": "Ortsdaten teilweise bestätigt",
+    "mapNote": "Die Karte zeigt nur einzelne bestätigte Ortspositionen. Für weitere Ziele fehlen bestätigte Koordinaten; sie werden in der textbasierten Übersicht entsprechend gekennzeichnet.",
     "overview": "Ob Rundwanderung, Radtour oder Entdeckungstour mit der Familie: Monte Troodelöh, Wildgehege Brück und Lebensräume für viele Pflanzen und Tiere sind mögliche Ziele. Sichtungen und aktuelle Bedingungen lassen sich nicht versprechen.",
     "natureIntro": "Die Artenliste beruht auf recherchierten Quellen, ihre aktuelle Anwesenheit und genaue Verbreitung sind jedoch nicht für alle Arten bestätigt. Tiere in einem Gehege sind nicht mit freilebenden Tieren gleichzusetzen.",
     "natureNotice": "Verifizierte Verhaltenshinweise zu Wildschweinen und anderen Wildtieren liegen noch nicht vor. Bitte beachte die Hinweise der zuständigen Stellen vor Ort; konkrete Regeln werden hier erst nach Prüfung ergänzt.",
@@ -108,6 +108,7 @@
   "activities": [
     {
       "title": "Natur beobachten",
+      "category": "Natur & Lernen",
       "text": "Im Königsforst werden alte Buchen- und Eichenbestände, feuchte Bereiche, Bäche und offene Lebensräume beschrieben. Pflanzen und Tiere lassen sich dabei nicht zuverlässig an einem bestimmten Ort oder Tag erwarten.",
       "status": "Artenangaben teils zu prüfen",
       "source": "Wahner Heide & Königsforst – Flora und Fauna",
@@ -115,6 +116,7 @@
     },
     {
       "title": "Führungen & Kurse",
+      "category": "Wandern",
       "text": "Recherchiert wurden unter anderem geführte Waldspaziergänge, Kräuterwanderungen, Vogelbeobachtungen und Angebote der Umweltbildung. Termine, Verfügbarkeit und Anmeldung ändern sich und müssen beim jeweiligen Anbieter geprüft werden.",
       "status": "Termine zu prüfen",
       "source": "Kölner VHS – Kräuterwanderung",
@@ -122,6 +124,7 @@
     },
     {
       "title": "Radtour mit Stopps",
+      "category": "Radfahren",
       "text": "Die Tour 16 der Stadt Köln führt unter anderem zu Wildgehege Brück, Monte Troodelöh und optional zur Wassertretstelle am Giesbach. Aktuelle Streckeninformationen und GPX-Nutzungsbedingungen bitte bei der Stadt Köln prüfen.",
       "status": "Quelle angegeben",
       "source": "Stadt Köln – Mit dem Rad im Königsforst",
@@ -129,27 +132,160 @@
     },
     {
       "title": "Angebote am Waldrand",
+      "category": "Natur & Lernen",
       "text": "Gut Leidenhausen liegt am Rand des Königsforsts. Dort recherchierte Umweltbildungsangebote sind nicht automatisch Angebote im Wald; Programm und Öffnungszeiten bitte direkt beim Anbieter prüfen.",
       "status": "Zu prüfen",
       "source": "Gut Leidenhausen",
       "sourceUrl": "https://www.gut-leidenhausen.de/"
     }
   ],
+  "events": [
+    {
+      "id": "malen-auf-holzscheiten-2026-11-27",
+      "title": "Malen auf Holzscheiten",
+      "category": "Familie & Kreatives",
+      "startDate": "2026-11-27",
+      "endDate": "2026-11-27",
+      "dateLabel": "Freitag, 27. November 2026",
+      "time": "15:00–17:00 Uhr",
+      "duration": "2 Stunden",
+      "location": "Portal Gut Leidenhausen, Gut Leidenhausen 1, 51147 Köln-Porz-Eil",
+      "price": "10 €",
+      "registration": "Anmeldung per E-Mail: info@sdw.koeln",
+      "registrationUrl": "mailto:info@sdw.koeln",
+      "description": "Kreativkurs im Portal Gut Leidenhausen: Die Teilnehmenden gestalten eigene Bilder auf Holzscheiten.",
+      "details": "Farben und Holz werden gestellt. Bitte ein leeres Marmeladenglas für die Pinsel und einen alten Lappen mitbringen.",
+      "provider": "Portal Gut Leidenhausen / SDW",
+      "providerUrl": "https://www.gut-leidenhausen.de/"
+    },
+    {
+      "id": "waldweihnacht-2026",
+      "title": "Waldweihnacht",
+      "category": "Familie & Kreatives",
+      "startDate": "2026-11-28",
+      "endDate": "2026-11-29",
+      "dateLabel": "Samstag, 28. bis Sonntag, 29. November 2026",
+      "time": "12:00–19:30 Uhr",
+      "duration": "An beiden Tagen",
+      "location": "Portal Gut Leidenhausen, Gut Leidenhausen 1, 51147 Köln-Porz-Eil",
+      "price": "Eintritt frei",
+      "description": "Weihnachtsmarkt auf Gut Leidenhausen mit Angeboten für Familien und weihnachtlicher Atmosphäre.",
+      "provider": "Portal Gut Leidenhausen",
+      "providerUrl": "https://www.gut-leidenhausen.de/"
+    },
+    {
+      "id": "leidenhausener-heidespaziergang-2026-12-02",
+      "title": "Leidenhausener Heidespaziergang",
+      "category": "Wandern",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "dateLabel": "Mittwoch, 2. Dezember 2026",
+      "location": "Start am Portal Gut Leidenhausen, anschließend in die angrenzende Heide",
+      "description": "Entspannter, geführter Spaziergang ab dem Portal Gut Leidenhausen in die angrenzende Heide.",
+      "details": "Der Spaziergang findet laut Terminübersicht an jedem ersten Mittwoch im Monat statt. Die Uhrzeit ist noch nicht bestätigt.",
+      "provider": "Portal Gut Leidenhausen",
+      "providerUrl": "https://www.gut-leidenhausen.de/"
+    },
+    {
+      "id": "wilde-weihnachtsbaeckerei-2026",
+      "title": "Wilde Weihnachtsbäckerei",
+      "category": "Familie & Kreatives",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "dateLabel": "Samstag, 5. Dezember 2026",
+      "time": "13:30–17:00 Uhr",
+      "duration": "3,5 Stunden",
+      "location": "Portal Steinhaus, Steinhaus 1, 51429 Bergisch Gladbach-Moitzfeld",
+      "price": "55 € pro erwachsene Person; 38 € pro Kind (maximal zwei Kinder pro erwachsener Person)",
+      "registration": "Anmeldung bei Wildkräuterfunken; Anmeldeschluss ist eine Woche vor dem Termin.",
+      "registrationUrl": "https://www.wildkraeuterfunken.com/",
+      "description": "Back-Workshop im Freien auf dem Gelände des Portal Steinhaus. Gemeinsam werden Plätzchen, Getränke und Snacks zubereitet.",
+      "details": "Wetterfeste Kleidung ist erforderlich. Die Veranstaltung eignet sich laut Terminübersicht auch für Familien und Freundesgruppen.",
+      "provider": "Portal Steinhaus / Wildkräuterfunken",
+      "providerUrl": "https://www.wildkraeuterfunken.com/"
+    },
+    {
+      "id": "traditions-heidespaziergang-2026",
+      "title": "Traditions-Heidespaziergang",
+      "category": "Wandern",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "dateLabel": "Sonntag, 6. Dezember 2026",
+      "time": "14:00 Uhr",
+      "duration": "Rund 3 Stunden",
+      "location": "Start am Heideportal Turmhof in Rösrath",
+      "price": "Kostenlos",
+      "registration": "Keine Anmeldung erforderlich.",
+      "description": "Geführte Tour zu Geschichte, Pflanzen und Tieren der Wahner Heide.",
+      "provider": "Heideportal Turmhof"
+    },
+    {
+      "id": "malen-auf-holzscheiten-2026-12-11",
+      "title": "Malen auf Holzscheiten",
+      "category": "Familie & Kreatives",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11",
+      "dateLabel": "Freitag, 11. Dezember 2026",
+      "time": "15:00–17:00 Uhr",
+      "duration": "2 Stunden",
+      "location": "Portal Gut Leidenhausen, Gut Leidenhausen 1, 51147 Köln-Porz-Eil",
+      "price": "10 €",
+      "registration": "Anmeldung per E-Mail: info@sdw.koeln",
+      "registrationUrl": "mailto:info@sdw.koeln",
+      "description": "Kreativkurs im Portal Gut Leidenhausen: Die Teilnehmenden gestalten eigene Bilder auf Holzscheiten.",
+      "details": "Farben und Holz werden gestellt. Bitte ein leeres Marmeladenglas für die Pinsel und einen alten Lappen mitbringen.",
+      "provider": "Portal Gut Leidenhausen / SDW",
+      "providerUrl": "https://www.gut-leidenhausen.de/"
+    },
+    {
+      "id": "ab-in-den-wald-2026",
+      "title": "Einfach nur mal raus: Ab in den Wald",
+      "category": "Wandern",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "dateLabel": "Montag, 28. Dezember 2026",
+      "time": "09:00–14:30 Uhr",
+      "duration": "5,5 Stunden",
+      "location": "Durch Königsforst und Wahner Heide; Startpunkt noch nicht bestätigt",
+      "price": "Teilnahmebedingungen beim Veranstalter prüfen.",
+      "description": "Geführte 16-km-Streckenwanderung zum Jahresausklang mit dem Kölner Eifelverein.",
+      "details": "Die Wanderung führt durch den Königsforst und die Wahner Heide. Ein genauer Startpunkt ist in den vorliegenden Angaben nicht genannt.",
+      "provider": "Kölner Eifelverein / Forum Wahner Heide – Königsforst",
+      "providerUrl": "https://www.koelner-eifelverein.de/"
+    },
+    {
+      "id": "koenigsforst-marathon-2027",
+      "title": "Königsforst Marathon",
+      "category": "Sport",
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "dateLabel": "Sonntag, 14. März 2027",
+      "time": "Startgruppen ab 08:45 Uhr; Zielschluss um 14:00 Uhr",
+      "location": "Start und Ziel am Albertus-Magnus-Gymnasium, Kaule 15, Bensberg",
+      "registration": "Aktuelle Informationen und Anmeldung beim Veranstalter.",
+      "registrationUrl": "https://koenigsforst-marathon.de/",
+      "description": "Laufveranstaltung mit Halbmarathon (21,1 km), Marathon (42,2 km) und Ultramarathon (63,3 km).",
+      "details": "Die Strecke führt durch den Frühlingswald. Bitte prüfe Startzeiten und Teilnahmebedingungen beim Veranstalter.",
+      "provider": "TV Refrath / Königsforst Marathon",
+      "providerUrl": "https://koenigsforst-marathon.de/"
+    }
+  ],
   "routes": [
     {
       "group": "Markierte Rundwanderwege",
       "items": [
-        {"name": "A1 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "6,1 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht"},
-        {"name": "A2 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "4,5 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht"},
-        {"name": "A1 ab Parkplatz Königsforster Straße", "start": "Parkplatz Königsforster Straße", "distance": "5,4 km", "duration": "ca. 1 Std. 20 Min.", "difficulty": "Leicht"},
-        {"name": "A2 ab Parkplatz Lützerather Straße", "start": "Parkplatz Lützerather Straße", "distance": "6,5 km", "duration": "ca. 1 Std. 40 Min.", "difficulty": "Leicht bis mittel"},
-        {"name": "A3 ab Parkplatz Lützerather Straße", "start": "Parkplatz Lützerather Straße", "distance": "7,3 km", "duration": "ca. 1 Std. 50 Min.", "difficulty": "Mittel"},
-        {"name": "A1 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "8,2 km", "duration": "ca. 2 Std. 10 Min.", "difficulty": "Mittel"},
-        {"name": "A2 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "4,7 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht"},
-        {"name": "A3 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "5,8 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht bis mittel"}
+        {"name": "A1 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "6,1 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht", "note": "Über Steinbruchsweg, Giesbachbrücke und Rath-Forsbacher Weg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A1_Stand_201612.gpx", "mapGeometry": [[50.92071,7.10885],[50.91741,7.10947],[50.91496,7.11393],[50.91497,7.11518],[50.92006,7.11424],[50.91966,7.11654],[50.91932,7.12737],[50.91994,7.13165],[50.92412,7.13132],[50.9237,7.12865],[50.92453,7.12572],[50.92176,7.11611],[50.92014,7.10522],[50.92043,7.10184],[50.92012,7.09823]]},
+        {"name": "A2 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "4,5 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht", "note": "Über den Rather Weiher, den Schiefer Hauweg und den Höhenweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A2_Stand_201612.gpx", "mapGeometry": [[50.91981,7.09753],[50.91978,7.09828],[50.92012,7.09823],[50.92035,7.10362],[50.92102,7.10434],[50.92442,7.10499],[50.92669,7.10346],[50.92764,7.10892],[50.9289,7.1097],[50.92849,7.11204],[50.92866,7.11729],[50.92182,7.11638],[50.92024,7.10549],[50.92043,7.10184],[50.91981,7.09745]]},
+        {"name": "A1 ab Parkplatz Königsforster Straße", "start": "Parkplatz Königsforster Straße", "distance": "5,4 km", "duration": "ca. 1 Std. 20 Min.", "difficulty": "Leicht", "note": "Über Lützeler Brücke, Kurtenwaldbachbrücke und Sportplatz Kleineichen.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_K%C3%B6nigsforster_Stra%C3%9Fe_A1_Stand_201612.gpx", "mapGeometry": [[50.90853,7.14072],[50.9079,7.14123],[50.90815,7.14367],[50.90747,7.14466],[50.90893,7.14507],[50.91018,7.14997],[50.9107,7.15043],[50.91116,7.1499],[50.91156,7.15056],[50.91147,7.15228],[50.91217,7.15387],[50.91494,7.16687],[50.91733,7.16425],[50.91667,7.16249],[50.91745,7.16149],[50.91755,7.16034],[50.92121,7.15557],[50.92225,7.1523],[50.92118,7.14876],[50.92001,7.13978],[50.90853,7.14072]]},
+        {"name": "A2 ab Parkplatz Lützerather Straße", "start": "Parkplatz Lützerather Straße", "distance": "6,5 km", "duration": "ca. 1 Std. 40 Min.", "difficulty": "Leicht bis mittel", "note": "Verläuft unter anderem am Flehbach, Wildwechsel und im Wildgehege Brück.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A2_Stand_201612.gpx", "mapGeometry": [[50.93413,7.10165],[50.93716,7.09438],[50.93847,7.0948],[50.9391,7.0959],[50.93941,7.09506],[50.94475,7.09876],[50.94302,7.09946],[50.94163,7.10901],[50.94052,7.1084],[50.93903,7.10501],[50.93974,7.10081],[50.94472,7.09898],[50.94332,7.11114],[50.94278,7.1118],[50.94264,7.11115],[50.93994,7.11004],[50.93777,7.10706],[50.93854,7.10512],[50.93844,7.10387],[50.9376,7.10113],[50.9363,7.09898],[50.93549,7.09884],[50.93413,7.10165]]},
+        {"name": "A3 ab Parkplatz Lützerather Straße", "start": "Parkplatz Lützerather Straße", "distance": "7,3 km", "duration": "ca. 1 Std. 50 Min.", "difficulty": "Mittel", "note": "Über den Schiefer Hauweg, den Rather Weiher und den Steinbruchsweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A3_Stand_201612.gpx", "mapGeometry": [[50.93414,7.10163],[50.93411,7.11188],[50.93984,7.11405],[50.93528,7.12195],[50.93376,7.12941],[50.93158,7.12884],[50.92777,7.13082],[50.92411,7.13131],[50.92372,7.12872],[50.92447,7.12541],[50.92182,7.11638],[50.92866,7.11729],[50.92849,7.11204],[50.9289,7.1097],[50.93063,7.1104],[50.93107,7.10367],[50.93182,7.10409],[50.93414,7.10163]]},
+        {"name": "A1 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "8,2 km", "duration": "ca. 2 Std. 10 Min.", "difficulty": "Mittel", "note": "Über die Siebenarmige Buche, das Giesbachtal und den Wolfsweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A1_Stand_201612.gpx", "mapGeometry": [[50.92258,7.16767],[50.92397,7.16807],[50.92449,7.16723],[50.92812,7.16669],[50.92807,7.16527],[50.93264,7.16518],[50.93345,7.15661],[50.93326,7.15215],[50.94317,7.1446],[50.94089,7.14374],[50.93839,7.1418],[50.93537,7.14088],[50.93357,7.13963],[50.93247,7.13967],[50.92793,7.13657],[50.92653,7.13733],[50.92612,7.14047],[50.92721,7.14321],[50.92754,7.14899],[50.92715,7.15084],[50.92784,7.1546],[50.92765,7.15861],[50.9281,7.16289],[50.92705,7.16502],[50.9232,7.16419],[50.9223,7.16572],[50.92258,7.16767]]},
+        {"name": "A2 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "4,7 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht", "note": "Über Waldwege und den Forsthausweiher zur Forsbacher Mühle.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A2_Stand_201612.gpx", "mapGeometry": [[50.9227,7.16777],[50.92223,7.16597],[50.92321,7.16421],[50.92663,7.16506],[50.92784,7.16328],[50.92737,7.16151],[50.92654,7.16089],[50.92599,7.15838],[50.92489,7.15731],[50.92493,7.15675],[50.92373,7.15625],[50.92333,7.15518],[50.92134,7.1554],[50.92023,7.15693],[50.91976,7.15662],[50.91852,7.15743],[50.91781,7.1561],[50.91558,7.15575],[50.91748,7.16049],[50.91722,7.16088],[50.91737,7.16189],[50.91705,7.16174],[50.91668,7.16245],[50.91729,7.16413],[50.91978,7.16115],[50.91963,7.16277],[50.92092,7.16371],[50.92156,7.16487],[50.92226,7.16755],[50.92404,7.16792],[50.92434,7.16719]]},
+        {"name": "A3 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "5,8 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht bis mittel", "note": "Über Waldpfade, Mergelsberg und den Brück-Forsbacher Weg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A3_Stand_201612.gpx", "mapGeometry": [[50.9243,7.16739],[50.92807,7.1666],[50.92807,7.16527],[50.93248,7.1652],[50.93321,7.1602],[50.93326,7.1521],[50.92799,7.1489],[50.92408,7.14921],[50.92465,7.15073],[50.92561,7.15072],[50.92579,7.15204],[50.92507,7.15189],[50.92475,7.15114],[50.9234,7.15392],[50.92332,7.15526],[50.92369,7.15624],[50.92492,7.15671],[50.9249,7.15736],[50.92582,7.15808],[50.92656,7.16095],[50.92736,7.16145],[50.92781,7.16338],[50.92661,7.16504],[50.92324,7.16417],[50.92227,7.16565],[50.92274,7.16807],[50.92406,7.16804],[50.92431,7.16758]]}
       ],
       "source": "Kölner Eifelverein – Rundwanderwege",
-      "sourceUrl": "https://www.koelner-eifelverein.de/unsere-wanderwege/rundwanderwege/"
+      "sourceUrl": "https://www.koelner-eifelverein.de/unsere-wanderwege/rundwanderwege/",
+      "downloadNote": "Die Dateinamen verweisen auf den Stand 2016. Bitte prüfe aktuelle Hinweise vor deiner Tour."
     },
     {
       "group": "Längere Wandertouren",
@@ -163,10 +299,11 @@
     {
       "group": "Radfahren",
       "items": [
-        {"name": "Tour 16 – Mit dem Rad im Königsforst", "start": "Stadtbahn-Endhaltestelle Königsforst, KVB-Linie 9", "distance": "ca. 17 km", "duration": "ca. 1 Std. 15 Min. bis 1 Std. 45 Min.", "difficulty": "Leicht bis mittel", "note": "Die Angabe von ca. 17 km schließt einen 1,2 km langen Abstecher zur Wassertretstelle ein."}
+        {"name": "Tour 16 – Mit dem Rad im Königsforst", "start": "Stadtbahn-Endhaltestelle Königsforst, KVB-Linie 9", "distance": "ca. 17 km", "duration": "ca. 1 Std. 15 Min. bis 1 Std. 45 Min.", "difficulty": "Leicht bis mittel", "note": "Die Angabe von ca. 17 km schließt einen 1,2 km langen Abstecher zur Wassertretstelle ein.", "downloadUrl": "https://www.stadt-koeln.de/mediaasset/content/radtouren-geo/tour16-koenigsforst-2017.gpx", "mapGeometry": [[50.91976,7.09796],[50.92005,7.09807],[50.91992,7.0992],[50.92043,7.1019],[50.92023,7.10541],[50.92086,7.10878],[50.92762,7.1089],[50.93063,7.11039],[50.93107,7.10367],[50.93185,7.10405],[50.93415,7.10166],[50.93239,7.09836],[50.93312,7.09847],[50.93335,7.09795],[50.93242,7.09645],[50.93512,7.0947],[50.93713,7.09438],[50.93744,7.09371],[50.94594,7.0904],[50.94474,7.09876],[50.93974,7.10081],[50.93903,7.105],[50.94054,7.10841],[50.94156,7.10877],[50.94212,7.11029],[50.94338,7.11087],[50.94118,7.11318],[50.94338,7.11701],[50.94272,7.13126],[50.94444,7.13925],[50.94434,7.14368],[50.94366,7.14462],[50.94142,7.1441],[50.93857,7.14196],[50.93531,7.14093],[50.93388,7.13989],[50.93344,7.13204],[50.93377,7.12942],[50.93161,7.12882],[50.92772,7.13081],[50.91993,7.13163],[50.91939,7.13537],[50.92003,7.13963],[50.9194,7.13548],[50.91993,7.13163],[50.91935,7.12689],[50.91972,7.11686],[50.92102,7.10964],[50.92023,7.10541],[50.92043,7.1019],[50.91992,7.0992],[50.92005,7.09807],[50.91976,7.09796]]}
       ],
       "source": "Stadt Köln – Mit dem Rad im Königsforst",
-      "sourceUrl": "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/ferien-freizeit/mit-dem-rad-im-koenigsforst"
+      "sourceUrl": "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/ferien-freizeit/mit-dem-rad-im-koenigsforst",
+      "downloadNote": "Die GPX-Datei ist als Tour 16 (2017) ausgewiesen. Bitte prüfe aktuelle Hinweise vor deiner Tour."
     },
     {
       "group": "Reitwege",
@@ -199,6 +336,9 @@
       "id": "monte-troodeloeh",
       "name": "Monte Troodelöh",
       "text": "Mit 118,04 m der höchste geografische Punkt Kölns. Die sanfte Erhebung liegt im Wald und ist durch einen Findling und ein Holzkreuz mit Gipfelbuch markiert; ein weiter Aussichtspunkt ist nicht zu erwarten.",
+      "category": "Gipfel",
+      "coordinates": [50.9386697, 7.1418833],
+      "coordinateSource": "OpenStreetMap node 312533297",
       "status": "Quelle angegeben",
       "source": "Stadt Köln – Informationen zum Königsforst",
       "sourceUrl": "https://www.stadt-koeln.de/artikel/71314/index.html"
@@ -207,6 +347,7 @@
       "id": "wildgehege-brueck",
       "name": "Wildgehege Brück",
       "text": "Als Ausflugsziel in der Brücker Hardt recherchiert. Die aktuell vorkommenden Tierarten, Zugangsbedingungen und Besucherinformationen müssen geprüft werden.",
+      "category": "Weitere Orte",
       "status": "Zu prüfen",
       "source": "Wahner Heide & Königsforst",
       "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
@@ -215,6 +356,7 @@
       "id": "kettners-weiher",
       "name": "Kettners Weiher",
       "text": "Kleiner Waldweiher im nördlichen Königsforst, nahe Bergisch Gladbach-Refrath. Genaue Lage und aktuelle Bedingungen sind noch zu prüfen.",
+      "category": "Gewässer",
       "status": "Zu prüfen",
       "source": "Lokale Routenbeschreibungen; Komoot-Referenzen",
       "sourceUrl": ""
@@ -223,6 +365,8 @@
       "id": "giesbach",
       "name": "Wassertretstelle am Giesbach",
       "text": "Als möglicher Abstecher auf der Radtour der Stadt Köln genannt. Zustand und Verfügbarkeit der genannten Einrichtungen sind nicht bestätigt.",
+      "category": "Gewässer",
+      "featuredId": "wassertretstelle-giesbach",
       "status": "Zu prüfen",
       "source": "Stadt Köln – Mit dem Rad im Königsforst",
       "sourceUrl": "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/ferien-freizeit/mit-dem-rad-im-koenigsforst"
@@ -231,6 +375,8 @@
       "id": "steinhaus",
       "name": "Forsthaus Steinhaus",
       "text": "Wird als Ausgangspunkt und Ziel längerer Wanderungen genannt. Besucherangebote und Öffnungszeiten sind nicht bestätigt.",
+      "category": "Weitere Orte",
+      "featuredId": "forsthaus-steinhaus",
       "status": "Zu prüfen",
       "source": "Wahner Heide & Königsforst",
       "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
@@ -239,9 +385,76 @@
       "id": "gut-leidenhausen",
       "name": "Gut Leidenhausen",
       "text": "Historischer Hof am südlichen Rand des Königsforsts, nicht zwingend innerhalb des Waldes. Aktuelle Angebote und Einrichtungen bitte beim Betreiber prüfen.",
+      "category": "Weitere Orte",
       "status": "Zu prüfen",
       "source": "Gut Leidenhausen",
       "sourceUrl": "https://www.gut-leidenhausen.de/"
+    },
+    {
+      "id": "matschloch",
+      "name": "Matschloch",
+      "text": "Am Selbach liegt eine flache Bach- und Uferstelle mit Sand, Kieseln und Totholz. Sie eignet sich als Etappenziel für Familien; der Wasserstand kann variieren.",
+      "category": "Gewässer",
+      "status": "Zu prüfen",
+      "source": "Königsforst-Dokumentation"
+    },
+    {
+      "id": "rather-weiher",
+      "name": "Rather Weiher",
+      "text": "Der Weiher liegt im westlichen Königsforst nahe Rath/Heumar. Ein kleiner Rundweg, Bänke und eine überdachte Schutzhütte liegen am Ufer.",
+      "category": "Gewässer",
+      "coordinates": [50.9284318, 7.1178208],
+      "coordinateSource": "OpenStreetMap relation 131289",
+      "status": "Quelle angegeben",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/relation/131289"
+    },
+    {
+      "id": "tuetberg",
+      "name": "Tütberg",
+      "text": "Mit 212 m die höchste Erhebung im Naturschutzgebiet Königsforst. Der Tütberg liegt nahe Bockenberg und Untereschbach.",
+      "category": "Gipfel",
+      "coordinates": [50.9438145, 7.1898513],
+      "coordinateSource": "OpenStreetMap node 385458355",
+      "status": "Quelle angegeben",
+      "source": "FACTS.md – Tütberg; OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/385458355"
+    },
+    {
+      "id": "kaisereiche",
+      "name": "Kaisereiche",
+      "text": "Historischer Gedenkbaum und Naturdenkmal nahe dem Brück-Forsbacher Weg. Die Quellen zur Pflanzungsgeschichte enthalten unterschiedliche Angaben.",
+      "category": "Denkmäler",
+      "coordinates": [50.93325, 7.15211],
+      "coordinateSource": "FACTS.md – Kaisereiche",
+      "status": "Historie teilweise zu prüfen",
+      "source": "FACTS.md – Kaisereiche"
+    },
+    {
+      "id": "gedenkstein-hoa",
+      "name": "Gedenkstein H.O.A.",
+      "text": "Der kleine Gedenkstein trägt die Initialen H.O.A. und die Daten 13.1.1937–13.6.1964. Er liegt nahe eines Waldwegs und ist laut Dokumentation nicht ausgeschildert.",
+      "category": "Denkmäler",
+      "coordinates": [50.93722, 7.16491],
+      "coordinateSource": "FACTS.md – Entdeckerroute",
+      "status": "Quelle angegeben",
+      "source": "FACTS.md – Gedenkstein Hubertus Orla Arntzen"
+    },
+    {
+      "id": "bahnhof-forsbach",
+      "name": "Ehemaliger Bahnhof Forsbach",
+      "text": "Ein Gedenkstein erinnert an den früheren Bahnhof an der ehemaligen Sülztalbahn. Die genaue Kartenposition wurde hier nicht bestätigt.",
+      "category": "Denkmäler",
+      "status": "Kartenposition nicht bestätigt",
+      "source": "FACTS.md – Ehemaliger Bahnhof Forsbach"
+    },
+    {
+      "id": "schutzhutte-kaisereiche",
+      "name": "Schutzhütte an der Kaisereiche",
+      "text": "Eine Schutzhütte wird in der Dokumentation nahe der Kaisereiche genannt. Die genaue Position der Hütte ist nicht bestätigt.",
+      "category": "Hütten",
+      "status": "Kartenposition nicht bestätigt",
+      "source": "FACTS.md – Rast, Schutzhütten und Sitzgruppen"
     }
   ],
   "unknown": {

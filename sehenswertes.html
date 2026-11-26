@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entdecke besondere Orte, Gewässer, Hügel und Denkmäler im Königsforst.">
+  <title>Sehenswertes im Königsforst</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
+      <a class="brand-mark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <a class="brand-wordmark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo.png" alt="">
+      </a>
+      <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen">
+        <span class="burger-icon" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
+        <a class="nav-upcoming" href="routen.html">Routen</a>
+        <a class="nav-upcoming" href="aktivitaeten.html">Aktivitäten</a>
+        <a class="nav-upcoming" href="sehenswertes.html" aria-current="page">Sehenswertes</a>
+        <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" class="destinations-page" data-destinations-page>
+    <header class="destinations-heading page-width">
+      <p class="eyebrow">Orte zum Entdecken</p>
+      <h1>Entdecke die besten Wald-Ausflugsziele</h1>
+      <p>Finde besondere Orte im und am Königsforst. Wo eine genaue Kartenposition noch nicht bestätigt ist, ist das direkt gekennzeichnet.</p>
+    </header>
+
+    <section class="destination-map-section page-width" aria-label="Karte mit bestätigten Ortsmarkierungen">
+      <div class="destination-map-stage">
+        <div class="destination-map-frame" data-destination-map-frame>
+          <div
+            class="destination-map-viewport"
+            data-destination-map
+            role="region"
+            aria-label="Karte mit bestätigten Ausflugszielen im Königsforst"
+            aria-describedby="destination-map-status destination-map-help"
+            tabindex="0">
+            <div class="destination-map-world" data-destination-map-world>
+              <div class="destination-map-tiles" data-destination-map-tiles aria-hidden="true"></div>
+              <div class="destination-map-markers" data-destination-map-markers></div>
+            </div>
+            <div class="destination-map-controls" role="group" aria-label="Kartensteuerung">
+              <button type="button" data-destination-map-zoom="in" aria-label="Karte vergrößern">+</button>
+              <button type="button" data-destination-map-zoom="out" aria-label="Karte verkleinern">−</button>
+              <button type="button" data-destination-map-reset aria-label="Kartenansicht zurücksetzen">⌖</button>
+              <button type="button" class="destination-map-expand" data-destination-map-expand aria-expanded="false" aria-label="Karte vergrößern">⛶</button>
+            </div>
+            <div class="destination-map-popup" data-destination-map-popup hidden role="group" aria-label="Informationen zum ausgewählten Ort">
+              <button class="destination-map-popup-close" type="button" data-destination-popup-close aria-label="Karteninformation schließen">×</button>
+              <p class="eyebrow" data-destination-popup-category></p>
+              <h2 data-destination-popup-title></h2>
+              <p data-destination-popup-text></p>
+              <button class="destination-detail-button" type="button" data-destination-popup-details>Mehr erfahren</button>
+            </div>
+            <a class="destination-map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>
+          </div>
+          <p class="destination-map-status" id="destination-map-status" data-destination-map-status role="status" aria-live="polite">Die bestätigten Ortsmarkierungen werden geladen.</p>
+        </div>
+      </div>
+      <p class="destination-map-help" id="destination-map-help">Die Karte zeigt nur Orte mit bestätigter Kartenposition. Alle weiteren Einträge stehen in der Übersicht darunter. Du kannst die Karte mit den Tasten +/− und den Pfeiltasten bewegen.</p>
+    </section>
+
+    <section class="destination-browser page-width" aria-labelledby="destination-browser-title">
+      <div class="destination-browser-heading">
+        <div>
+          <p class="eyebrow">Königsforst entdecken</p>
+          <h2 id="destination-browser-title">Orte im Überblick</h2>
+        </div>
+        <p>Filtere nach Ortstyp und öffne die Einträge für weitere Informationen.</p>
+      </div>
+
+      <div class="destination-filters" role="group" aria-label="Ausflugsziele nach Kategorie filtern">
+        <button type="button" data-destination-filter="Alle" aria-pressed="true">Alle Orte</button>
+        <button type="button" data-destination-filter="Gipfel" aria-pressed="false">Gipfel</button>
+        <button type="button" data-destination-filter="Hütten" aria-pressed="false">Hütten</button>
+        <button type="button" data-destination-filter="Gewässer" aria-pressed="false">Gewässer</button>
+        <button type="button" data-destination-filter="Denkmäler" aria-pressed="false">Denkmäler</button>
+        <button type="button" data-destination-filter="Weitere Orte" aria-pressed="false">Weitere Orte</button>
+      </div>
+
+      <p class="destination-result-count" data-destination-count role="status" aria-live="polite">Die Ausflugsziele werden geladen …</p>
+      <div class="destination-results" data-destination-results role="list" aria-label="Ausflugsziele im Königsforst"></div>
+      <p class="destination-empty" data-destination-empty hidden>In dieser Kategorie gibt es noch keine Einträge.</p>
+      <p class="destination-load-error" data-destination-error role="alert" hidden>Die Ausflugsziele konnten nicht geladen werden. Bitte aktualisiere die Seite und versuche es erneut.</p>
+    </section>
+
+    <dialog class="destination-map-dialog" data-destination-map-dialog aria-labelledby="destination-map-dialog-title">
+      <div class="destination-map-dialog-inner">
+        <div class="destination-map-dialog-heading">
+          <h2 id="destination-map-dialog-title">Karte der Ausflugsziele</h2>
+          <button type="button" class="destination-dialog-close" data-destination-map-close aria-label="Karte schließen">×</button>
+        </div>
+        <div data-destination-map-dialog-slot></div>
+      </div>
+    </dialog>
+
+    <dialog class="destination-detail-dialog" data-destination-detail-dialog aria-labelledby="destination-detail-title">
+      <div class="destination-detail-dialog-inner">
+        <button class="destination-dialog-close destination-detail-close" type="button" data-destination-detail-close aria-label="Details schließen">×</button>
+        <p class="eyebrow" data-destination-detail-category></p>
+        <h2 id="destination-detail-title" data-destination-detail-title></h2>
+        <p class="destination-detail-status" data-destination-detail-status></p>
+        <div class="destination-detail-image" data-destination-detail-image></div>
+        <p class="destination-detail-text" data-destination-detail-text></p>
+        <p class="destination-detail-location" data-destination-detail-location></p>
+        <a class="destination-detail-directions" data-destination-detail-directions target="_blank" rel="noopener noreferrer" hidden>Position in OpenStreetMap ansehen</a>
+        <p class="destination-detail-source" data-destination-detail-source></p>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand-area">
+      <a class="footer-brand" href="index.html" aria-label="Königsforst – zurück zum Anfang">
+        <img class="footer-wordmark" src="assets/Grafiken/Logo.png" alt="">
+        <img class="footer-symbol" src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <p class="footer-credit">Ein studentisches Projekt der KISD</p>
+    </div>
+    <div class="footer-main">
+      <div class="footer-columns page-width">
+        <section class="footer-column" aria-labelledby="footer-routen">
+          <h2 id="footer-routen">Routen</h2>
+          <ul>
+            <li>Wandern</li>
+            <li>Radfahren</li>
+            <li>Reiten</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-aktivitaeten">
+          <h2 id="footer-aktivitaeten">Aktivitäten</h2>
+          <ul>
+            <li>Wanderungen</li>
+            <li>Sport</li>
+            <li>Erleben &amp; Entdecken</li>
+            <li>Für Familien</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-sehenswertes">
+          <h2 id="footer-sehenswertes">Sehenswertes</h2>
+          <ul>
+            <li>Hütte</li>
+            <li>Gewässer</li>
+            <li>Naturdenkmal</li>
+            <li>Hügel</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-hinweise">
+          <h2 id="footer-hinweise">Hinweise</h2>
+          <ul>
+            <li>FAQ</li>
+            <li>Flora und Fauna</li>
+            <li>Lost &amp; Found</li>
+            <li>Notfall</li>
+          </ul>
+        </section>
+        <section class="footer-column footer-contact" aria-labelledby="footer-kontakt">
+          <h2 id="footer-kontakt">Kontakt</h2>
+          <p>Noch Fragen offen, etwas verloren oder gefunden?</p>
+          <ul class="footer-social" aria-label="Soziale Netzwerke">
+            <li>Instagram</li>
+            <li>Facebook</li>
+            <li>X</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-legal page-width">
+        <li>Impressum</li>
+        <li>Datenschutzerklärung</li>
+        <li>Quellen</li>
+        <li>Newsletter</li>
+        <li>Erklärung zur Barrierefreiheit</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

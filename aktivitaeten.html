@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finde Veranstaltungen, geführte Erlebnisse und Aktivitäten in und rund um den Königsforst.">
+  <title>Alle Veranstaltungen – Königsforst</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
+      <a class="brand-mark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <a class="brand-wordmark" href="index.html" aria-label="Königsforst – Startseite">
+        <img src="assets/Grafiken/Logo.png" alt="">
+      </a>
+      <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen">
+        <span class="burger-icon" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
+        <a class="nav-upcoming" href="routen.html">Routen</a>
+        <a class="nav-upcoming" href="aktivitaeten.html" aria-current="page">Aktivitäten</a>
+        <a class="nav-upcoming" href="sehenswertes.html">Sehenswertes</a>
+        <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" class="activities-page" data-activities-page>
+    <header class="activities-heading page-width">
+      <p class="eyebrow">Unterwegs im Wald</p>
+      <h1>Alle Veranstaltungen</h1>
+      <p>Entdecke Veranstaltungen, geführte Erlebnisse und weitere Aktivitäten in und rund um den Königsforst. Termine und Verfügbarkeit können sich ändern – prüfe die Angaben vor der Anmeldung beim jeweiligen Anbieter.</p>
+    </header>
+
+    <section class="activity-gallery page-width" aria-label="Waldmomente">
+      <figure>
+        <img src="assets/Bilder/Wald-Frühjahr-2.JPG" alt="Sonnenlicht fällt durch die Bäume auf einen Weg im Wald.">
+      </figure>
+      <figure>
+        <img src="assets/Bilder/Tafel-web.jpg" alt="Eine Informationstafel in einem hölzernen Unterstand im Wald.">
+      </figure>
+      <figure>
+        <img src="assets/Bilder/Moos-4-web.jpg" alt="Grünes Moos bedeckt einen Baumstumpf zwischen herabgefallenem Laub.">
+      </figure>
+    </section>
+
+    <section class="activity-browser page-width" aria-labelledby="activity-browser-title">
+      <div class="activity-browser-heading">
+        <div>
+          <p class="eyebrow">Veranstaltungen und Ideen</p>
+          <h2 id="activity-browser-title">Finde dein nächstes Wald-Erlebnis</h2>
+        </div>
+      </div>
+
+      <form class="activity-filters" data-activity-filters role="search">
+        <label>
+          Stichwort
+          <input type="search" data-activity-search placeholder="Zum Beispiel Wandern">
+        </label>
+        <label>
+          Thema
+          <select data-activity-category>
+            <option value="">Alle Themen</option>
+          </select>
+        </label>
+        <label>
+          Veranstaltungen ab
+          <input type="date" data-activity-date>
+        </label>
+        <button class="activity-filter-reset" type="reset">Zurücksetzen</button>
+      </form>
+
+      <p class="activity-result-count" data-activity-count role="status" aria-live="polite">Veranstaltungen und Aktivitäten werden geladen …</p>
+      <div class="activity-results" data-activity-results></div>
+      <p class="activity-empty" data-activity-empty hidden>Keine passenden Aktivitäten oder Veranstaltungen gefunden.</p>
+      <p class="activity-load-error" data-activity-error role="alert" hidden>Die Aktivitäten konnten nicht geladen werden. Bitte versuche es später erneut.</p>
+    </section>
+
+    <dialog class="activity-dialog" data-activity-dialog aria-labelledby="activity-dialog-title">
+      <div class="activity-dialog-inner">
+        <button class="activity-dialog-close" type="button" data-activity-dialog-close aria-label="Details schließen">×</button>
+        <p class="eyebrow" data-activity-dialog-category></p>
+        <h2 class="activity-dialog-title" id="activity-dialog-title" data-activity-dialog-title></h2>
+        <div data-activity-dialog-body></div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand-area">
+      <a class="footer-brand" href="index.html" aria-label="Königsforst – zurück zum Anfang">
+        <img class="footer-wordmark" src="assets/Grafiken/Logo.png" alt="">
+        <img class="footer-symbol" src="assets/Grafiken/Logo-Icon.png" alt="">
+      </a>
+      <p class="footer-credit">Ein studentisches Projekt der KISD</p>
+    </div>
+    <div class="footer-main">
+      <div class="footer-columns page-width">
+        <section class="footer-column" aria-labelledby="footer-routen">
+          <h2 id="footer-routen">Routen</h2>
+          <ul>
+            <li>Wandern</li>
+            <li>Radfahren</li>
+            <li>Reiten</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-aktivitaeten">
+          <h2 id="footer-aktivitaeten">Aktivitäten</h2>
+          <ul>
+            <li>Wanderungen</li>
+            <li>Sport</li>
+            <li>Erleben &amp; Entdecken</li>
+            <li>Für Familien</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-sehenswertes">
+          <h2 id="footer-sehenswertes">Sehenswertes</h2>
+          <ul>
+            <li>Hütte</li>
+            <li>Gewässer</li>
+            <li>Naturdenkmal</li>
+            <li>Hügel</li>
+          </ul>
+        </section>
+        <section class="footer-column" aria-labelledby="footer-hinweise">
+          <h2 id="footer-hinweise">Hinweise</h2>
+          <ul>
+            <li>FAQ</li>
+            <li>Flora und Fauna</li>
+            <li>Lost &amp; Found</li>
+            <li>Notfall</li>
+          </ul>
+        </section>
+        <section class="footer-column footer-contact" aria-labelledby="footer-kontakt">
+          <h2 id="footer-kontakt">Kontakt</h2>
+          <p>Noch Fragen offen, etwas verloren oder gefunden?</p>
+          <ul class="footer-social" aria-label="Soziale Netzwerke">
+            <li>Instagram</li>
+            <li>Facebook</li>
+            <li>X</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-legal page-width">
+        <li>Impressum</li>
+        <li>Datenschutzerklärung</li>
+        <li>Quellen</li>
+        <li>Newsletter</li>
+        <li>Erklärung zur Barrierefreiheit</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

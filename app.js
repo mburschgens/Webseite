@@ -48,13 +48,16 @@ function renderFeatured(items) {
 
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
-	moreCard.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
+	const moreLink = element("a", "destination-more-link");
+	moreLink.href = "sehenswertes.html";
+	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(
 		element("span", "destination-more-label", "weitere anschauen"),
 		element("span", "destination-more-arrow", "→")
 	);
-	moreCard.append(moreContent);
+	moreLink.append(moreContent);
+	moreCard.append(moreLink);
 	cards.append(moreCard);
 
 	featuredTrack.replaceChildren(cards);
@@ -226,6 +229,196 @@ function initializeEvents() {
 	}
 }
 
+async function initializeActivitiesPage() {
+	const page = document.querySelector("[data-activities-page]");
+	if (!page) return;
+
+	const form = page.querySelector("[data-activity-filters]");
+	const search = page.querySelector("[data-activity-search]");
+	const category = page.querySelector("[data-activity-category]");
+	const dateFilter = page.querySelector("[data-activity-date]");
+	const results = page.querySelector("[data-activity-results]");
+	const resultCount = page.querySelector("[data-activity-count]");
+	const emptyMessage = page.querySelector("[data-activity-empty]");
+	const errorMessage = page.querySelector("[data-activity-error]");
+	const dialog = page.querySelector("[data-activity-dialog]");
+	const dialogCategory = dialog?.querySelector("[data-activity-dialog-category]");
+	const dialogTitle = dialog?.querySelector("[data-activity-dialog-title]");
+	const dialogBody = dialog?.querySelector("[data-activity-dialog-body]");
+	const dialogClose = dialog?.querySelector("[data-activity-dialog-close]");
+	if (!form || !search || !category || !dateFilter || !results || !resultCount
+		|| !emptyMessage || !errorMessage || !dialog || !dialogCategory || !dialogTitle || !dialogBody || !dialogClose) return;
+
+	const photos = [
+		"assets/Bilder/Wald-Frühjahr-2.JPG",
+		"assets/Bilder/Tafel-web.jpg",
+		"assets/Bilder/Moos-4-web.jpg",
+		"assets/Bilder/Wald-7-web.jpg",
+		"assets/Bilder/Tipi-Hund-web.jpg"
+	];
+	const today = new Date();
+	const todayValue = [
+		today.getFullYear(),
+		String(today.getMonth() + 1).padStart(2, "0"),
+		String(today.getDate()).padStart(2, "0")
+	].join("-");
+
+	const appendFact = (list, label, value, link) => {
+		if (!value) return;
+		list.append(element("dt", "", label));
+		const description = element("dd");
+		if (link) {
+			const anchor = element("a", "", value);
+			anchor.href = link;
+			description.append(anchor);
+		} else {
+			description.textContent = value;
+		}
+		list.append(description);
+	};
+
+	const openDetails = (item) => {
+		dialogCategory.textContent = item.category;
+		dialogTitle.textContent = item.title;
+		dialogBody.replaceChildren();
+		dialogBody.append(
+			element("p", "activity-dialog-description", item.description || item.text)
+		);
+
+		const facts = element("dl", "activity-dialog-facts");
+		if (item.dateLabel) appendFact(facts, "Datum", item.dateLabel);
+		if (item.startDate) appendFact(facts, "Uhrzeit", item.time || "Noch nicht bestätigt");
+		if (item.duration) appendFact(facts, "Dauer", item.duration);
+		if (item.location) appendFact(facts, "Ort", item.location);
+		if (item.price) appendFact(facts, "Kosten", item.price);
+		if (item.registration) appendFact(facts, "Anmeldung", item.registration, item.registrationUrl);
+		if (item.status) appendFact(facts, "Hinweis", item.status);
+		if (facts.children.length) dialogBody.append(facts);
+		if (item.details) dialogBody.append(element("p", "activity-dialog-note", item.details));
+
+		if (item.provider) {
+			const provider = item.providerUrl
+				? element("a", "activity-dialog-provider", `Weitere Informationen: ${item.provider}`)
+				: element("p", "activity-dialog-provider", `Anbieter: ${item.provider}`);
+			if (item.providerUrl) provider.href = item.providerUrl;
+			dialogBody.append(provider);
+		} else if (item.source) {
+			const source = item.sourceUrl
+				? element("a", "activity-dialog-provider", `Quelle: ${item.source}`)
+				: element("p", "activity-dialog-provider", `Quelle: ${item.source}`);
+			if (item.sourceUrl) source.href = item.sourceUrl;
+			dialogBody.append(source);
+		}
+
+		dialog.showModal();
+	};
+
+	const createCard = (item, index) => {
+		const card = element("article", "activity-card");
+		const imageWrap = element("div", "activity-card-image");
+		const image = element("img");
+		image.src = photos[index % photos.length];
+		image.alt = "";
+		image.loading = "lazy";
+		imageWrap.append(image);
+
+		const copy = element("div", "activity-card-copy");
+		copy.append(element("p", "eyebrow", item.category));
+		const dateLine = element("p", "activity-card-date");
+		if (item.dateLabel) {
+			const time = element("time", "", item.dateLabel);
+			time.dateTime = item.startDate;
+			dateLine.append(time, document.createTextNode(" · "));
+			dateLine.append(document.createTextNode(item.time || "Uhrzeit noch nicht bestätigt"));
+		} else {
+			dateLine.textContent = "Aktivität ohne festen Termin";
+		}
+		copy.append(dateLine, element("h3", "activity-card-title", item.title));
+		copy.append(element("p", "activity-card-description", item.description || item.text));
+		if (item.location) {
+			const location = element("p", "activity-card-location");
+			location.append(element("strong", "", "Ort: "), document.createTextNode(item.location));
+			copy.append(location);
+		}
+
+		const button = element("button", "activity-card-button", "Mehr erfahren");
+		button.type = "button";
+		button.addEventListener("click", () => openDetails(item));
+		copy.append(button);
+		card.append(imageWrap, copy);
+		return card;
+	};
+
+	const renderResults = (items) => {
+		const searchTerm = search.value.trim().toLocaleLowerCase("de");
+		const selectedCategory = category.value;
+		const selectedDate = dateFilter.value;
+		const filtered = items.filter((item) => {
+			if (selectedCategory && item.category !== selectedCategory) return false;
+			if (selectedDate && (!item.startDate || item.endDate < selectedDate)) return false;
+			const searchable = [
+				item.title, item.category, item.description, item.text, item.location, item.dateLabel
+			].filter(Boolean).join(" ").toLocaleLowerCase("de");
+			return !searchTerm || searchable.includes(searchTerm);
+		}).sort((first, second) => {
+			if (first.startDate && second.startDate) return first.startDate.localeCompare(second.startDate);
+			if (first.startDate) return -1;
+			if (second.startDate) return 1;
+			return first.title.localeCompare(second.title, "de");
+		});
+
+		results.replaceChildren(...filtered.map(createCard));
+		resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "Ergebnis" : "Ergebnisse"}`;
+		emptyMessage.hidden = filtered.length !== 0;
+	};
+
+	try {
+		const response = await fetch("data/koenigsforst.json", { cache: "no-cache" });
+		if (!response.ok) throw new Error(`Aktivitäten konnten nicht geladen werden: HTTP ${response.status}`);
+		const data = await response.json();
+		if (!Array.isArray(data.activities) || !Array.isArray(data.events)) {
+			throw new Error("Die Aktivitäten- und Veranstaltungseinträge fehlen oder sind ungültig.");
+		}
+
+		const activities = data.activities.map((item) => {
+			if (!item.title || !item.category || !item.text) {
+				throw new Error(`Der Aktivitätseintrag "${item.title || "unbekannt"}" ist unvollständig.`);
+			}
+			return { ...item, type: "activity" };
+		});
+		const events = data.events.map((item) => {
+			if (!item.title || !item.category || !item.startDate || !item.endDate || !item.dateLabel) {
+				throw new Error(`Der Veranstaltungseintrag "${item.title || "unbekannt"}" ist unvollständig.`);
+			}
+			return { ...item, type: "event" };
+		}).filter((item) => item.endDate >= todayValue);
+		const items = [...events, ...activities];
+
+		const allOption = element("option", "", "Alle Themen");
+		allOption.value = "";
+		category.replaceChildren(allOption);
+		const categories = [...new Set(items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "de"));
+		for (const name of categories) {
+			const option = element("option", "", name);
+			option.value = name;
+			category.append(option);
+		}
+
+		form.addEventListener("input", () => renderResults(items));
+		form.addEventListener("change", () => renderResults(items));
+		form.addEventListener("reset", () => requestAnimationFrame(() => renderResults(items)));
+		dialogClose.addEventListener("click", () => dialog.close());
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+		renderResults(items);
+	} catch (error) {
+		console.error(error);
+		resultCount.textContent = "";
+		errorMessage.hidden = false;
+	}
+}
+
 function initializeImageCarousel() {
 	const carousel = document.querySelector("[data-image-carousel]");
 	const track = carousel?.querySelector("[data-gallery-track]");
@@ -307,13 +500,14 @@ function initializeCarousels() {
 				next.disabled = activeFactIndex === factCards.length - 1;
 				return;
 			}
+			if (controls) controls.hidden = !hasOverflow && !controls.classList.contains("route-slider-controls");
 			previous.disabled = track.scrollLeft <= 1;
 			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
 		};
 
 		const scroll = (direction) => {
 			const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-			if (track.classList.contains("destination-track") || factCards.length) {
+			if (track.classList.contains("destination-track") || track.classList.contains("route-track") || factCards.length) {
 				const cards = [...track.children];
 				const snapStart = getSnapStart();
 				const currentIndex = getClosestCardIndex(cards, snapStart);
@@ -357,6 +551,462 @@ async function loadFeatured() {
 	}
 }
 
+function initializeAttractionsPage() {
+	const page = document.querySelector("[data-destinations-page]");
+	if (!page) return;
+
+	const map = page.querySelector("[data-destination-map]");
+	const tiles = page.querySelector("[data-destination-map-tiles]");
+	const markers = page.querySelector("[data-destination-map-markers]");
+	const mapStatus = page.querySelector("[data-destination-map-status]");
+	const filterButtons = [...page.querySelectorAll("[data-destination-filter]")];
+	const results = page.querySelector("[data-destination-results]");
+	const resultCount = page.querySelector("[data-destination-count]");
+	const emptyMessage = page.querySelector("[data-destination-empty]");
+	const errorMessage = page.querySelector("[data-destination-error]");
+	const detailDialog = page.querySelector("[data-destination-detail-dialog]");
+	const mapDialog = page.querySelector("[data-destination-map-dialog]");
+	const mapFrame = page.querySelector("[data-destination-map-frame]");
+	const mapDialogSlot = page.querySelector("[data-destination-map-dialog-slot]");
+	const expandMap = page.querySelector("[data-destination-map-expand]");
+	const closeMap = page.querySelector("[data-destination-map-close]");
+
+	if (
+		!map || !tiles || !markers || !mapStatus || !filterButtons.length || !results
+		|| !resultCount || !emptyMessage || !errorMessage || !detailDialog
+		|| !mapDialog || !mapFrame || !mapDialogSlot || !expandMap || !closeMap
+	) return;
+
+	const tileSize = 256;
+	const project = (latitude, longitude, zoom) => {
+		const scale = tileSize * 2 ** zoom;
+		const boundedLatitude = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+		const radians = boundedLatitude * Math.PI / 180;
+		return {
+			x: (longitude + 180) / 360 * scale,
+			y: (1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2 * scale
+		};
+	};
+	const unproject = (x, y, zoom) => {
+		const scale = tileSize * 2 ** zoom;
+		const longitude = x / scale * 360 - 180;
+		const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / scale))) * 180 / Math.PI;
+		return { latitude, longitude };
+	};
+	const state = {
+		center: { latitude: 50.933, longitude: 7.151 },
+		zoom: 12,
+		userChangedView: false
+	};
+	let destinations = [];
+	let selectedCategory = "Alle";
+	let hasTileError = false;
+	let drag = null;
+	let lastDetailTrigger = null;
+	const returnSlot = mapFrame.parentElement;
+	if (!returnSlot) return;
+
+	const getVisibleDestinations = () => destinations.filter((destination) => (
+		selectedCategory === "Alle" || destination.category === selectedCategory
+	));
+
+	const openDestinationDetails = (destination, trigger) => {
+		const title = detailDialog.querySelector("[data-destination-detail-title]");
+		const category = detailDialog.querySelector("[data-destination-detail-category]");
+		const status = detailDialog.querySelector("[data-destination-detail-status]");
+		const text = detailDialog.querySelector("[data-destination-detail-text]");
+		const imageContainer = detailDialog.querySelector("[data-destination-detail-image]");
+		const locationNote = detailDialog.querySelector("[data-destination-detail-location]");
+		const source = detailDialog.querySelector("[data-destination-detail-source]");
+		const directions = detailDialog.querySelector("[data-destination-detail-directions]");
+		if (!title || !category || !status || !text || !imageContainer || !locationNote || !source || !directions) return;
+
+		title.textContent = destination.name;
+		category.textContent = destination.category;
+		status.textContent = destination.status || "Noch nicht bestätigt";
+		text.textContent = destination.text;
+		imageContainer.replaceChildren();
+		if (destination.image) {
+			const image = element("img", "", "");
+			image.src = destination.image;
+			image.alt = destination.imageAlt || "";
+			image.decoding = "async";
+			imageContainer.append(image);
+		} else {
+			imageContainer.append(element("p", "destination-image-placeholder", "Noch kein Foto vorhanden"));
+		}
+
+		const hasCoordinates = Array.isArray(destination.coordinates)
+			&& destination.coordinates.length === 2
+			&& destination.coordinates.every(Number.isFinite);
+		locationNote.textContent = hasCoordinates
+			? `Kartenposition: ${destination.coordinateSource || "Quelle siehe unten"}.`
+			: "Die genaue Kartenposition ist noch nicht bestätigt.";
+		directions.hidden = !hasCoordinates;
+		if (hasCoordinates) {
+			const [latitude, longitude] = destination.coordinates;
+			directions.href = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`;
+		}
+
+		source.replaceChildren(document.createTextNode("Quelle: "));
+		if (destination.sourceUrl) {
+			const sourceLink = element("a", "", destination.source || destination.sourceUrl);
+			sourceLink.href = destination.sourceUrl;
+			sourceLink.target = "_blank";
+			sourceLink.rel = "noopener noreferrer";
+			source.append(sourceLink);
+		} else {
+			source.append(document.createTextNode(destination.source || "Noch nicht angegeben"));
+		}
+
+		lastDetailTrigger = trigger;
+		detailDialog.showModal();
+		detailDialog.querySelector("[data-destination-detail-close]")?.focus();
+	};
+
+	const renderCards = () => {
+		const visible = getVisibleDestinations();
+		const cards = visible.map((destination) => {
+			const card = element("article", "destination-list-card");
+			card.setAttribute("role", "listitem");
+
+			const imageWrap = element("div", "destination-list-image");
+			if (destination.image) {
+				const image = element("img");
+				image.src = destination.image;
+				image.alt = destination.imageAlt || "";
+				image.loading = "lazy";
+				image.decoding = "async";
+				imageWrap.append(image);
+			} else {
+				imageWrap.append(element("span", "destination-image-placeholder", "Foto noch nicht vorhanden"));
+			}
+
+			const copy = element("div", "destination-list-copy");
+			copy.append(
+				element("p", "eyebrow", destination.category),
+				element("h3", "", destination.name),
+				element("p", "destination-list-text", destination.text)
+			);
+			const statusLine = element("p", "destination-status", destination.status || "Noch nicht bestätigt");
+			copy.append(statusLine);
+
+			const actions = element("div", "destination-list-actions");
+			const details = element("button", "destination-detail-button", "Mehr erfahren");
+			details.type = "button";
+			details.addEventListener("click", () => openDestinationDetails(destination, details));
+			actions.append(details);
+
+			if (Array.isArray(destination.coordinates) && destination.coordinates.length === 2) {
+				const [latitude, longitude] = destination.coordinates;
+				const mapLink = element("a", "destination-directions-link", "In OpenStreetMap ansehen");
+				mapLink.href = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`;
+				mapLink.target = "_blank";
+				mapLink.rel = "noopener noreferrer";
+				actions.append(mapLink);
+			} else {
+				actions.append(element("span", "destination-location-note", "Kartenposition noch nicht bestätigt"));
+			}
+
+			copy.append(actions);
+			card.append(imageWrap, copy);
+			return card;
+		});
+		results.replaceChildren(...cards);
+		emptyMessage.hidden = visible.length > 0;
+		resultCount.textContent = `${visible.length} ${visible.length === 1 ? "Ort" : "Orte"} angezeigt.`;
+	};
+
+	const getFitView = (width, height, pointDestinations) => {
+		const points = pointDestinations.map((destination) => project(
+			destination.coordinates[0],
+			destination.coordinates[1],
+			17
+		));
+		for (let zoom = 17; zoom >= 8; zoom -= 1) {
+			const projected = pointDestinations.map((destination) => project(
+				destination.coordinates[0],
+				destination.coordinates[1],
+				zoom
+			));
+			const minX = Math.min(...projected.map((point) => point.x));
+			const maxX = Math.max(...projected.map((point) => point.x));
+			const minY = Math.min(...projected.map((point) => point.y));
+			const maxY = Math.max(...projected.map((point) => point.y));
+			if (maxX - minX <= width - 100 && maxY - minY <= height - 100) {
+				return {
+					zoom,
+					center: unproject((minX + maxX) / 2, (minY + maxY) / 2, zoom)
+				};
+			}
+		}
+		return {
+			zoom: 8,
+			center: unproject(
+				(Math.min(...points.map((point) => point.x)) + Math.max(...points.map((point) => point.x))) / 2,
+				(Math.min(...points.map((point) => point.y)) + Math.max(...points.map((point) => point.y))) / 2,
+				17
+			)
+		};
+	};
+
+	const updateMapStatus = (pointDestinations) => {
+		const unlocatedCount = getVisibleDestinations().length - pointDestinations.length;
+		const messages = [
+			`${pointDestinations.length} bestätigte Kartenpositionen`,
+			unlocatedCount ? `${unlocatedCount} ${unlocatedCount === 1 ? "Ort" : "Orte"} ohne bestätigte Kartenposition` : ""
+		].filter(Boolean);
+		if (hasTileError) messages.push("Die OpenStreetMap-Kartengrundlage konnte nicht vollständig geladen werden");
+		mapStatus.textContent = `${messages.join("; ")}.`;
+	};
+
+	const renderMap = () => {
+		const width = map.clientWidth;
+		const height = map.clientHeight;
+		if (!width || !height || !destinations.length) return;
+
+		const pointDestinations = getVisibleDestinations().filter((destination) => (
+			Array.isArray(destination.coordinates)
+			&& destination.coordinates.length === 2
+			&& destination.coordinates.every(Number.isFinite)
+		));
+		if (!pointDestinations.length) {
+			tiles.replaceChildren();
+			markers.replaceChildren();
+			page.querySelector("[data-destination-map-world]").style.transform = "";
+			delete map.dataset.selectedDestination;
+			const popup = page.querySelector("[data-destination-map-popup]");
+			if (popup) popup.hidden = true;
+			mapStatus.textContent = "Für diese Kategorie liegen noch keine bestätigten Kartenpositionen vor.";
+			return;
+		}
+
+		if (!state.userChangedView) Object.assign(state, getFitView(width, height, pointDestinations));
+		const centerPoint = project(state.center.latitude, state.center.longitude, state.zoom);
+		const firstX = Math.floor((centerPoint.x - width / 2) / tileSize) - 1;
+		const lastX = Math.floor((centerPoint.x + width / 2) / tileSize) + 1;
+		const firstY = Math.floor((centerPoint.y - height / 2) / tileSize) - 1;
+		const lastY = Math.floor((centerPoint.y + height / 2) / tileSize) + 1;
+		const tileCount = 2 ** state.zoom;
+		const tileNodes = [];
+
+		for (let tileY = firstY; tileY <= lastY; tileY += 1) {
+			if (tileY < 0 || tileY >= tileCount) continue;
+			for (let tileX = firstX; tileX <= lastX; tileX += 1) {
+				const wrappedX = ((tileX % tileCount) + tileCount) % tileCount;
+				const image = element("img", "destination-map-tile");
+				image.alt = "";
+				image.draggable = false;
+				image.decoding = "async";
+				image.style.left = `${tileX * tileSize - centerPoint.x + width / 2}px`;
+				image.style.top = `${tileY * tileSize - centerPoint.y + height / 2}px`;
+				image.addEventListener("error", () => {
+					if (hasTileError) return;
+					hasTileError = true;
+					updateMapStatus(pointDestinations);
+				}, { once: true });
+				image.src = `https://tile.openstreetmap.org/${state.zoom}/${wrappedX}/${tileY}.png`;
+				tileNodes.push(image);
+			}
+		}
+		tiles.replaceChildren(...tileNodes);
+
+		const markerNodes = pointDestinations.map((destination, index) => {
+			const [latitude, longitude] = destination.coordinates;
+			const point = project(latitude, longitude, state.zoom);
+			const marker = element("button", "destination-map-marker", String(index + 1));
+			marker.type = "button";
+			marker.style.left = `${point.x - centerPoint.x + width / 2}px`;
+			marker.style.top = `${point.y - centerPoint.y + height / 2}px`;
+			marker.setAttribute("aria-label", `${destination.name} auf der Karte anzeigen`);
+			marker.setAttribute("aria-pressed", String(destination.id === map.dataset.selectedDestination));
+			marker.addEventListener("click", () => {
+				map.dataset.selectedDestination = destination.id;
+				const popup = page.querySelector("[data-destination-map-popup]");
+				const popupTitle = page.querySelector("[data-destination-popup-title]");
+				const popupCategory = page.querySelector("[data-destination-popup-category]");
+				const popupText = page.querySelector("[data-destination-popup-text]");
+				const popupDetails = page.querySelector("[data-destination-popup-details]");
+				if (!popup || !popupTitle || !popupCategory || !popupText || !popupDetails) return;
+				popupTitle.textContent = destination.name;
+				popupCategory.textContent = destination.category;
+				popupText.textContent = destination.text;
+				popupDetails.onclick = () => openDestinationDetails(destination, marker);
+				popup.hidden = false;
+				for (const node of markers.querySelectorAll(".destination-map-marker")) {
+					node.setAttribute("aria-pressed", String(node === marker));
+				}
+			});
+			return marker;
+		});
+		markers.replaceChildren(...markerNodes);
+		const selectedDestination = destinations.find((destination) => destination.id === map.dataset.selectedDestination);
+		if (!selectedDestination || !pointDestinations.includes(selectedDestination)) {
+			delete map.dataset.selectedDestination;
+			const popup = page.querySelector("[data-destination-map-popup]");
+			if (popup) popup.hidden = true;
+		}
+		updateMapStatus(pointDestinations);
+	};
+
+	const setZoom = (change) => {
+		state.zoom = Math.max(8, Math.min(17, state.zoom + change));
+		state.userChangedView = true;
+		renderMap();
+	};
+
+	const closeMapDialog = () => {
+		if (!mapDialog.open) return;
+		mapDialog.close();
+		expandMap.setAttribute("aria-expanded", "false");
+		expandMap.setAttribute("aria-label", "Karte vergrößern");
+	};
+	expandMap.addEventListener("click", () => {
+		if (mapDialog.open) {
+			closeMapDialog();
+			return;
+		}
+		mapDialogSlot.append(mapFrame);
+		mapDialog.showModal();
+		expandMap.setAttribute("aria-expanded", "true");
+		expandMap.setAttribute("aria-label", "Karte verkleinern");
+		closeMap.focus();
+		requestAnimationFrame(renderMap);
+	});
+	closeMap.addEventListener("click", closeMapDialog);
+	mapDialog.addEventListener("close", () => {
+		returnSlot.append(mapFrame);
+		expandMap.setAttribute("aria-expanded", "false");
+		expandMap.setAttribute("aria-label", "Karte vergrößern");
+		expandMap.focus();
+		requestAnimationFrame(renderMap);
+	});
+	mapDialog.addEventListener("click", (event) => {
+		if (event.target === mapDialog) closeMapDialog();
+	});
+	detailDialog.querySelector("[data-destination-detail-close]")?.addEventListener("click", () => detailDialog.close());
+	detailDialog.addEventListener("click", (event) => {
+		if (event.target === detailDialog) detailDialog.close();
+	});
+	detailDialog.addEventListener("close", () => lastDetailTrigger?.focus());
+
+	for (const button of page.querySelectorAll("[data-destination-map-zoom]")) {
+		button.addEventListener("click", () => setZoom(button.dataset.destinationMapZoom === "in" ? 1 : -1));
+	}
+	page.querySelector("[data-destination-map-reset]")?.addEventListener("click", () => {
+		state.userChangedView = false;
+		renderMap();
+	});
+	page.querySelector("[data-destination-popup-close]")?.addEventListener("click", () => {
+		const popup = page.querySelector("[data-destination-map-popup]");
+		if (popup) popup.hidden = true;
+	});
+	map.addEventListener("keydown", (event) => {
+		if (event.target !== map) return;
+		if (event.key === "+" || event.key === "=") setZoom(1);
+		else if (event.key === "-") setZoom(-1);
+		else if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
+			event.preventDefault();
+			const centerPoint = project(state.center.latitude, state.center.longitude, state.zoom);
+			const offset = 80;
+			const x = centerPoint.x + (event.key === "ArrowLeft" ? -offset : event.key === "ArrowRight" ? offset : 0);
+			const y = centerPoint.y + (event.key === "ArrowUp" ? -offset : event.key === "ArrowDown" ? offset : 0);
+			state.center = unproject(x, y, state.zoom);
+			state.userChangedView = true;
+			renderMap();
+		}
+	});
+	map.addEventListener("pointerdown", (event) => {
+		if (event.button !== 0 || event.target.closest("button, a")) return;
+		drag = {
+			pointerId: event.pointerId,
+			x: event.clientX,
+			y: event.clientY,
+			centerPoint: project(state.center.latitude, state.center.longitude, state.zoom),
+			moved: false
+		};
+		map.setPointerCapture(event.pointerId);
+	});
+	map.addEventListener("pointermove", (event) => {
+		if (!drag || drag.pointerId !== event.pointerId) return;
+		const deltaX = event.clientX - drag.x;
+		const deltaY = event.clientY - drag.y;
+		if (Math.hypot(deltaX, deltaY) > 3) drag.moved = true;
+		if (drag.moved) {
+			map.classList.add("is-dragging");
+			page.querySelector("[data-destination-map-world]").style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
+		}
+	});
+	const finishDrag = (event) => {
+		if (!drag || drag.pointerId !== event.pointerId) return;
+		if (drag.moved) {
+			state.center = unproject(
+				drag.centerPoint.x - (event.clientX - drag.x),
+				drag.centerPoint.y - (event.clientY - drag.y),
+				state.zoom
+			);
+			state.userChangedView = true;
+		}
+		drag = null;
+		map.classList.remove("is-dragging");
+		renderMap();
+	};
+	map.addEventListener("pointerup", finishDrag);
+	map.addEventListener("pointercancel", finishDrag);
+	map.addEventListener("dblclick", (event) => {
+		if (event.target.closest("button, a")) return;
+		event.preventDefault();
+		setZoom(1);
+	});
+	if ("ResizeObserver" in window) {
+		new ResizeObserver(renderMap).observe(map);
+	} else {
+		window.addEventListener("resize", renderMap);
+	}
+
+	for (const filter of filterButtons) {
+		filter.addEventListener("click", () => {
+			selectedCategory = filter.dataset.destinationFilter || "Alle";
+			for (const button of filterButtons) {
+				button.setAttribute("aria-pressed", String(button === filter));
+			}
+			renderCards();
+			renderMap();
+		});
+	}
+
+	const loadDestinations = async () => {
+		try {
+			const response = await fetch("data/koenigsforst.json", { cache: "no-cache" });
+			if (!response.ok) throw new Error(`Ausflugsziele konnten nicht geladen werden: HTTP ${response.status}`);
+			const data = await response.json();
+			if (!Array.isArray(data.destinations) || data.destinations.length === 0 || !Array.isArray(data.featured)) {
+				throw new Error("Die Ausflugsziele fehlen oder sind ungültig.");
+			}
+			const featuredById = new Map(data.featured.map((item) => [item.id, item]));
+			destinations = data.destinations.map((destination) => {
+				if (!destination.id || !destination.name || !destination.category || !destination.text) {
+					throw new Error(`Das Ausflugsziel "${destination.name || "unbekannt"}" ist unvollständig.`);
+				}
+				const featured = featuredById.get(destination.featuredId || destination.id);
+				return {
+					...destination,
+					image: featured?.image || destination.image || "",
+					imageAlt: featured?.imageAlt || destination.imageAlt || ""
+				};
+			});
+			renderCards();
+			renderMap();
+			errorMessage.hidden = true;
+		} catch (error) {
+			console.error(error);
+			errorMessage.hidden = false;
+			resultCount.textContent = "Die Ausflugsziele konnten nicht geladen werden.";
+		}
+	};
+	loadDestinations();
+}
+
 function getDistanceValue(value) {
 	const match = value.match(/(\d+(?:[,.]\d+)?)\s*km/i);
 	return match ? Number(match[1].replace(",", ".")) : Number.NaN;
@@ -380,12 +1030,13 @@ function getDifficultyValue(value) {
 	return Number.NaN;
 }
 
-function createRouteCard(item, groupName, source, sourceUrl, order) {
+function createRouteCard(item, groupName, source, sourceUrl, downloadNote, imageUrl, order) {
 	if (!item.name || !item.start || !item.distance || !item.duration || !item.difficulty) {
 		throw new Error(`Die Route "${item.name || "unbekannt"}" ist unvollständig.`);
 	}
+	if (!imageUrl) throw new Error(`Für die Route "${item.name}" fehlt ein Bild.`);
 
-	const card = element("article", "route-card");
+	const card = element("article", "route-slide");
 	card.setAttribute("role", "listitem");
 	card.dataset.order = String(order);
 	card.dataset.distance = String(getDistanceValue(item.distance));
@@ -394,8 +1045,16 @@ function createRouteCard(item, groupName, source, sourceUrl, order) {
 
 	const titleId = `route-titel-${order}`;
 	card.setAttribute("aria-labelledby", titleId);
-	const heading = element("h3", "", item.name);
+	const image = element("img", "route-slide-image");
+	image.src = imageUrl;
+	image.alt = "";
+	image.loading = "lazy";
+	image.decoding = "async";
+
+	const copy = element("div", "route-slide-copy");
+	const heading = element("h4", "route-slide-title", item.name);
 	heading.id = titleId;
+	copy.append(element("p", "eyebrow route-slide-group", groupName), heading);
 
 	const metadata = element("dl", "route-card-meta");
 	for (const [label, value] of [
@@ -404,15 +1063,16 @@ function createRouteCard(item, groupName, source, sourceUrl, order) {
 		["Anspruch", item.difficulty]
 	]) {
 		const pair = element("div");
-		pair.append(element("dt", "", label), element("dd", "", value));
+		pair.append(element("dt", "visually-hidden", label), element("dd", "", value));
 		metadata.append(pair);
 	}
+	copy.append(metadata);
 
 	const start = element("p", "route-card-start");
 	start.append(element("strong", "", "Start: "), document.createTextNode(item.start));
+	copy.append(start);
 
-	card.append(element("p", "eyebrow", groupName), heading, metadata, start);
-	if (item.note) card.append(element("p", "route-card-note", item.note));
+	if (item.note) copy.append(element("p", "route-card-note", item.note));
 
 	const sourceLine = element("p", "route-card-source");
 	sourceLine.append(document.createTextNode("Quelle: "));
@@ -425,7 +1085,24 @@ function createRouteCard(item, groupName, source, sourceUrl, order) {
 	} else {
 		sourceLine.append(document.createTextNode(source));
 	}
-	card.append(sourceLine);
+	copy.append(sourceLine);
+
+	if (item.downloadUrl) {
+		const downloadLink = element("a", "route-download", "Strecke runterladen");
+		downloadLink.href = item.downloadUrl;
+		downloadLink.target = "_blank";
+		downloadLink.rel = "noopener noreferrer";
+		copy.append(downloadLink);
+		if (downloadNote) copy.append(element("p", "route-download-note", downloadNote));
+	} else {
+		const unavailableNote = element("p", "route-download-note", "Für diese Route ist derzeit keine GPX-Datei bestätigt.");
+		const unavailableButton = element("button", "route-download", "Strecke runterladen");
+		unavailableButton.type = "button";
+		unavailableButton.disabled = true;
+		copy.append(unavailableButton, unavailableNote);
+	}
+
+	card.append(image, copy);
 	return card;
 }
 
@@ -480,10 +1157,11 @@ function initializeRouteDirectory() {
 			if (!Array.isArray(data.routes) || data.routes.length === 0) {
 				throw new Error("Die Routendaten fehlen oder sind ungültig.");
 			}
+			initializeMapLayers(data.routes);
 
 			const routeCards = new Map(sections.map((section) => [
 				section.dataset.routeType,
-				{ section, cards: [], count: 0 }
+				{ section, cards: [] }
 			]));
 			let order = 0;
 			for (const group of data.routes) {
@@ -493,26 +1171,39 @@ function initializeRouteDirectory() {
 					throw new Error(`Die Routengruppe "${group.group || "unbekannt"}" ist ungültig.`);
 				}
 				for (const item of group.items) {
-					target.cards.push(createRouteCard(item, group.group, group.source, group.sourceUrl, order));
-					target.count += 1;
+					const imageUrl = group.group === "Längere Wandertouren"
+						? "assets/Bilder/Wald-9.jpg"
+						: target.section.dataset.routeImage;
+					target.cards.push(createRouteCard(
+						item,
+						group.group,
+						group.source,
+						group.sourceUrl,
+						group.downloadNote,
+						imageUrl,
+						order
+					));
 					order += 1;
 				}
 			}
 
-			for (const { section, cards, count } of routeCards.values()) {
+			for (const { section, cards } of routeCards.values()) {
 				const track = section.querySelector("[data-route-track]");
 				const status = section.querySelector("[data-route-status]");
-				const countLabel = section.querySelector("[data-route-count]");
 				if (!track || !status) throw new Error("Ein Routenelement auf der Seite fehlt.");
 				track.setAttribute("role", "list");
 				track.setAttribute("aria-label", `Routen: ${section.querySelector("h2")?.textContent || ""}`);
 				track.replaceChildren(...cards);
 				status.hidden = true;
-				if (countLabel) countLabel.textContent = `${count} ${count === 1 ? "Eintrag" : "Einträge"}`;
 
 				const sortControl = section.querySelector("[data-route-sort]");
-				sortControl?.addEventListener("change", () => sortCards(track, sortControl.value));
+				sortControl?.addEventListener("change", () => {
+					sortCards(track, sortControl.value);
+					track.scrollTo({ left: 0, behavior: "auto" });
+					for (const refreshControls of carouselControlRefreshers) refreshControls();
+				});
 			}
+			for (const refreshControls of carouselControlRefreshers) refreshControls();
 		} catch (error) {
 			showError(error);
 		}
@@ -521,10 +1212,308 @@ function initializeRouteDirectory() {
 	loadRoutes();
 }
 
+function initializeMapLayers(routes) {
+	const map = document.querySelector("[data-route-map]");
+	const world = map?.querySelector("[data-map-world]");
+	const tiles = map?.querySelector("[data-map-tiles]");
+	const svg = map?.querySelector("[data-map-lines]");
+	const layers = [...document.querySelectorAll("[data-map-layer]")];
+	const status = document.querySelector("[data-map-status]");
+	if (!map || !world || !tiles || !svg || !layers.length || !status) return;
+
+	const groupTypes = {
+		"Markierte Rundwanderwege": "walking",
+		"Längere Wandertouren": "walking",
+		Radfahren: "cycling",
+		Reitwege: "horse"
+	};
+	const names = {
+		walking: "Wandern",
+		cycling: "Radfahren",
+		horse: "Reiten"
+	};
+	const colors = {
+		walking: "#e83e8c",
+		cycling: "#ffec00",
+		horse: "#2475d0"
+	};
+	const tracks = [];
+	const missingTracks = { walking: 0, cycling: 0, horse: 0 };
+
+	for (const group of routes) {
+		const type = groupTypes[group.group];
+		if (!type || !Array.isArray(group.items)) {
+			throw new Error(`Die Routengruppe "${group.group || "unbekannt"}" ist ungültig.`);
+		}
+		for (const item of group.items) {
+			if (!item.mapGeometry) {
+				missingTracks[type] += 1;
+				continue;
+			}
+			if (
+				!Array.isArray(item.mapGeometry)
+				|| item.mapGeometry.length < 2
+				|| item.mapGeometry.some((point) => (
+					!Array.isArray(point)
+					|| point.length !== 2
+					|| !Number.isFinite(point[0])
+					|| !Number.isFinite(point[1])
+				))
+			) {
+				throw new Error(`Der Kartenverlauf für "${item.name || "unbekannt"}" ist ungültig.`);
+			}
+			tracks.push({ type, name: item.name, points: item.mapGeometry });
+		}
+	}
+
+	if (!tracks.length) throw new Error("Für die Karte sind keine bestätigten Routenverläufe vorhanden.");
+
+	const tileSize = 256;
+	const project = (latitude, longitude, zoom) => {
+		const scale = tileSize * 2 ** zoom;
+		const boundedLatitude = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+		const radians = boundedLatitude * Math.PI / 180;
+		return {
+			x: (longitude + 180) / 360 * scale,
+			y: (1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2 * scale
+		};
+	};
+	const unproject = (x, y, zoom) => {
+		const scale = tileSize * 2 ** zoom;
+		const longitude = x / scale * 360 - 180;
+		const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / scale))) * 180 / Math.PI;
+		return { latitude, longitude };
+	};
+	const state = {
+		center: { latitude: 50.928, longitude: 7.145 },
+		zoom: 12,
+		userChangedView: false
+	};
+	let hasTileError = false;
+	let drag = null;
+
+	const getFitView = (width, height) => {
+		const points = tracks.flatMap((track) => track.points);
+		for (let zoom = 17; zoom >= 8; zoom -= 1) {
+			const projected = points.map(([latitude, longitude]) => project(latitude, longitude, zoom));
+			const minX = Math.min(...projected.map((point) => point.x));
+			const maxX = Math.max(...projected.map((point) => point.x));
+			const minY = Math.min(...projected.map((point) => point.y));
+			const maxY = Math.max(...projected.map((point) => point.y));
+			if (maxX - minX <= width - 72 && maxY - minY <= height - 72) {
+				return {
+					zoom,
+					center: unproject((minX + maxX) / 2, (minY + maxY) / 2, zoom)
+				};
+			}
+		}
+		return { zoom: 8, center: { latitude: 50.928, longitude: 7.145 } };
+	};
+
+	const updateStatus = () => {
+		const activeTypes = layers
+			.filter((layer) => layer.getAttribute("aria-pressed") === "true")
+			.map((layer) => names[layer.dataset.mapLayer]);
+		const visibleCount = tracks.filter((track) => (
+			layers.some((layer) => (
+				layer.dataset.mapLayer === track.type
+				&& layer.getAttribute("aria-pressed") === "true"
+			))
+		)).length;
+		const details = [];
+		if (missingTracks.walking) details.push(`${missingTracks.walking} längere Wanderrouten sind nicht eingezeichnet`);
+		if (missingTracks.horse) details.push("Reitwege sind nicht eingezeichnet");
+		if (hasTileError) details.push("Die OpenStreetMap-Kartengrundlage konnte nicht vollständig geladen werden");
+		status.textContent = `${visibleCount} Routenlinien sichtbar${activeTypes.length ? ` (${activeTypes.join(", ")})` : ""}.${details.length ? ` ${details.join("; ")}.` : ""}`;
+	};
+
+	const drawTracks = (width, height, centerPoint) => {
+		const groups = new Map();
+		for (const type of Object.keys(names)) {
+			const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+			group.dataset.routeMapCategory = type;
+			group.setAttribute("fill", "none");
+			const enabled = layers.some((layer) => (
+				layer.dataset.mapLayer === type
+				&& layer.getAttribute("aria-pressed") === "true"
+			));
+			group.setAttribute("display", enabled ? "inline" : "none");
+			groups.set(type, group);
+		}
+
+		for (const track of tracks) {
+			const pathData = track.points.map(([latitude, longitude], index) => {
+				const point = project(latitude, longitude, state.zoom);
+				const x = (point.x - centerPoint.x + width / 2).toFixed(1);
+				const y = (point.y - centerPoint.y + height / 2).toFixed(1);
+				return `${index === 0 ? "M" : "L"}${x} ${y}`;
+			}).join(" ");
+			const group = groups.get(track.type);
+			const outline = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			outline.setAttribute("d", pathData);
+			outline.setAttribute("class", "route-map-track-outline");
+			const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			line.setAttribute("d", pathData);
+			line.setAttribute("class", `route-map-track route-map-track-${track.type}`);
+			line.setAttribute("aria-label", track.name);
+			line.setAttribute("stroke", colors[track.type]);
+			const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+			title.textContent = track.name;
+			line.append(title);
+			group.append(outline, line);
+		}
+
+		svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+		svg.replaceChildren(...groups.values());
+	};
+
+	const render = () => {
+		const width = map.clientWidth;
+		const height = map.clientHeight;
+		if (!width || !height) return;
+		if (!state.userChangedView) {
+			Object.assign(state, getFitView(width, height));
+		}
+
+		const centerPoint = project(state.center.latitude, state.center.longitude, state.zoom);
+		const firstX = Math.floor((centerPoint.x - width / 2) / tileSize) - 1;
+		const lastX = Math.floor((centerPoint.x + width / 2) / tileSize) + 1;
+		const firstY = Math.floor((centerPoint.y - height / 2) / tileSize) - 1;
+		const lastY = Math.floor((centerPoint.y + height / 2) / tileSize) + 1;
+		const tileCount = 2 ** state.zoom;
+		const tileNodes = [];
+
+		for (let tileY = firstY; tileY <= lastY; tileY += 1) {
+			if (tileY < 0 || tileY >= tileCount) continue;
+			for (let tileX = firstX; tileX <= lastX; tileX += 1) {
+				const wrappedX = ((tileX % tileCount) + tileCount) % tileCount;
+				const image = element("img", "route-map-tile");
+				image.alt = "";
+				image.draggable = false;
+				image.decoding = "async";
+				image.style.left = `${tileX * tileSize - centerPoint.x + width / 2}px`;
+				image.style.top = `${tileY * tileSize - centerPoint.y + height / 2}px`;
+				image.addEventListener("error", () => {
+					if (hasTileError) return;
+					hasTileError = true;
+					updateStatus();
+				}, { once: true });
+				image.src = `https://tile.openstreetmap.org/${state.zoom}/${wrappedX}/${tileY}.png`;
+				tileNodes.push(image);
+			}
+		}
+
+		tiles.replaceChildren(...tileNodes);
+		world.style.width = `${width}px`;
+		world.style.height = `${height}px`;
+		world.style.transform = "";
+		drawTracks(width, height, centerPoint);
+	};
+
+	const setZoom = (change) => {
+		state.zoom = Math.max(8, Math.min(17, state.zoom + change));
+		state.userChangedView = true;
+		render();
+	};
+
+	for (const layer of layers) {
+		const available = tracks.some((track) => track.type === layer.dataset.mapLayer);
+		layer.disabled = !available;
+		layer.setAttribute("aria-pressed", String(available));
+		if (!available) {
+			layer.setAttribute("aria-label", `${names[layer.dataset.mapLayer]}: kein verifizierter Routenverlauf verfügbar`);
+		}
+		layer.addEventListener("click", () => {
+			const pressed = layer.getAttribute("aria-pressed") === "true";
+			layer.setAttribute("aria-pressed", String(!pressed));
+			const group = svg.querySelector(`[data-route-map-category="${layer.dataset.mapLayer}"]`);
+			group?.setAttribute("display", pressed ? "none" : "inline");
+			updateStatus();
+		});
+	}
+
+	map.querySelectorAll("[data-map-zoom]").forEach((button) => {
+		button.addEventListener("click", () => setZoom(button.dataset.mapZoom === "in" ? 1 : -1));
+	});
+	map.querySelector("[data-map-reset]")?.addEventListener("click", () => {
+		state.userChangedView = false;
+		render();
+	});
+	map.addEventListener("keydown", (event) => {
+		if (event.target !== map) return;
+		if (event.key === "+" || event.key === "=") setZoom(1);
+		else if (event.key === "-") setZoom(-1);
+		else if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
+			event.preventDefault();
+			const centerPoint = project(state.center.latitude, state.center.longitude, state.zoom);
+			const offset = 80;
+			const x = centerPoint.x + (event.key === "ArrowLeft" ? -offset : event.key === "ArrowRight" ? offset : 0);
+			const y = centerPoint.y + (event.key === "ArrowUp" ? -offset : event.key === "ArrowDown" ? offset : 0);
+			state.center = unproject(x, y, state.zoom);
+			state.userChangedView = true;
+			render();
+		}
+	});
+
+	map.addEventListener("pointerdown", (event) => {
+		if (event.button !== 0 || event.target.closest("button, a")) return;
+		drag = {
+			pointerId: event.pointerId,
+			x: event.clientX,
+			y: event.clientY,
+			centerPoint: project(state.center.latitude, state.center.longitude, state.zoom),
+			moved: false
+		};
+		map.setPointerCapture(event.pointerId);
+	});
+	map.addEventListener("pointermove", (event) => {
+		if (!drag || drag.pointerId !== event.pointerId) return;
+		const deltaX = event.clientX - drag.x;
+		const deltaY = event.clientY - drag.y;
+		if (Math.hypot(deltaX, deltaY) > 3) drag.moved = true;
+		if (drag.moved) {
+			world.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
+			map.classList.add("is-dragging");
+		}
+	});
+	const finishDrag = (event) => {
+		if (!drag || drag.pointerId !== event.pointerId) return;
+		if (drag.moved) {
+			state.center = unproject(
+				drag.centerPoint.x - (event.clientX - drag.x),
+				drag.centerPoint.y - (event.clientY - drag.y),
+				state.zoom
+			);
+			state.userChangedView = true;
+		}
+		drag = null;
+		map.classList.remove("is-dragging");
+		render();
+	};
+	map.addEventListener("pointerup", finishDrag);
+	map.addEventListener("pointercancel", finishDrag);
+	map.addEventListener("dblclick", (event) => {
+		if (event.target.closest("button, a")) return;
+		event.preventDefault();
+		setZoom(1);
+	});
+
+	if ("ResizeObserver" in window) {
+		new ResizeObserver(render).observe(map);
+	} else {
+		window.addEventListener("resize", render);
+	}
+
+	render();
+	updateStatus();
+}
+
 initializeCounters();
 initializeNoticePanel();
 initializeMobileMenu();
 initializeEvents();
+initializeActivitiesPage();
+initializeAttractionsPage();
 initializeImageCarousel();
 initializeCarousels();
 loadFeatured();

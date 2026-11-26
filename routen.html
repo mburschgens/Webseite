@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Entdecke Wanderwege, Radtouren und Reitwege im Königsforst.">
-  <title>Routen im Königsforst</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="app.js?v=5" defer></script>
+  <meta name="description" content="Finde Wander-, Rad- und Reitrouten durch den Königsforst.">
+  <title>Routen durch den Königsforst</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -25,8 +25,8 @@
       </button>
       <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
         <a class="nav-upcoming" href="routen.html" aria-current="page">Routen</a>
-        <span class="nav-upcoming" aria-disabled="true">Aktivitäten</span>
-        <span class="nav-upcoming" aria-disabled="true">Sehenswertes</span>
+        <a class="nav-upcoming" href="aktivitaeten.html">Aktivitäten</a>
+        <a class="nav-upcoming" href="sehenswertes.html">Sehenswertes</a>
         <span class="nav-upcoming" aria-disabled="true">Hinweise</span>
       </nav>
     </div>
@@ -35,38 +35,61 @@
   <main id="inhalt" class="routes-page">
     <header class="routes-heading page-width">
       <p class="eyebrow">Unterwegs im Wald</p>
-      <h1>Wege durch den Königsforst</h1>
-      <p>Zu Fuß, mit dem Rad oder auf dem Pferd: Finde eine passende Art, den Wald zu entdecken.</p>
+      <h1>Routen durch den Königsforst</h1>
+      <p>Finde deine neue Lieblingsstrecke.</p>
     </header>
 
-    <nav class="route-type-nav page-width" aria-label="Routenarten">
-      <a href="#wandern">Wandern <span aria-hidden="true">↓</span></a>
-      <a href="#radfahren">Radfahren <span aria-hidden="true">↓</span></a>
-      <a href="#reiten">Reiten <span aria-hidden="true">↓</span></a>
-    </nav>
+    <section class="route-map-box page-width" aria-label="Interaktive Karte und Routenkategorien">
+      <div class="route-map-legend" role="group" aria-label="Routenarten auf der Karte ein- oder ausblenden">
+        <button class="route-map-layer" type="button" data-map-layer="walking" aria-pressed="true">
+          <span class="route-map-dot route-map-dot-walking" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"></path></svg></span>
+          <span>Wandern</span>
+        </button>
+        <button class="route-map-layer" type="button" data-map-layer="cycling" aria-pressed="true">
+          <span class="route-map-dot route-map-dot-cycling" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"></path></svg></span>
+          <span>Radfahren</span>
+        </button>
+        <button class="route-map-layer" type="button" data-map-layer="horse" aria-pressed="true">
+          <span class="route-map-dot route-map-dot-horse" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"></path></svg></span>
+          <span>Reiten</span>
+        </button>
+      </div>
+      <div
+        class="route-map-viewport"
+        data-route-map
+        role="region"
+        aria-label="Karte mit bestätigten Wanderrouten und Radtour"
+        aria-describedby="route-map-status"
+        tabindex="0">
+        <div class="route-map-world" data-map-world aria-hidden="true">
+          <div class="route-map-tiles" data-map-tiles></div>
+          <svg class="route-map-lines" data-map-lines></svg>
+        </div>
+        <div class="route-map-controls" role="group" aria-label="Kartensteuerung">
+          <button type="button" data-map-zoom="in" aria-label="Karte vergrößern">+</button>
+          <button type="button" data-map-zoom="out" aria-label="Karte verkleinern">−</button>
+          <button type="button" data-map-reset>Ansicht zurücksetzen</button>
+        </div>
+        <a
+          class="route-map-attribution"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>
+        <p id="route-map-status" class="visually-hidden" data-map-status role="status" aria-live="polite">
+          Wanderrouten und die Radtour können auf der Karte ein- und ausgeblendet werden.
+        </p>
+      </div>
+    </section>
 
-    <figure class="routes-map page-width">
-      <img src="assets/Grafiken/Allgemeine-waldkarte.png" alt="Schematische Flächenübersicht mit den Beschriftungen Königsforst, Wildgehege Brück und Wahner Heide." width="1057" height="897">
-      <figcaption>
-        <strong>Orientierung im Königsforst</strong>
-        <span>Die Übersicht ist schematisch und zeigt keine Routenverläufe oder genaue Lagebeziehungen.</span>
-      </figcaption>
-    </figure>
-
-    <div class="route-map-notice page-width">
-      <span class="route-notice-mark" aria-hidden="true">i</span>
-      <p>Eine verlässliche Lagekarte mit eingezeichneten Wegen liegt noch nicht vor. Bitte nutze die Quellen bei den Routen für aktuelle Wegbeschreibungen.</p>
-    </div>
+    <p class="route-intro page-width">Ob zu Fuß, mit dem Rad oder zu Pferd: Dein nächstes Walderlebnis wartet auf dich.</p>
 
     <div class="route-directory" data-route-directory>
-      <p class="route-intro page-width">Ob kurze Runde oder längere Tour: Such dir einen Weg aus und plane dein Walderlebnis Schritt für Schritt.</p>
-
-      <section class="route-category page-width" id="wandern" data-route-type="walking" aria-labelledby="wandern-titel">
+      <section class="route-category page-width" id="wandern" data-route-type="walking" data-route-image="assets/Bilder/Pfad-schild.jpg" data-carousel aria-labelledby="wandern-titel">
         <div class="route-category-heading">
-          <div>
-            <p class="eyebrow">Zu Fuß</p>
-            <h2 id="wandern-titel">Wandern</h2>
-          </div>
+          <h2 id="wandern-titel">Zu Fuß durch den Wald</h2>
+        </div>
+        <div class="route-subheading-row">
+          <h3 id="wanderrouten-titel">Wanderrouten entdecken</h3>
           <label class="route-sort">
             <span>Sortieren nach</span>
             <select data-route-sort aria-label="Wanderrouten sortieren">
@@ -77,36 +100,63 @@
               <option value="difficulty-asc">Leichteste Schwierigkeit</option>
             </select>
           </label>
+          <div class="carousel-controls route-slider-controls" aria-label="Wanderrouten durchblättern">
+            <button class="carousel-button" type="button" data-carousel-prev aria-label="Vorherige Wanderroute">←</button>
+            <button class="carousel-button" type="button" data-carousel-next aria-label="Nächste Wanderroute">→</button>
+          </div>
         </div>
-        <img class="route-category-image" src="assets/Bilder/Wald-9.jpg" alt="" loading="lazy" width="2048" height="1152">
         <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
-        <div class="route-track" data-route-track aria-live="polite"></div>
+        <div class="route-track" data-route-track data-carousel-track aria-live="polite"></div>
       </section>
 
-      <section class="route-category page-width" id="radfahren" data-route-type="cycling" aria-labelledby="radfahren-titel">
+      <section class="route-category page-width" id="radfahren" data-route-type="cycling" data-route-image="assets/Bilder/Wald-sommer.jpg" data-carousel aria-labelledby="radfahren-titel">
         <div class="route-category-heading">
-          <div>
-            <p class="eyebrow">Auf zwei Rädern</p>
-            <h2 id="radfahren-titel">Radfahren</h2>
-          </div>
-          <p class="route-entry-count" data-route-count></p>
+          <h2 id="radfahren-titel">Mit dem Rad durch den Wald</h2>
         </div>
-        <img class="route-category-image" src="assets/Bilder/Wald-7-web.jpg" alt="" loading="lazy" width="1800" height="1350">
+        <div class="route-subheading-row">
+          <h3 id="radrouten-titel">Radrouten entdecken</h3>
+          <label class="route-sort">
+            <span>Sortieren nach</span>
+            <select data-route-sort aria-label="Radrouten sortieren">
+              <option value="recommended">Empfehlung</option>
+              <option value="distance-asc">Kürzeste Strecke</option>
+              <option value="distance-desc">Längste Strecke</option>
+              <option value="duration-asc">Kürzeste Dauer</option>
+              <option value="difficulty-asc">Leichteste Schwierigkeit</option>
+            </select>
+          </label>
+          <div class="carousel-controls route-slider-controls" aria-label="Radrouten durchblättern">
+            <button class="carousel-button" type="button" data-carousel-prev aria-label="Vorherige Radroute">←</button>
+            <button class="carousel-button" type="button" data-carousel-next aria-label="Nächste Radroute">→</button>
+          </div>
+        </div>
         <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
-        <div class="route-track" data-route-track aria-live="polite"></div>
+        <div class="route-track" data-route-track data-carousel-track aria-live="polite"></div>
       </section>
 
-      <section class="route-category page-width" id="reiten" data-route-type="horse" aria-labelledby="reiten-titel">
+      <section class="route-category page-width" id="reiten" data-route-type="horse" data-route-image="assets/Bilder/Reitweg.jpg" data-carousel aria-labelledby="reiten-titel">
         <div class="route-category-heading">
-          <div>
-            <p class="eyebrow">Im Sattel</p>
-            <h2 id="reiten-titel">Reiten</h2>
-          </div>
-          <p class="route-entry-count" data-route-count></p>
+          <h2 id="reiten-titel">Mit dem Pferd durch den Wald</h2>
         </div>
-        <img class="route-category-image" src="assets/Bilder/Reitweg.jpg" alt="" loading="lazy" width="1600" height="1200">
+        <div class="route-subheading-row">
+          <h3 id="reitwege-titel">Reitwege entdecken</h3>
+          <label class="route-sort">
+            <span>Sortieren nach</span>
+            <select data-route-sort aria-label="Reitwege sortieren">
+              <option value="recommended">Empfehlung</option>
+              <option value="distance-asc">Kürzeste Strecke</option>
+              <option value="distance-desc">Längste Strecke</option>
+              <option value="duration-asc">Kürzeste Dauer</option>
+              <option value="difficulty-asc">Leichteste Schwierigkeit</option>
+            </select>
+          </label>
+          <div class="carousel-controls route-slider-controls" aria-label="Reitwege durchblättern">
+            <button class="carousel-button" type="button" data-carousel-prev aria-label="Vorherige Reitroute">←</button>
+            <button class="carousel-button" type="button" data-carousel-next aria-label="Nächste Reitroute">→</button>
+          </div>
+        </div>
         <p class="route-load-status" data-route-status role="status">Die Routeninformationen werden geladen. Wenn sie nicht erscheinen, öffne die Seite bitte über die Website.</p>
-        <div class="route-track" data-route-track aria-live="polite"></div>
+        <div class="route-track" data-route-track data-carousel-track aria-live="polite"></div>
       </section>
     </div>
   </main>
