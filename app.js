@@ -217,7 +217,7 @@ function initializeLanguageToggle() {
 }
 
 function initializeEvents() {
-	const desktopHover = window.matchMedia("(min-width: 651px) and (hover: hover) and (pointer: fine)");
+	const desktopHover = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
 
 	for (const item of document.querySelectorAll(".event-item")) {
 		const toggle = item.querySelector(".event-summary");
@@ -226,7 +226,7 @@ function initializeEvents() {
 		let isPinnedOpen = false;
 		let isHovered = false;
 		const updateExpandedState = () => {
-			const isKeyboardFocused = toggle.matches(":focus-visible");
+			const isKeyboardFocused = Boolean(item.querySelector(":focus-visible"));
 			const isExpanded = isPinnedOpen || isHovered || isKeyboardFocused;
 			item.classList.toggle("is-expanded", isPinnedOpen);
 			item.classList.toggle("is-hovered", isHovered);
@@ -249,7 +249,11 @@ function initializeEvents() {
 			updateExpandedState();
 		});
 		item.addEventListener("focusin", updateExpandedState);
-		item.addEventListener("focusout", updateExpandedState);
+		item.addEventListener("focusout", () => queueMicrotask(updateExpandedState));
+		desktopHover.addEventListener("change", () => {
+			if (!desktopHover.matches) isHovered = false;
+			updateExpandedState();
+		});
 	}
 }
 
