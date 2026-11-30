@@ -11,6 +11,15 @@ function element(tag, className, text) {
 	return node;
 }
 
+function localDateValue() {
+	const today = new Date();
+	return [
+		today.getFullYear(),
+		String(today.getMonth() + 1).padStart(2, "0"),
+		String(today.getDate()).padStart(2, "0")
+	].join("-");
+}
+
 function renderFeatured(items) {
 	if (!Array.isArray(items) || items.length === 0) {
 		throw new Error("Die Liste der vorgestellten Ziele ist leer oder ungültig.");
@@ -49,7 +58,7 @@ function renderFeatured(items) {
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
 	const moreLink = element("a", "destination-more-link");
-	moreLink.href = "sehenswertes.html?v=20261130c";
+	moreLink.href = "sehenswertes.html?v=20261130j";
 	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(
@@ -244,6 +253,66 @@ function initializeEvents() {
 	}
 }
 
+async function loadHomeEvents() {
+	const list = document.querySelector("[data-home-events]");
+	const status = document.querySelector("[data-home-events-status]");
+	if (!list || !status) return;
+
+	status.textContent = "Die nächsten Veranstaltungen werden geladen …";
+	try {
+		const response = await fetch("data/koenigsforst.json", { cache: "no-cache" });
+		if (!response.ok) throw new Error(`Veranstaltungen konnten nicht geladen werden: HTTP ${response.status}`);
+		const data = await response.json();
+		if (!Array.isArray(data.events)) throw new Error("Die Veranstaltungsliste fehlt oder ist ungültig.");
+		const today = localDateValue();
+		const events = data.events.map((event) => {
+			if (!event.title || !event.startDate || !event.endDate || !event.dateLabel) {
+				throw new Error(`Der Veranstaltungseintrag "${event.title || "unbekannt"}" ist unvollständig.`);
+			}
+			return event;
+		}).filter((event) => event.endDate >= today)
+			.sort((first, second) => first.startDate.localeCompare(second.startDate))
+			.slice(0, 3);
+
+		for (const event of events) {
+			const item = element("article", "event-item");
+			const toggle = element("button", "event-summary");
+			toggle.type = "button";
+			toggle.setAttribute("aria-expanded", "false");
+			toggle.append(element("span", "event-name", event.title), element("span", "event-date", event.dateLabel));
+
+			const details = element("div", "event-details");
+			const registration = element("p");
+			registration.append(element("span", "", "Anmeldung"));
+			if (event.registrationUrl && event.registration) {
+				const link = element("a", "", event.registration);
+				link.href = event.registrationUrl;
+				registration.append(link);
+			} else {
+				registration.append(document.createTextNode(event.registration || "Beim Veranstalter erfragen"));
+			}
+			const time = element("p");
+			time.append(
+				element("span", "", "Zeit & Dauer"),
+				document.createTextNode([event.time, event.duration].filter(Boolean).join(" · ") || "Beim Veranstalter erfragen")
+			);
+			const location = element("p");
+			location.append(
+				element("span", "", "Ort"),
+				document.createTextNode(event.location || "Beim Veranstalter erfragen")
+			);
+			details.append(registration, time, location);
+			item.append(toggle, details);
+			list.append(item);
+		}
+		status.textContent = events.length ? "" : "Zurzeit sind keine kommenden Veranstaltungen eingetragen.";
+		initializeEvents();
+	} catch (error) {
+		console.error(error);
+		status.textContent = "Die Veranstaltungen konnten nicht geladen werden. Bitte versuche es später erneut.";
+	}
+}
+
 async function initializeActivitiesPage() {
 	const page = document.querySelector("[data-activities-page]");
 	if (!page) return;
@@ -264,12 +333,7 @@ async function initializeActivitiesPage() {
 	if (!form || !search || !category || !dateFilter || !results || !resultCount
 		|| !emptyMessage || !errorMessage || !dialog || !dialogCategory || !dialogTitle || !dialogBody || !dialogClose) return;
 
-	const today = new Date();
-	const todayValue = [
-		today.getFullYear(),
-		String(today.getMonth() + 1).padStart(2, "0"),
-		String(today.getDate()).padStart(2, "0")
-	].join("-");
+	const todayValue = localDateValue();
 
 	const appendFact = (list, label, value, link) => {
 		if (!value) return;
@@ -296,6 +360,7 @@ async function initializeActivitiesPage() {
 		const facts = element("dl", "activity-dialog-facts");
 		if (item.dateLabel) appendFact(facts, "Datum", item.dateLabel);
 		if (item.startDate) appendFact(facts, "Uhrzeit", item.time || "Noch nicht bestätigt");
+		if (item.schedule) appendFact(facts, "Zeiten", item.schedule);
 		if (item.duration) appendFact(facts, "Dauer", item.duration);
 		if (item.location) appendFact(facts, "Ort", item.location);
 		if (item.price) appendFact(facts, "Kosten", item.price);
@@ -303,6 +368,7 @@ async function initializeActivitiesPage() {
 		if (item.status) appendFact(facts, "Hinweis", item.status);
 		if (facts.children.length) dialogBody.append(facts);
 		if (item.details) dialogBody.append(element("p", "activity-dialog-note", item.details));
+		if (item.imageNote) dialogBody.append(element("p", "activity-dialog-note", item.imageNote));
 
 		if (item.provider) {
 			const provider = item.providerUrl
@@ -339,10 +405,11 @@ async function initializeActivitiesPage() {
 			dateLine.append(time, document.createTextNode(" · "));
 			dateLine.append(document.createTextNode(item.time || "Uhrzeit noch nicht bestätigt"));
 		} else {
-			dateLine.textContent = "Aktivität ohne festen Termin";
+			dateLine.textContent = item.schedule || "Aktivität ohne festen Termin";
 		}
 		copy.append(dateLine, element("h3", "activity-card-title", item.title));
 		copy.append(element("p", "activity-card-description", item.description || item.text));
+		if (item.imageNote) copy.append(element("p", "activity-card-description", item.imageNote));
 		if (item.location) {
 			const location = element("p", "activity-card-location");
 			location.append(element("strong", "", "Ort: "), document.createTextNode(item.location));
@@ -419,7 +486,9 @@ async function initializeActivitiesPage() {
 		if (linkedCategories.includes(requestedCategory)) category.value = requestedCategory;
 
 		form.addEventListener("input", () => renderResults(items));
-		form.addEventListener("change", () => renderResults(items));
+		form.addEventListener("change", (event) => {
+			if (event.target !== search) renderResults(items);
+		});
 		form.addEventListener("reset", () => requestAnimationFrame(() => renderResults(items)));
 		dialogClose.addEventListener("click", () => dialog.close());
 		dialog.addEventListener("click", (event) => {
@@ -629,17 +698,21 @@ function initializeAttractionsPage() {
 		const category = detailDialog.querySelector("[data-destination-detail-category]");
 		const status = detailDialog.querySelector("[data-destination-detail-status]");
 		const text = detailDialog.querySelector("[data-destination-detail-text]");
+		const extra = detailDialog.querySelector("[data-destination-detail-extra]");
 		const imageContainer = detailDialog.querySelector("[data-destination-detail-image]");
 		const imageNote = detailDialog.querySelector("[data-destination-image-note]");
 		const locationNote = detailDialog.querySelector("[data-destination-detail-location]");
 		const source = detailDialog.querySelector("[data-destination-detail-source]");
 		const directions = detailDialog.querySelector("[data-destination-detail-directions]");
-		if (!title || !category || !status || !text || !imageContainer || !imageNote || !locationNote || !source || !directions) return;
+		if (!title || !category || !status || !text || !extra || !imageContainer || !imageNote || !locationNote || !source || !directions) return;
 
 		title.textContent = destination.name;
 		category.textContent = destination.category;
-		status.textContent = destination.status || "Noch nicht bestätigt";
+		status.textContent = destination.status || "";
+		status.hidden = !destination.status;
 		text.textContent = destination.text;
+		extra.textContent = destination.details || "";
+		extra.hidden = !destination.details;
 		imageContainer.replaceChildren();
 		imageNote.hidden = !destination.imageIsIllustrative;
 		if (destination.image) {
@@ -655,9 +728,7 @@ function initializeAttractionsPage() {
 		const hasCoordinates = Array.isArray(destination.coordinates)
 			&& destination.coordinates.length === 2
 			&& destination.coordinates.every(Number.isFinite);
-		locationNote.textContent = hasCoordinates
-			? `Kartenposition: ${destination.coordinateSource || "Quelle siehe unten"}.`
-			: "Die genaue Kartenposition ist noch nicht bestätigt.";
+		locationNote.hidden = true;
 		directions.hidden = !hasCoordinates;
 		if (hasCoordinates) {
 			const [latitude, longitude] = destination.coordinates;
@@ -704,8 +775,7 @@ function initializeAttractionsPage() {
 				element("h3", "", destination.name),
 				element("p", "destination-list-text", destination.text)
 			);
-			const statusLine = element("p", "destination-status", destination.status || "Noch nicht bestätigt");
-			copy.append(statusLine);
+			if (destination.status) copy.append(element("p", "destination-status", destination.status));
 
 			const actions = element("div", "destination-list-actions");
 			const details = element("button", "destination-detail-button", "Mehr erfahren");
@@ -720,8 +790,6 @@ function initializeAttractionsPage() {
 				mapLink.target = "_blank";
 				mapLink.rel = "noopener noreferrer";
 				actions.append(mapLink);
-			} else {
-				actions.append(element("span", "destination-location-note", "Kartenposition noch nicht bestätigt"));
 			}
 
 			copy.append(actions);
@@ -769,8 +837,8 @@ function initializeAttractionsPage() {
 	const updateMapStatus = (pointDestinations) => {
 		const unlocatedCount = getVisibleDestinations().length - pointDestinations.length;
 		const messages = [
-			`${pointDestinations.length} bestätigte Kartenpositionen`,
-			unlocatedCount ? `${unlocatedCount} ${unlocatedCount === 1 ? "Ort" : "Orte"} ohne bestätigte Kartenposition` : ""
+			`${pointDestinations.length} ${pointDestinations.length === 1 ? "Ort" : "Orte"} auf der Karte`,
+			unlocatedCount ? `${unlocatedCount} weitere in der Übersicht` : ""
 		].filter(Boolean);
 		if (hasTileError) messages.push("Die OpenStreetMap-Kartengrundlage konnte nicht vollständig geladen werden");
 		mapStatus.textContent = `${messages.join("; ")}.`;
@@ -793,7 +861,7 @@ function initializeAttractionsPage() {
 			delete map.dataset.selectedDestination;
 			const popup = page.querySelector("[data-destination-map-popup]");
 			if (popup) popup.hidden = true;
-			mapStatus.textContent = "Für diese Kategorie liegen noch keine bestätigten Kartenpositionen vor.";
+			mapStatus.textContent = "Für diese Kategorie werden keine Orte auf der Karte angezeigt.";
 			return;
 		}
 
@@ -1252,15 +1320,16 @@ function initializeRouteDirectory() {
 					throw new Error(`Die Routengruppe "${group.group || "unbekannt"}" ist ungültig.`);
 				}
 				for (const item of group.items) {
-					const imageUrl = type === "walking"
+					const defaultImage = type === "walking"
 						? walkingPhotos[walkingPhotoIndex++ % walkingPhotos.length]
 						: target.section.dataset.routeImage;
+					const imageUrl = item.image || defaultImage;
 					target.cards.push(createRouteCard(
 						item,
 						group.group,
-						group.source,
-						group.sourceUrl,
-						group.downloadNote,
+						item.source || group.source,
+						item.sourceUrl || group.sourceUrl,
+						item.downloadNote || group.downloadNote,
 						imageUrl,
 						order
 					));
@@ -1402,7 +1471,8 @@ function initializeMapLayers(routes) {
 			))
 		)).length;
 		const details = [];
-		if (missingTracks.walking) details.push(`${missingTracks.walking} längere Wanderrouten sind nicht eingezeichnet`);
+		if (missingTracks.walking) details.push(`${missingTracks.walking} Wanderrouten sind nicht eingezeichnet`);
+		if (missingTracks.cycling) details.push(`${missingTracks.cycling} Radrouten sind nicht eingezeichnet`);
 		if (missingTracks.horse) details.push("Reitwege sind nicht eingezeichnet");
 		if (hasTileError) details.push("Die OpenStreetMap-Kartengrundlage konnte nicht vollständig geladen werden");
 		status.textContent = `${visibleCount} Routenlinien sichtbar${activeTypes.length ? ` (${activeTypes.join(", ")})` : ""}.${details.length ? ` ${details.join("; ")}.` : ""}`;
@@ -1593,7 +1663,7 @@ initializeCounters();
 initializeNoticePanel();
 initializeMobileMenu();
 initializeLanguageToggle();
-initializeEvents();
+loadHomeEvents();
 initializeActivitiesPage();
 initializeAttractionsPage();
 initializeFoundSearch();
