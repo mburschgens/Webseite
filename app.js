@@ -49,7 +49,7 @@ function renderFeatured(items) {
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
 	const moreLink = element("a", "destination-more-link");
-	moreLink.href = "sehenswertes.html?v=20261130";
+	moreLink.href = "sehenswertes.html?v=20261130c";
 	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(
@@ -192,6 +192,21 @@ function initializeMobileMenu() {
 	});
 }
 
+function initializeLanguageToggle() {
+	const button = document.querySelector("[data-language-toggle]");
+	const notice = document.querySelector("[data-language-notice]");
+	if (!button || !notice) return;
+
+	button.addEventListener("click", () => {
+		const englishSelected = button.textContent.trim() === "DE";
+		button.textContent = englishSelected ? "EN" : "DE";
+		button.setAttribute("aria-label", englishSelected
+			? "EN ausgewählt, englische Übersetzung noch nicht verfügbar. Zu DE wechseln"
+			: "DE ausgewählt. Zu EN wechseln");
+		notice.hidden = !englishSelected;
+	});
+}
+
 function initializeEvents() {
 	const desktopHover = window.matchMedia("(min-width: 651px) and (hover: hover) and (pointer: fine)");
 
@@ -249,13 +264,6 @@ async function initializeActivitiesPage() {
 	if (!form || !search || !category || !dateFilter || !results || !resultCount
 		|| !emptyMessage || !errorMessage || !dialog || !dialogCategory || !dialogTitle || !dialogBody || !dialogClose) return;
 
-	const photos = [
-		"assets/Bilder/Wald-Frühjahr-2.JPG",
-		"assets/Bilder/Tafel-web.jpg",
-		"assets/Bilder/Moos-4-web.jpg",
-		"assets/Bilder/Wald-7-web.jpg",
-		"assets/Bilder/Tipi-Hund-web.jpg"
-	];
 	const today = new Date();
 	const todayValue = [
 		today.getFullYear(),
@@ -313,11 +321,11 @@ async function initializeActivitiesPage() {
 		dialog.showModal();
 	};
 
-	const createCard = (item, index) => {
+	const createCard = (item) => {
 		const card = element("article", "activity-card");
 		const imageWrap = element("div", "activity-card-image");
 		const image = element("img");
-		image.src = photos[index % photos.length];
+		image.src = item.image || "assets/Bilder/Wald-3-web.jpg";
 		image.alt = "";
 		image.loading = "lazy";
 		imageWrap.append(image);
@@ -622,16 +630,18 @@ function initializeAttractionsPage() {
 		const status = detailDialog.querySelector("[data-destination-detail-status]");
 		const text = detailDialog.querySelector("[data-destination-detail-text]");
 		const imageContainer = detailDialog.querySelector("[data-destination-detail-image]");
+		const imageNote = detailDialog.querySelector("[data-destination-image-note]");
 		const locationNote = detailDialog.querySelector("[data-destination-detail-location]");
 		const source = detailDialog.querySelector("[data-destination-detail-source]");
 		const directions = detailDialog.querySelector("[data-destination-detail-directions]");
-		if (!title || !category || !status || !text || !imageContainer || !locationNote || !source || !directions) return;
+		if (!title || !category || !status || !text || !imageContainer || !imageNote || !locationNote || !source || !directions) return;
 
 		title.textContent = destination.name;
 		category.textContent = destination.category;
 		status.textContent = destination.status || "Noch nicht bestätigt";
 		text.textContent = destination.text;
 		imageContainer.replaceChildren();
+		imageNote.hidden = !destination.imageIsIllustrative;
 		if (destination.image) {
 			const image = element("img", "", "");
 			image.src = destination.image;
@@ -1024,18 +1034,22 @@ function initializeAttractionsPage() {
 function initializeFoundSearch() {
 	const form = document.querySelector("[data-found-search]");
 	const input = form?.querySelector("[data-found-input]");
-	const example = document.querySelector("[data-found-example]");
+	const items = [...document.querySelectorAll("[data-found-item]")];
 	const empty = document.querySelector("[data-found-empty]");
 	const status = document.querySelector("[data-found-status]");
-	if (!form || !input || !example || !empty || !status) return;
+	if (!form || !input || !items.length || !empty || !status) return;
 
 	form.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const term = input.value.trim().toLocaleLowerCase("de");
-		const matches = !term || "autoschlüssel schlüssel".includes(term);
-		example.hidden = !matches;
-		empty.hidden = matches;
-		status.textContent = matches ? "1 Beispielfund angezeigt." : "Kein Beispielfund gefunden.";
+		let count = 0;
+		for (const item of items) {
+			const matches = item.textContent.toLocaleLowerCase("de").includes(term);
+			item.hidden = !matches;
+			if (matches) count += 1;
+		}
+		empty.hidden = count > 0;
+		status.textContent = count === 1 ? "1 Fundstück angezeigt." : `${count} Fundstücke angezeigt.`;
 	});
 }
 
@@ -1170,6 +1184,19 @@ function initializeRouteDirectory() {
 		"Radfahren": "cycling",
 		"Reitwege": "horse"
 	};
+	const walkingPhotos = [
+		"assets/Bilder/Pfad-schild.jpg",
+		"assets/Bilder/See.JPG",
+		"assets/Bilder/weg-web.jpg",
+		"assets/Bilder/Wildgehege.jpg",
+		"assets/Bilder/Weg-2-web.jpg",
+		"assets/Bilder/Wald-licht-2-web.jpg",
+		"assets/Bilder/Bach-winter-web.jpg",
+		"assets/Bilder/Wald-5-web.jpg",
+		"assets/Bilder/Wald-9.jpg",
+		"assets/Bilder/Wald-6-web.jpg"
+	];
+	let walkingPhotoIndex = 0;
 	const sections = [...directory.querySelectorAll("[data-route-type]")];
 	const statuses = sections.map((section) => section.querySelector("[data-route-status]")).filter(Boolean);
 
@@ -1225,8 +1252,8 @@ function initializeRouteDirectory() {
 					throw new Error(`Die Routengruppe "${group.group || "unbekannt"}" ist ungültig.`);
 				}
 				for (const item of group.items) {
-					const imageUrl = group.group === "Längere Wandertouren"
-						? "assets/Bilder/Wald-9.jpg"
+					const imageUrl = type === "walking"
+						? walkingPhotos[walkingPhotoIndex++ % walkingPhotos.length]
 						: target.section.dataset.routeImage;
 					target.cards.push(createRouteCard(
 						item,
@@ -1565,6 +1592,7 @@ function initializeMapLayers(routes) {
 initializeCounters();
 initializeNoticePanel();
 initializeMobileMenu();
+initializeLanguageToggle();
 initializeEvents();
 initializeActivitiesPage();
 initializeAttractionsPage();

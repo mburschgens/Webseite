@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Naturwissen, Fundstücke und hilfreiche Hinweise für deinen Besuch im Königsforst.">
   <title>Hinweise – Königsforst</title>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="app.js?v=13" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="header-inner">
-      <span class="language-tag" lang="de" aria-label="Sprache: Deutsch">DE</span>
-      <a class="brand-mark" href="index.html?v=20261130" aria-label="Königsforst – Startseite"><img src="assets/Grafiken/Logo-Icon.png" alt=""></a>
-      <a class="brand-wordmark" href="index.html?v=20261130" aria-label="Königsforst – Startseite"><img src="assets/Grafiken/Logo.png" alt=""></a>
+      <button class="language-tag" type="button" data-language-toggle aria-label="DE ausgewählt. Zu EN wechseln">DE</button>
+      <p class="language-notice" data-language-notice role="status" hidden>Englische Übersetzung noch nicht verfügbar. Die Inhalte bleiben Deutsch.</p>
+      <a class="brand-mark" href="index.html?v=20261130d" aria-label="Königsforst – Startseite"><img src="assets/Grafiken/Logo-Icon.png" alt=""></a>
+      <a class="brand-wordmark" href="index.html?v=20261130d" aria-label="Königsforst – Startseite"><img src="assets/Grafiken/Logo.png" alt=""></a>
       <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü öffnen"><span class="burger-icon" aria-hidden="true"><span></span></span></button>
       <nav class="main-nav" id="primary-navigation" aria-label="Hauptnavigation">
-        <a class="nav-upcoming" href="routen.html?v=20261130">Routen</a>
-        <a class="nav-upcoming" href="aktivitaeten.html?v=20261130">Aktivitäten</a>
-        <a class="nav-upcoming" href="sehenswertes.html?v=20261130">Sehenswertes</a>
-        <a class="nav-upcoming" href="hinweise.html?v=20261130" aria-current="page">Hinweise</a>
+        <a class="nav-upcoming" href="routen.html?v=20261130c">Routen</a>
+        <a class="nav-upcoming" href="aktivitaeten.html?v=20261130c">Aktivitäten</a>
+        <a class="nav-upcoming" href="sehenswertes.html?v=20261130c">Sehenswertes</a>
+        <a class="nav-upcoming" href="hinweise.html?v=20261130c" aria-current="page">Hinweise</a>
       </nav>
     </div>
   </header>
@@ -33,7 +34,7 @@
     </header>
 
     <nav class="info-navigation page-width" aria-label="Themen auf dieser Seite">
-      <a href="#natur">Natur</a><a href="#lost-found">Lost &amp; Found</a><a href="#faq">FAQ</a><a href="#notfall">Notfall</a>
+      <a href="#natur">Natur</a><a href="#waldregeln">Waldregeln</a><a href="#lost-found">Lost &amp; Found</a><a href="#faq">FAQ</a><a href="#notfall">Notfall</a>
     </nav>
 
     <section class="info-section page-width" id="natur" aria-labelledby="natur-titel">
@@ -46,44 +47,63 @@
           <div><p class="eyebrow">Flora</p><h3>Pflanzenwelt</h3><p>Buchen- und Eichenbestände prägen Teile des Waldes. In feuchten Lebensräumen werden unter anderem Sumpf-Dotterblume und Wollgras beschrieben; ihr aktuelles Vorkommen ist nicht durchgehend bestätigt.</p><a href="https://www.wahnerheide-koenigsforst.de/flora-koenigsforst.php">Mehr über die Flora</a></div>
         </article>
         <article class="nature-card">
-          <img src="assets/Bilder/Wildgehege-3.jpg" alt="Ein Wildschwein im Unterholz." loading="lazy">
+          <img src="assets/Bilder/Vogel-1.png" alt="Ein Specht an einem Baumstamm." loading="lazy">
           <div><p class="eyebrow">Fauna</p><h3>Tierwelt</h3><p>Für den Königsforst werden unter anderem Rehe, Wildschweine, Füchse und Spechte beschrieben. Beobachte Tiere mit Abstand und störe ihre Lebensräume nicht.</p><a href="https://www.wahnerheide-koenigsforst.de/fauna-koenigsforst.php">Mehr über die Fauna</a></div>
         </article>
       </div>
     </section>
 
+    <section class="info-section page-width" id="waldregeln" aria-labelledby="waldregeln-titel">
+      <p class="eyebrow">Rücksicht nehmen</p>
+      <h2 id="waldregeln-titel">Regeln im Wald</h2>
+      <p class="info-intro">Mit ein paar einfachen Regeln schützt du Pflanzen und Tiere und hilfst, den Wald für alle zu erhalten.</p>
+      <div class="info-panel">
+        <ul class="forest-rules">
+          <li><strong>Müll mitnehmen:</strong> Nimm Abfälle und Essensreste wieder mit, auch wenn du keinen Mülleimer findest. So schützt du Tiere und ihren Lebensraum.</li>
+          <li><strong>Nicht rauchen:</strong> Im Wald gilt vom 1. März bis zum 31. Oktober ein Rauchverbot.</li>
+          <li><strong>Kein Feuer und kein Grill:</strong> Verzichte auf offenes Feuer und Grillen im Wald.</li>
+          <li><strong>Auf den Wegen bleiben:</strong> Nutze zum Wandern und Radfahren die gekennzeichneten Wege; zum Reiten die ausgewiesenen Reitwege.</li>
+          <li><strong>Hunde anleinen:</strong> Führe deinen Hund an der Leine, damit Wildtiere nicht unnötig beunruhigt werden.</li>
+          <li><strong>Tiere und Pflanzen schützen:</strong> Halte Abstand zu Wildtieren, füttere sie nicht und störe ihre Lebensräume nicht.</li>
+          <li><strong>Ruhig unterwegs sein:</strong> Vermeide Lärm und verzichte im Schutzgebiet auf Zelten und Lagern.</li>
+        </ul>
+      </div>
+      <p class="info-sources">Grundlagen: Regeln im Schutzgebiet der Projektdokumentation und <a href="https://recht.nrw.de/system/files/BH/3830-5305.htm">Landesforstgesetz NRW, § 47</a>. Beachte auch die Beschilderung vor Ort.</p>
+    </section>
+
     <section class="info-section page-width" id="lost-found" aria-labelledby="lost-found-titel">
       <p class="eyebrow">Verloren und gefunden</p>
       <h2 id="lost-found-titel">Lost &amp; Found</h2>
-      <p class="info-intro">Diese Fundübersicht ist eine Demonstration: Es gibt noch keine echten Meldungen oder Übermittlung. Für tatsächliche Fundsachen nutze bitte das zuständige Fundbüro.</p>
+      <p class="info-intro">Hier findest du eingetragene Fundstücke. Die Suche durchsucht nur diese Übersicht; eine Übermittlung von Meldungen ist nicht eingerichtet. Für Fundsachen wende dich bitte an das zuständige Fundbüro.</p>
       <div class="lost-found-grid">
         <div class="info-panel">
           <h3>Aktuellste Funde</h3>
-          <p>Beispielansicht – kein tatsächlicher Fund:</p>
-          <article class="found-example" data-found-example>
-            <p class="eyebrow">Beispielfund</p>
-            <h4>Autoschlüssel</h4>
-            <p>Fundort und Funddatum: nicht vorhanden</p>
+          <article class="found-example" data-found-item>
+            <h4>Hundeleine</h4>
+            <p>Marke: Hunter<br>Funddatum: 28.11.2026</p>
           </article>
-          <p data-found-empty hidden>Kein Beispielfund passt zu deiner Suche.</p>
+          <article class="found-example" data-found-item>
+            <h4>Autoschlüssel</h4>
+            <p>Marke: BMW<br>Funddatum: 17.11.2026</p>
+          </article>
+          <p data-found-empty hidden>Kein Fundstück passt zu deiner Suche.</p>
         </div>
         <div class="info-panel">
           <h3>Ich habe etwas verloren</h3>
-          <p>Durchsuche den Beispielfund. Die Suche prüft keine echten Fundmeldungen.</p>
+          <p>Durchsuche die Fundübersicht nach Gegenstand, Marke oder Datum.</p>
           <form class="found-search" data-found-search role="search">
-            <label for="fundsuche">Beispielfund suchen</label>
+            <label for="fundsuche">Fundstück suchen</label>
             <input id="fundsuche" type="search" placeholder="Zum Beispiel Schlüssel" data-found-input>
             <button type="submit">Suchen</button>
           </form>
-          <noscript>Für die Suche im Beispielfund ist JavaScript erforderlich.</noscript>
+          <noscript>Für die Suche ist JavaScript erforderlich.</noscript>
           <p data-found-status role="status" aria-live="polite"></p>
           <a href="https://www.stadt-koeln.de/service/onlinedienste/online-fundbuero/index.html">Zum Online-Fundbüro der Stadt Köln</a>
         </div>
         <div class="info-panel">
           <h3>Ich habe etwas gefunden</h3>
-          <p>Wende dich bei einem echten Fund an das zuständige Fundbüro des Fundorts. Für Köln findest du Informationen zur Fundanzeige bei der Stadt.</p>
+          <p>Wende dich an das zuständige Fundbüro des Fundorts. Für Köln findest du Informationen zur Fundanzeige bei der Stadt.</p>
           <a href="https://www.stadt-koeln.de/leben-in-koeln/fundbuero/index.html">Informationen zur Fundabgabe in Köln</a>
-          <p class="info-example-contact"><strong>Beispielkontakt – nicht erreichbar:</strong><br>fundstelle@example.invalid</p>
         </div>
       </div>
     </section>
@@ -94,7 +114,7 @@
       <div class="faq-list">
         <details class="faq-item"><summary>Kostet der Königsforst Eintritt?</summary><p>Für den Wald wird kein Eintritt erhoben. Bei Veranstaltungen können Teilnahmegebühren anfallen; prüfe die Angaben beim jeweiligen Anbieter.</p></details>
         <details class="faq-item"><summary>Gibt es aktuelle Sperrungen oder Baumaßnahmen?</summary><p>Eine aktuelle Übersicht ist hier noch nicht bestätigt. Bitte beachte Beschilderungen und Absperrungen vor Ort und informiere dich bei den zuständigen Stellen.</p></details>
-        <details class="faq-item"><summary>Was kann man im Königsforst unternehmen?</summary><p>Entdecke <a href="routen.html?v=20261130">Routen</a>, <a href="aktivitaeten.html?v=20261130">Aktivitäten</a> und <a href="sehenswertes.html?v=20261130">Sehenswertes</a> im und um den Wald.</p></details>
+        <details class="faq-item"><summary>Was kann man im Königsforst unternehmen?</summary><p>Entdecke <a href="routen.html?v=20261130c">Routen</a>, <a href="aktivitaeten.html?v=20261130c">Aktivitäten</a> und <a href="sehenswertes.html?v=20261130c">Sehenswertes</a> im und um den Wald.</p></details>
         <details class="faq-item"><summary>Wie erreiche ich den Königsforst?</summary><p>Ein möglicher Einstieg ist die Haltestelle Königsforst in Rath/Heumar mit der KVB-Linie 9. Aktuelle Verbindungen und Parkmöglichkeiten bitte vor der Anreise prüfen.</p></details>
         <details class="faq-item"><summary>Darf mein Hund mit in den Wald?</summary><p>Ja. Hunde sind im Königsforst grundsätzlich an der Leine zu führen. Bitte beachte die Hinweise und Regeln vor Ort.</p></details>
         <details class="faq-item"><summary>Was mache ich, wenn ich ein verletztes Tier finde?</summary><p>Halte Abstand, fange das Tier nicht selbst ein und informiere bei Bedarf die zuständigen Behörden oder die Polizei.</p></details>
@@ -117,51 +137,51 @@
   </main>
   <footer class="site-footer">
     <div class="footer-brand-area">
-      <a class="footer-brand" href="index.html?v=20261130" aria-label="Königsforst – zurück zum Anfang">
+      <a class="footer-brand" href="index.html?v=20261130d" aria-label="Königsforst – zurück zum Anfang">
         <img class="footer-wordmark" src="assets/Grafiken/Logo.png" alt="">
         <img class="footer-symbol" src="assets/Grafiken/Logo-Icon.png" alt="">
       </a>
-      <a class="footer-credit" href="rechtliches.html?v=20261130#projekt">Ein studentisches Projekt der KISD</a>
+      <a class="footer-credit" href="rechtliches.html?v=20261130d#projekt">Ein studentisches Projekt der KISD</a>
     </div>
     <div class="footer-main">
       <div class="footer-columns page-width">
         <section class="footer-column" aria-labelledby="footer-routen">
-          <h2 id="footer-routen"><a href="routen.html?v=20261130">Routen</a></h2>
+          <h2 id="footer-routen"><a href="routen.html?v=20261130c">Routen</a></h2>
           <ul>
-            <li><a href="routen.html?v=20261130#wandern">Wandern</a></li>
-            <li><a href="routen.html?v=20261130#radfahren">Radfahren</a></li>
-            <li><a href="routen.html?v=20261130#reiten">Reiten</a></li>
+            <li><a href="routen.html?v=20261130c#wandern">Wandern</a></li>
+            <li><a href="routen.html?v=20261130c#radfahren">Radfahren</a></li>
+            <li><a href="routen.html?v=20261130c#reiten">Reiten</a></li>
           </ul>
         </section>
         <section class="footer-column" aria-labelledby="footer-aktivitaeten">
-          <h2 id="footer-aktivitaeten"><a href="aktivitaeten.html?v=20261130">Aktivitäten</a></h2>
+          <h2 id="footer-aktivitaeten"><a href="aktivitaeten.html?v=20261130c">Aktivitäten</a></h2>
           <ul>
-            <li><a href="aktivitaeten.html?thema=Wandern&amp;v=20261130#angebote">Wanderungen</a></li>
-            <li><a href="aktivitaeten.html?thema=Sport&amp;v=20261130#angebote">Sport</a></li>
-            <li><a href="aktivitaeten.html?thema=Natur%20%26%20Lernen&amp;v=20261130#angebote">Erleben &amp; Entdecken</a></li>
-            <li><a href="aktivitaeten.html?thema=Familie%20%26%20Kreatives&amp;v=20261130#angebote">Für Familien</a></li>
+            <li><a href="aktivitaeten.html?thema=Wandern&amp;v=20261130c#angebote">Wanderungen</a></li>
+            <li><a href="aktivitaeten.html?thema=Sport&amp;v=20261130c#angebote">Sport</a></li>
+            <li><a href="aktivitaeten.html?thema=Natur%20%26%20Lernen&amp;v=20261130c#angebote">Erleben &amp; Entdecken</a></li>
+            <li><a href="aktivitaeten.html?thema=Familie%20%26%20Kreatives&amp;v=20261130c#angebote">Für Familien</a></li>
           </ul>
         </section>
         <section class="footer-column" aria-labelledby="footer-sehenswertes">
-          <h2 id="footer-sehenswertes"><a href="sehenswertes.html?v=20261130">Sehenswertes</a></h2>
+          <h2 id="footer-sehenswertes"><a href="sehenswertes.html?v=20261130c">Sehenswertes</a></h2>
           <ul>
-            <li><a href="sehenswertes.html?kategorie=H%C3%BCtten&amp;v=20261130#orte">Hütte</a></li>
-            <li><a href="sehenswertes.html?kategorie=Gew%C3%A4sser&amp;v=20261130#orte">Gewässer</a></li>
-            <li><a href="sehenswertes.html?kategorie=Denkm%C3%A4ler&amp;v=20261130#orte">Naturdenkmal</a></li>
-            <li><a href="sehenswertes.html?kategorie=Gipfel&amp;v=20261130#orte">Hügel</a></li>
+            <li><a href="sehenswertes.html?kategorie=H%C3%BCtten&amp;v=20261130c#orte">Hütte</a></li>
+            <li><a href="sehenswertes.html?kategorie=Gew%C3%A4sser&amp;v=20261130c#orte">Gewässer</a></li>
+            <li><a href="sehenswertes.html?kategorie=Denkm%C3%A4ler&amp;v=20261130c#orte">Naturdenkmal</a></li>
+            <li><a href="sehenswertes.html?kategorie=Gipfel&amp;v=20261130c#orte">Hügel</a></li>
           </ul>
         </section>
         <section class="footer-column" aria-labelledby="footer-hinweise">
-          <h2 id="footer-hinweise"><a href="hinweise.html?v=20261130">Hinweise</a></h2>
+          <h2 id="footer-hinweise"><a href="hinweise.html?v=20261130c">Hinweise</a></h2>
           <ul>
-            <li><a href="hinweise.html?v=20261130#faq">FAQ</a></li>
-            <li><a href="hinweise.html?v=20261130#natur">Flora und Fauna</a></li>
-            <li><a href="hinweise.html?v=20261130#lost-found">Lost &amp; Found</a></li>
-            <li><a href="hinweise.html?v=20261130#notfall">Notfall</a></li>
+            <li><a href="hinweise.html?v=20261130c#faq">FAQ</a></li>
+            <li><a href="hinweise.html?v=20261130c#natur">Flora und Fauna</a></li>
+            <li><a href="hinweise.html?v=20261130c#lost-found">Lost &amp; Found</a></li>
+            <li><a href="hinweise.html?v=20261130c#notfall">Notfall</a></li>
           </ul>
         </section>
         <section class="footer-column footer-contact" aria-labelledby="footer-kontakt">
-          <h2 id="footer-kontakt"><a href="hinweise.html?v=20261130#lost-found">Kontakt</a></h2>
+          <h2 id="footer-kontakt"><a href="hinweise.html?v=20261130c#lost-found">Kontakt</a></h2>
           <p>Noch Fragen offen, etwas verloren oder gefunden?</p>
           <ul class="footer-social" aria-label="Soziale Netzwerke">
             <li>Instagram</li>
@@ -173,11 +193,11 @@
     </div>
     <div class="footer-bottom">
       <ul class="footer-legal page-width">
-        <li><a href="rechtliches.html?v=20261130#impressum">Impressum</a></li>
-        <li><a href="rechtliches.html?v=20261130#datenschutz">Datenschutzerklärung</a></li>
-        <li><a href="rechtliches.html?v=20261130#quellen">Quellen</a></li>
-        <li><a href="rechtliches.html?v=20261130#newsletter">Newsletter</a></li>
-        <li><a href="rechtliches.html?v=20261130#barrierefreiheit">Erklärung zur Barrierefreiheit</a></li>
+        <li><a href="rechtliches.html?v=20261130d#impressum">Impressum</a></li>
+        <li><a href="rechtliches.html?v=20261130d#datenschutz">Datenschutzerklärung</a></li>
+        <li><a href="rechtliches.html?v=20261130d#quellen">Quellen</a></li>
+        <li><a href="rechtliches.html?v=20261130d#newsletter">Newsletter</a></li>
+        <li><a href="rechtliches.html?v=20261130d#barrierefreiheit">Erklärung zur Barrierefreiheit</a></li>
       </ul>
     </div>
   </footer>
