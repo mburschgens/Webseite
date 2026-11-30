@@ -49,7 +49,7 @@ function renderFeatured(items) {
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
 	const moreLink = element("a", "destination-more-link");
-	moreLink.href = "sehenswertes.html";
+	moreLink.href = "sehenswertes.html?v=20261130";
 	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(
@@ -398,11 +398,17 @@ async function initializeActivitiesPage() {
 		allOption.value = "";
 		category.replaceChildren(allOption);
 		const categories = [...new Set(items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "de"));
+		const requestedCategory = new URLSearchParams(window.location.search).get("thema");
+		const linkedCategories = ["Wandern", "Sport", "Natur & Lernen", "Familie & Kreatives"];
+		if (linkedCategories.includes(requestedCategory) && !categories.includes(requestedCategory)) {
+			categories.push(requestedCategory);
+		}
 		for (const name of categories) {
 			const option = element("option", "", name);
 			option.value = name;
 			category.append(option);
 		}
+		if (linkedCategories.includes(requestedCategory)) category.value = requestedCategory;
 
 		form.addEventListener("input", () => renderResults(items));
 		form.addEventListener("change", () => renderResults(items));
@@ -995,6 +1001,14 @@ function initializeAttractionsPage() {
 					imageAlt: featured?.imageAlt || destination.imageAlt || ""
 				};
 			});
+			const requestedCategory = new URLSearchParams(window.location.search).get("kategorie");
+			const requestedFilter = filterButtons.find((button) => button.dataset.destinationFilter === requestedCategory);
+			if (requestedFilter) {
+				selectedCategory = requestedFilter.dataset.destinationFilter;
+				for (const button of filterButtons) {
+					button.setAttribute("aria-pressed", String(button === requestedFilter));
+				}
+			}
 			renderCards();
 			renderMap();
 			errorMessage.hidden = true;
@@ -1005,6 +1019,46 @@ function initializeAttractionsPage() {
 		}
 	};
 	loadDestinations();
+}
+
+function initializeFoundSearch() {
+	const form = document.querySelector("[data-found-search]");
+	const input = form?.querySelector("[data-found-input]");
+	const example = document.querySelector("[data-found-example]");
+	const empty = document.querySelector("[data-found-empty]");
+	const status = document.querySelector("[data-found-status]");
+	if (!form || !input || !example || !empty || !status) return;
+
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const term = input.value.trim().toLocaleLowerCase("de");
+		const matches = !term || "autoschlüssel schlüssel".includes(term);
+		example.hidden = !matches;
+		empty.hidden = matches;
+		status.textContent = matches ? "1 Beispielfund angezeigt." : "Kein Beispielfund gefunden.";
+	});
+}
+
+function initializeFooterFilters() {
+	document.querySelector(".site-footer")?.addEventListener("click", (event) => {
+		const link = event.target.closest("a");
+		if (!link) return;
+		const target = new URL(link.href);
+		if (target.origin !== location.origin || target.pathname !== location.pathname || target.search !== location.search) return;
+
+		const activityCategory = target.searchParams.get("thema");
+		const select = document.querySelector("[data-activity-category]");
+		if (activityCategory && select && [...select.options].some((option) => option.value === activityCategory)) {
+			select.form?.reset();
+			select.value = activityCategory;
+			select.dispatchEvent(new Event("change", { bubbles: true }));
+		}
+
+		const destinationCategory = target.searchParams.get("kategorie");
+		const filter = [...document.querySelectorAll("[data-destination-filter]")]
+			.find((button) => button.dataset.destinationFilter === destinationCategory);
+		filter?.click();
+	});
 }
 
 function getDistanceValue(value) {
@@ -1514,6 +1568,8 @@ initializeMobileMenu();
 initializeEvents();
 initializeActivitiesPage();
 initializeAttractionsPage();
+initializeFoundSearch();
+initializeFooterFilters();
 initializeImageCarousel();
 initializeCarousels();
 loadFeatured();
