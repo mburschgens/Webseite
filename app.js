@@ -58,7 +58,7 @@ function renderFeatured(items) {
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
 	const moreLink = element("a", "destination-more-link");
-	moreLink.href = "sehenswertes.html?v=20261130j";
+	moreLink.href = "sehenswertes.html?v=20261201a";
 	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(
@@ -353,6 +353,12 @@ async function initializeActivitiesPage() {
 		list.append(description);
 	};
 
+	const sharedSeriesValue = (occurrences, field) => (
+		occurrences.every((occurrence) => occurrence[field] === occurrences[0][field])
+			? occurrences[0][field]
+			: null
+	);
+
 	const openDetails = (item) => {
 		dialogCategory.textContent = item.category;
 		dialogTitle.textContent = item.title;
@@ -362,23 +368,48 @@ async function initializeActivitiesPage() {
 		);
 
 		const facts = element("dl", "activity-dialog-facts");
-		if (item.dateLabel) appendFact(facts, "Datum", item.dateLabel);
-		if (item.startDate) appendFact(facts, "Uhrzeit", item.time || "Noch nicht bestätigt");
+		if (!item.occurrences && item.dateLabel) appendFact(facts, "Datum", item.dateLabel);
+		if (!item.occurrences && item.startDate) appendFact(facts, "Uhrzeit", item.time || "Noch nicht bestätigt");
 		if (item.schedule) appendFact(facts, "Zeiten", item.schedule);
 		if (item.duration) appendFact(facts, "Dauer", item.duration);
-		if (item.location) appendFact(facts, "Ort", item.location);
-		if (item.price) appendFact(facts, "Kosten", item.price);
-		if (item.registration) appendFact(facts, "Anmeldung", item.registration, item.registrationUrl);
+		const location = item.occurrences ? sharedSeriesValue(item.occurrences, "location") : item.location;
+		const price = item.occurrences ? sharedSeriesValue(item.occurrences, "price") : item.price;
+		if (location) appendFact(facts, "Ort", location);
+		if (price) appendFact(facts, "Kosten", price);
+		if (!item.occurrences && item.registration) appendFact(facts, "Anmeldung", item.registration, item.registrationUrl);
 		if (item.status) appendFact(facts, "Hinweis", item.status);
 		if (facts.children.length) dialogBody.append(facts);
+		if (item.occurrences) {
+			dialogBody.append(element("h3", "activity-dialog-dates-heading", "Termine"));
+			const dates = element("ul", "activity-dialog-dates");
+			for (const occurrence of item.occurrences) {
+				const entry = element("li");
+				const time = element("time", "", occurrence.dateLabel);
+				time.dateTime = occurrence.startDate;
+				entry.append(time);
+				if (occurrence.time) entry.append(document.createTextNode(` · ${occurrence.time}`));
+				if (!location && occurrence.location) entry.append(element("span", "", `Ort: ${occurrence.location}`));
+				if (!price && occurrence.price) entry.append(element("span", "", `Kosten: ${occurrence.price}`));
+				if (occurrence.registration) {
+					const registration = occurrence.registrationUrl
+						? element("a", "", occurrence.registration)
+						: element("span", "", occurrence.registration);
+					if (occurrence.registrationUrl) registration.href = occurrence.registrationUrl;
+					entry.append(registration);
+				}
+				dates.append(entry);
+			}
+			dialogBody.append(dates);
+		}
 		if (item.details) dialogBody.append(element("p", "activity-dialog-note", item.details));
 		if (item.imageNote) dialogBody.append(element("p", "activity-dialog-note", item.imageNote));
 
 		if (item.provider) {
-			const provider = item.providerUrl
+			const providerUrl = item.occurrences ? sharedSeriesValue(item.occurrences, "providerUrl") : item.providerUrl;
+			const provider = providerUrl
 				? element("a", "activity-dialog-provider", `Weitere Informationen: ${item.provider}`)
 				: element("p", "activity-dialog-provider", `Anbieter: ${item.provider}`);
-			if (item.providerUrl) provider.href = item.providerUrl;
+			if (providerUrl) provider.href = providerUrl;
 			dialogBody.append(provider);
 		} else if (item.source) {
 			const source = item.sourceUrl
@@ -403,7 +434,9 @@ async function initializeActivitiesPage() {
 		const copy = element("div", "activity-card-copy");
 		copy.append(element("p", "eyebrow", item.category));
 		const dateLine = element("p", "activity-card-date");
-		if (item.dateLabel) {
+		if (item.occurrences) {
+			dateLine.textContent = "Termine";
+		} else if (item.dateLabel) {
 			const time = element("time", "", item.dateLabel);
 			time.dateTime = item.startDate;
 			dateLine.append(time, document.createTextNode(" · "));
@@ -412,11 +445,24 @@ async function initializeActivitiesPage() {
 			dateLine.textContent = item.schedule || "Aktivität ohne festen Termin";
 		}
 		copy.append(dateLine, element("h3", "activity-card-title", item.title));
+		if (item.occurrences) {
+			const dates = element("ul", "activity-card-dates");
+			for (const occurrence of item.occurrences) {
+				const entry = element("li");
+				const time = element("time", "", occurrence.dateLabel);
+				time.dateTime = occurrence.startDate;
+				entry.append(time);
+				if (occurrence.time) entry.append(document.createTextNode(` · ${occurrence.time}`));
+				dates.append(entry);
+			}
+			copy.append(dates);
+		}
 		copy.append(element("p", "activity-card-description", item.description || item.text));
 		if (item.imageNote) copy.append(element("p", "activity-card-description", item.imageNote));
-		if (item.location) {
+		const locationValue = item.occurrences ? sharedSeriesValue(item.occurrences, "location") : item.location;
+		if (locationValue) {
 			const location = element("p", "activity-card-location");
-			location.append(element("strong", "", "Ort: "), document.createTextNode(item.location));
+			location.append(element("strong", "", "Ort: "), document.createTextNode(locationValue));
 			copy.append(location);
 		}
 
@@ -432,7 +478,7 @@ async function initializeActivitiesPage() {
 		const searchTerm = search.value.trim().toLocaleLowerCase("de");
 		const selectedCategory = category.value;
 		const selectedDate = dateFilter.value;
-		const filtered = items.filter((item) => {
+		const matching = items.filter((item) => {
 			if (selectedCategory && item.category !== selectedCategory) return false;
 			if (selectedDate && (!item.startDate || item.endDate < selectedDate)) return false;
 			const searchable = [
@@ -445,6 +491,20 @@ async function initializeActivitiesPage() {
 			if (second.startDate) return 1;
 			return first.title.localeCompare(second.title, "de");
 		});
+
+		const series = new Map();
+		const filtered = [];
+		for (const item of matching) {
+			if (!item.seriesId) {
+				filtered.push(item);
+			} else if (series.has(item.seriesId)) {
+				series.get(item.seriesId).occurrences.push(item);
+			} else {
+				const group = { ...item, occurrences: [item] };
+				series.set(item.seriesId, group);
+				filtered.push(group);
+			}
+		}
 
 		results.replaceChildren(...filtered.map(createCard));
 		resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "Ergebnis" : "Ergebnisse"}`;

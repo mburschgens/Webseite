@@ -2189,6 +2189,13 @@ h3 { font-size: var(--font-feature); }
   font-weight: 650;
 }
 
+.activity-card-dates {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .activity-card-title {
   margin-bottom: 10px;
   font-size: clamp(22px, 2.4vw, 28px);
@@ -2283,6 +2290,11 @@ h3 { font-size: var(--font-feature); }
 
 .activity-dialog-facts dt { font-weight: 700; }
 .activity-dialog-facts dd { min-width: 0; margin: 0; }
+.activity-dialog-dates-heading { margin: 24px 0 10px; font-size: 20px; }
+.activity-dialog-dates { margin: 0; padding-left: 1.2em; }
+.activity-dialog-dates li + li { margin-top: 12px; }
+.activity-dialog-dates li > span { display: block; }
+.activity-dialog-dates li > a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
 .activity-dialog-note { margin-top: 20px; }
 .activity-dialog-provider { display: inline-block; margin-top: 8px; font-weight: 650; }
 

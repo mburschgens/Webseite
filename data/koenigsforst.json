@@ -408,6 +408,7 @@
     },
     {
       "id": "kraeuterwanderung-roesrath-2027-03-21",
+      "seriesId": "kraeuterwanderung-wildkraeuter-koeln",
       "title": "Kräuterwanderung Königsforst-Rösrath",
       "category": "Wandern",
       "image": "assets/Bilder/Blatt-2-web.jpg",
@@ -425,6 +426,7 @@
     },
     {
       "id": "kraeuterwanderung-roesrath-2027-04-10",
+      "seriesId": "kraeuterwanderung-wildkraeuter-koeln",
       "title": "Kräuterwanderung Königsforst-Rösrath",
       "category": "Wandern",
       "image": "assets/Bilder/Blume-2-web.jpg",
@@ -442,6 +444,7 @@
     },
     {
       "id": "kraeuterwanderung-vhs-2027-04-11",
+      "seriesId": "kraeuterwanderung-koelner-vhs",
       "title": "Kräuterwanderung im Königsforst – Kölner VHS",
       "category": "Wandern",
       "image": "assets/Bilder/Blatt-2-web.jpg",
@@ -457,6 +460,7 @@
     },
     {
       "id": "kraeuterwanderung-vhs-2027-05-06",
+      "seriesId": "kraeuterwanderung-koelner-vhs",
       "title": "Kräuterwanderung im Königsforst – Kölner VHS",
       "category": "Wandern",
       "image": "assets/Bilder/Blume-2-web.jpg",
@@ -473,6 +477,7 @@
     },
     {
       "id": "kraeuterwanderung-roesrath-2027-05-06",
+      "seriesId": "kraeuterwanderung-wildkraeuter-koeln",
       "title": "Kräuterwanderung Königsforst-Rösrath",
       "category": "Wandern",
       "image": "assets/Bilder/Blatt-2-web.jpg",
@@ -490,6 +495,7 @@
     },
     {
       "id": "kraeuterwanderung-vhs-2027-06-05",
+      "seriesId": "kraeuterwanderung-koelner-vhs",
       "title": "Kräuterwanderung im Königsforst – Kölner VHS",
       "category": "Wandern",
       "image": "assets/Bilder/Blatt-2-web.jpg",
@@ -505,6 +511,7 @@
     },
     {
       "id": "kraeuterwanderung-roesrath-2027-06-05",
+      "seriesId": "kraeuterwanderung-wildkraeuter-koeln",
       "title": "Kräuterwanderung Königsforst-Rösrath",
       "category": "Wandern",
       "image": "assets/Bilder/Blume-2-web.jpg",
@@ -522,6 +529,7 @@
     },
     {
       "id": "kraeuterwanderung-vhs-2027-07-10",
+      "seriesId": "kraeuterwanderung-koelner-vhs",
       "title": "Kräuterwanderung im Königsforst – Kölner VHS",
       "category": "Wandern",
       "image": "assets/Bilder/Blume-2-web.jpg",
@@ -537,6 +545,7 @@
     },
     {
       "id": "kraeuterwanderung-roesrath-2027-07-10",
+      "seriesId": "kraeuterwanderung-wildkraeuter-koeln",
       "title": "Kräuterwanderung Königsforst-Rösrath",
       "category": "Wandern",
       "image": "assets/Bilder/Blatt-2-web.jpg",
@@ -554,6 +563,7 @@
     },
     {
       "id": "kraeuterwanderung-vhs-2027-10-02",
+      "seriesId": "kraeuterwanderung-koelner-vhs",
       "title": "Kräuterwanderung im Königsforst – Kölner VHS",
       "category": "Wandern",
       "image": "assets/Bilder/Wald-herbst-web.jpg",
