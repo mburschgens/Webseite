@@ -58,7 +58,7 @@ function renderFeatured(items) {
 	const moreCard = element("article", "destination-card destination-more-card");
 	moreCard.setAttribute("role", "listitem");
 	const moreLink = element("a", "destination-more-link");
-	moreLink.href = "sehenswertes.html?v=20261201a";
+	moreLink.href = "sehenswertes.html?v=20261203a";
 	moreLink.setAttribute("aria-label", "Weitere Ausflugsziele anschauen");
 	const moreContent = element("div", "destination-more-content");
 	moreContent.append(

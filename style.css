@@ -265,6 +265,21 @@ h3 { font-size: var(--font-feature); }
     linear-gradient(0deg, rgba(14, 21, 16, 0.12), transparent 55%);
 }
 
+.hero-title {
+  position: absolute;
+  z-index: 2;
+  top: clamp(24px, 5vw, 48px);
+  right: clamp(24px, 5vw, 48px);
+  margin: 0;
+  max-width: 60%;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-align: right;
+}
+
 .hero-edge {
   position: absolute;
   z-index: 2;
