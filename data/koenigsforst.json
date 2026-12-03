@@ -9,8 +9,14 @@
     "updates": "Eine bestätigte Übersicht zu temporären Sperrungen, aktuellen Waldhinweisen und allgemeinen Regeln liegt noch nicht vor. Prüfe vor dem Besuch die Informationen der zuständigen Stellen und beachte Beschilderungen vor Ort.",
     "footer": "Zum Einstieg mit dem ÖPNV ist die Endhaltestelle Königsforst (KVB-Linie 9) als Startpunkt genannt. Aktuelle Verbindungen, Parkmöglichkeiten und Quellenhinweise findest du in den jeweiligen",
     "natureSources": [
-      {"name": "Fauna Königsforst", "url": "https://www.wahnerheide-koenigsforst.de/fauna-koenigsforst.php"},
-      {"name": "Flora Königsforst", "url": "https://www.wahnerheide-koenigsforst.de/flora-koenigsforst.php"}
+      {
+        "name": "Fauna Königsforst",
+        "url": "https://www.wahnerheide-koenigsforst.de/fauna-koenigsforst.php"
+      },
+      {
+        "name": "Flora Königsforst",
+        "url": "https://www.wahnerheide-koenigsforst.de/flora-koenigsforst.php"
+      }
     ]
   },
   "featured": [
@@ -69,8 +75,14 @@
       "text": "Als mögliche Startpunkte sind die Endhaltestelle Königsforst, die Parkplätze Forsbacher Straße, Königsforster Straße, Lützerather Straße und Forsbacher Mühle sowie Forsthaus Steinhaus erfasst. Adressen, Kapazitäten und aktuelle Zugänge sind nicht durchgehend geprüft.",
       "status": "Zu prüfen",
       "details": [
-        ["ÖPNV", "Endhaltestelle Königsforst, KVB-Linie 9"],
-        ["Wandern", "Forsbacher Straße, Königsforster Straße, Lützerather Straße, Forsbacher Mühle"]
+        [
+          "ÖPNV",
+          "Endhaltestelle Königsforst, KVB-Linie 9"
+        ],
+        [
+          "Wandern",
+          "Forsbacher Straße, Königsforster Straße, Lützerather Straße, Forsbacher Mühle"
+        ]
       ],
       "source": "Kölner Eifelverein – Rundwanderwege",
       "sourceUrl": "https://www.koelner-eifelverein.de/unsere-wanderwege/rundwanderwege/"
@@ -356,7 +368,7 @@
       "id": "waldbaden-winterwald-2026-12-13",
       "title": "Waldbaden mit ätherischen Ölen",
       "category": "Natur & Lernen",
-      "image": "assets/Bilder/Wald-schnee-2-web.jpg",
+      "image": "assets/Bilder/Blatt-2-web.jpg",
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
       "dateLabel": "Sonntag, 13. Dezember 2026",
@@ -582,14 +594,807 @@
     {
       "group": "Markierte Rundwanderwege",
       "items": [
-        {"name": "A1 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "6,1 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht", "note": "Über Steinbruchsweg, Giesbachbrücke und Rath-Forsbacher Weg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A1_Stand_201612.gpx", "mapGeometry": [[50.92071,7.10885],[50.91741,7.10947],[50.91496,7.11393],[50.91497,7.11518],[50.92006,7.11424],[50.91966,7.11654],[50.91932,7.12737],[50.91994,7.13165],[50.92412,7.13132],[50.9237,7.12865],[50.92453,7.12572],[50.92176,7.11611],[50.92014,7.10522],[50.92043,7.10184],[50.92012,7.09823]]},
-        {"name": "A2 ab Parkplatz Forsbacher Straße", "start": "Parkplatz Forsbacher Straße", "distance": "4,5 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht", "note": "Über den Rather Weiher, den Schiefer Hauweg und den Höhenweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A2_Stand_201612.gpx", "mapGeometry": [[50.91981,7.09753],[50.91978,7.09828],[50.92012,7.09823],[50.92035,7.10362],[50.92102,7.10434],[50.92442,7.10499],[50.92669,7.10346],[50.92764,7.10892],[50.9289,7.1097],[50.92849,7.11204],[50.92866,7.11729],[50.92182,7.11638],[50.92024,7.10549],[50.92043,7.10184],[50.91981,7.09745]]},
-        {"name": "A1 ab Parkplatz Königsforster Straße", "start": "Parkplatz Königsforster Straße", "distance": "5,4 km", "duration": "ca. 1 Std. 20 Min.", "difficulty": "Leicht", "note": "Über Lützeler Brücke, Kurtenwaldbachbrücke und Sportplatz Kleineichen.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_K%C3%B6nigsforster_Stra%C3%9Fe_A1_Stand_201612.gpx", "mapGeometry": [[50.90853,7.14072],[50.9079,7.14123],[50.90815,7.14367],[50.90747,7.14466],[50.90893,7.14507],[50.91018,7.14997],[50.9107,7.15043],[50.91116,7.1499],[50.91156,7.15056],[50.91147,7.15228],[50.91217,7.15387],[50.91494,7.16687],[50.91733,7.16425],[50.91667,7.16249],[50.91745,7.16149],[50.91755,7.16034],[50.92121,7.15557],[50.92225,7.1523],[50.92118,7.14876],[50.92001,7.13978],[50.90853,7.14072]]},
-        {"name": "A2 ab Parkplatz Lützerather Straße", "image": "assets/Bilder/Baeume-3-web.jpg", "start": "Parkplatz Lützerather Straße", "distance": "6,5 km", "duration": "ca. 1 Std. 40 Min.", "difficulty": "Leicht bis mittel", "note": "Verläuft unter anderem am Flehbach, Wildwechsel und im Wildgehege Brück.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A2_Stand_201612.gpx", "mapGeometry": [[50.93413,7.10165],[50.93716,7.09438],[50.93847,7.0948],[50.9391,7.0959],[50.93941,7.09506],[50.94475,7.09876],[50.94302,7.09946],[50.94163,7.10901],[50.94052,7.1084],[50.93903,7.10501],[50.93974,7.10081],[50.94472,7.09898],[50.94332,7.11114],[50.94278,7.1118],[50.94264,7.11115],[50.93994,7.11004],[50.93777,7.10706],[50.93854,7.10512],[50.93844,7.10387],[50.9376,7.10113],[50.9363,7.09898],[50.93549,7.09884],[50.93413,7.10165]]},
-        {"name": "A3 ab Parkplatz Lützerather Straße", "start": "Parkplatz Lützerather Straße", "distance": "7,3 km", "duration": "ca. 1 Std. 50 Min.", "difficulty": "Mittel", "note": "Über den Schiefer Hauweg, den Rather Weiher und den Steinbruchsweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A3_Stand_201612.gpx", "mapGeometry": [[50.93414,7.10163],[50.93411,7.11188],[50.93984,7.11405],[50.93528,7.12195],[50.93376,7.12941],[50.93158,7.12884],[50.92777,7.13082],[50.92411,7.13131],[50.92372,7.12872],[50.92447,7.12541],[50.92182,7.11638],[50.92866,7.11729],[50.92849,7.11204],[50.9289,7.1097],[50.93063,7.1104],[50.93107,7.10367],[50.93182,7.10409],[50.93414,7.10163]]},
-        {"name": "A1 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "8,2 km", "duration": "ca. 2 Std. 10 Min.", "difficulty": "Mittel", "note": "Über die Siebenarmige Buche, das Giesbachtal und den Wolfsweg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A1_Stand_201612.gpx", "mapGeometry": [[50.92258,7.16767],[50.92397,7.16807],[50.92449,7.16723],[50.92812,7.16669],[50.92807,7.16527],[50.93264,7.16518],[50.93345,7.15661],[50.93326,7.15215],[50.94317,7.1446],[50.94089,7.14374],[50.93839,7.1418],[50.93537,7.14088],[50.93357,7.13963],[50.93247,7.13967],[50.92793,7.13657],[50.92653,7.13733],[50.92612,7.14047],[50.92721,7.14321],[50.92754,7.14899],[50.92715,7.15084],[50.92784,7.1546],[50.92765,7.15861],[50.9281,7.16289],[50.92705,7.16502],[50.9232,7.16419],[50.9223,7.16572],[50.92258,7.16767]]},
-        {"name": "A2 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "4,7 km", "duration": "ca. 1 Std. 10 Min.", "difficulty": "Leicht", "note": "Über Waldwege und den Forsthausweiher zur Forsbacher Mühle.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A2_Stand_201612.gpx", "mapGeometry": [[50.9227,7.16777],[50.92223,7.16597],[50.92321,7.16421],[50.92663,7.16506],[50.92784,7.16328],[50.92737,7.16151],[50.92654,7.16089],[50.92599,7.15838],[50.92489,7.15731],[50.92493,7.15675],[50.92373,7.15625],[50.92333,7.15518],[50.92134,7.1554],[50.92023,7.15693],[50.91976,7.15662],[50.91852,7.15743],[50.91781,7.1561],[50.91558,7.15575],[50.91748,7.16049],[50.91722,7.16088],[50.91737,7.16189],[50.91705,7.16174],[50.91668,7.16245],[50.91729,7.16413],[50.91978,7.16115],[50.91963,7.16277],[50.92092,7.16371],[50.92156,7.16487],[50.92226,7.16755],[50.92404,7.16792],[50.92434,7.16719]]},
-        {"name": "A3 ab Parkplatz Forsbacher Mühle", "start": "Parkplatz Forsbacher Mühle", "distance": "5,8 km", "duration": "ca. 1 Std. 30 Min.", "difficulty": "Leicht bis mittel", "note": "Über Waldpfade, Mergelsberg und den Brück-Forsbacher Weg.", "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A3_Stand_201612.gpx", "mapGeometry": [[50.9243,7.16739],[50.92807,7.1666],[50.92807,7.16527],[50.93248,7.1652],[50.93321,7.1602],[50.93326,7.1521],[50.92799,7.1489],[50.92408,7.14921],[50.92465,7.15073],[50.92561,7.15072],[50.92579,7.15204],[50.92507,7.15189],[50.92475,7.15114],[50.9234,7.15392],[50.92332,7.15526],[50.92369,7.15624],[50.92492,7.15671],[50.9249,7.15736],[50.92582,7.15808],[50.92656,7.16095],[50.92736,7.16145],[50.92781,7.16338],[50.92661,7.16504],[50.92324,7.16417],[50.92227,7.16565],[50.92274,7.16807],[50.92406,7.16804],[50.92431,7.16758]]}
+        {
+          "name": "A1 ab Parkplatz Forsbacher Straße",
+          "start": "Parkplatz Forsbacher Straße",
+          "distance": "6,1 km",
+          "duration": "ca. 1 Std. 30 Min.",
+          "difficulty": "Leicht",
+          "note": "Über Steinbruchsweg, Giesbachbrücke und Rath-Forsbacher Weg.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A1_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.92071,
+              7.10885
+            ],
+            [
+              50.91741,
+              7.10947
+            ],
+            [
+              50.91496,
+              7.11393
+            ],
+            [
+              50.91497,
+              7.11518
+            ],
+            [
+              50.92006,
+              7.11424
+            ],
+            [
+              50.91966,
+              7.11654
+            ],
+            [
+              50.91932,
+              7.12737
+            ],
+            [
+              50.91994,
+              7.13165
+            ],
+            [
+              50.92412,
+              7.13132
+            ],
+            [
+              50.9237,
+              7.12865
+            ],
+            [
+              50.92453,
+              7.12572
+            ],
+            [
+              50.92176,
+              7.11611
+            ],
+            [
+              50.92014,
+              7.10522
+            ],
+            [
+              50.92043,
+              7.10184
+            ],
+            [
+              50.92012,
+              7.09823
+            ]
+          ]
+        },
+        {
+          "name": "A2 ab Parkplatz Forsbacher Straße",
+          "start": "Parkplatz Forsbacher Straße",
+          "distance": "4,5 km",
+          "duration": "ca. 1 Std. 10 Min.",
+          "difficulty": "Leicht",
+          "note": "Über den Rather Weiher, den Schiefer Hauweg und den Höhenweg.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_Stra%C3%9Fe_A2_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.91981,
+              7.09753
+            ],
+            [
+              50.91978,
+              7.09828
+            ],
+            [
+              50.92012,
+              7.09823
+            ],
+            [
+              50.92035,
+              7.10362
+            ],
+            [
+              50.92102,
+              7.10434
+            ],
+            [
+              50.92442,
+              7.10499
+            ],
+            [
+              50.92669,
+              7.10346
+            ],
+            [
+              50.92764,
+              7.10892
+            ],
+            [
+              50.9289,
+              7.1097
+            ],
+            [
+              50.92849,
+              7.11204
+            ],
+            [
+              50.92866,
+              7.11729
+            ],
+            [
+              50.92182,
+              7.11638
+            ],
+            [
+              50.92024,
+              7.10549
+            ],
+            [
+              50.92043,
+              7.10184
+            ],
+            [
+              50.91981,
+              7.09745
+            ]
+          ]
+        },
+        {
+          "name": "A1 ab Parkplatz Königsforster Straße",
+          "start": "Parkplatz Königsforster Straße",
+          "distance": "5,4 km",
+          "duration": "ca. 1 Std. 20 Min.",
+          "difficulty": "Leicht",
+          "note": "Über Lützeler Brücke, Kurtenwaldbachbrücke und Sportplatz Kleineichen.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_K%C3%B6nigsforster_Stra%C3%9Fe_A1_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.90853,
+              7.14072
+            ],
+            [
+              50.9079,
+              7.14123
+            ],
+            [
+              50.90815,
+              7.14367
+            ],
+            [
+              50.90747,
+              7.14466
+            ],
+            [
+              50.90893,
+              7.14507
+            ],
+            [
+              50.91018,
+              7.14997
+            ],
+            [
+              50.9107,
+              7.15043
+            ],
+            [
+              50.91116,
+              7.1499
+            ],
+            [
+              50.91156,
+              7.15056
+            ],
+            [
+              50.91147,
+              7.15228
+            ],
+            [
+              50.91217,
+              7.15387
+            ],
+            [
+              50.91494,
+              7.16687
+            ],
+            [
+              50.91733,
+              7.16425
+            ],
+            [
+              50.91667,
+              7.16249
+            ],
+            [
+              50.91745,
+              7.16149
+            ],
+            [
+              50.91755,
+              7.16034
+            ],
+            [
+              50.92121,
+              7.15557
+            ],
+            [
+              50.92225,
+              7.1523
+            ],
+            [
+              50.92118,
+              7.14876
+            ],
+            [
+              50.92001,
+              7.13978
+            ],
+            [
+              50.90853,
+              7.14072
+            ]
+          ]
+        },
+        {
+          "name": "A2 ab Parkplatz Lützerather Straße",
+          "image": "assets/Bilder/Baeume-3-web.jpg",
+          "start": "Parkplatz Lützerather Straße",
+          "distance": "6,5 km",
+          "duration": "ca. 1 Std. 40 Min.",
+          "difficulty": "Leicht bis mittel",
+          "note": "Verläuft unter anderem am Flehbach, Wildwechsel und im Wildgehege Brück.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A2_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.93413,
+              7.10165
+            ],
+            [
+              50.93716,
+              7.09438
+            ],
+            [
+              50.93847,
+              7.0948
+            ],
+            [
+              50.9391,
+              7.0959
+            ],
+            [
+              50.93941,
+              7.09506
+            ],
+            [
+              50.94475,
+              7.09876
+            ],
+            [
+              50.94302,
+              7.09946
+            ],
+            [
+              50.94163,
+              7.10901
+            ],
+            [
+              50.94052,
+              7.1084
+            ],
+            [
+              50.93903,
+              7.10501
+            ],
+            [
+              50.93974,
+              7.10081
+            ],
+            [
+              50.94472,
+              7.09898
+            ],
+            [
+              50.94332,
+              7.11114
+            ],
+            [
+              50.94278,
+              7.1118
+            ],
+            [
+              50.94264,
+              7.11115
+            ],
+            [
+              50.93994,
+              7.11004
+            ],
+            [
+              50.93777,
+              7.10706
+            ],
+            [
+              50.93854,
+              7.10512
+            ],
+            [
+              50.93844,
+              7.10387
+            ],
+            [
+              50.9376,
+              7.10113
+            ],
+            [
+              50.9363,
+              7.09898
+            ],
+            [
+              50.93549,
+              7.09884
+            ],
+            [
+              50.93413,
+              7.10165
+            ]
+          ]
+        },
+        {
+          "name": "A3 ab Parkplatz Lützerather Straße",
+          "start": "Parkplatz Lützerather Straße",
+          "distance": "7,3 km",
+          "duration": "ca. 1 Std. 50 Min.",
+          "difficulty": "Mittel",
+          "note": "Über den Schiefer Hauweg, den Rather Weiher und den Steinbruchsweg.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_L%C3%BCtzerather_Stra%C3%9Fe_A3_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.93414,
+              7.10163
+            ],
+            [
+              50.93411,
+              7.11188
+            ],
+            [
+              50.93984,
+              7.11405
+            ],
+            [
+              50.93528,
+              7.12195
+            ],
+            [
+              50.93376,
+              7.12941
+            ],
+            [
+              50.93158,
+              7.12884
+            ],
+            [
+              50.92777,
+              7.13082
+            ],
+            [
+              50.92411,
+              7.13131
+            ],
+            [
+              50.92372,
+              7.12872
+            ],
+            [
+              50.92447,
+              7.12541
+            ],
+            [
+              50.92182,
+              7.11638
+            ],
+            [
+              50.92866,
+              7.11729
+            ],
+            [
+              50.92849,
+              7.11204
+            ],
+            [
+              50.9289,
+              7.1097
+            ],
+            [
+              50.93063,
+              7.1104
+            ],
+            [
+              50.93107,
+              7.10367
+            ],
+            [
+              50.93182,
+              7.10409
+            ],
+            [
+              50.93414,
+              7.10163
+            ]
+          ]
+        },
+        {
+          "name": "A1 ab Parkplatz Forsbacher Mühle",
+          "start": "Parkplatz Forsbacher Mühle",
+          "distance": "8,2 km",
+          "duration": "ca. 2 Std. 10 Min.",
+          "difficulty": "Mittel",
+          "note": "Über die Siebenarmige Buche, das Giesbachtal und den Wolfsweg.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A1_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.92258,
+              7.16767
+            ],
+            [
+              50.92397,
+              7.16807
+            ],
+            [
+              50.92449,
+              7.16723
+            ],
+            [
+              50.92812,
+              7.16669
+            ],
+            [
+              50.92807,
+              7.16527
+            ],
+            [
+              50.93264,
+              7.16518
+            ],
+            [
+              50.93345,
+              7.15661
+            ],
+            [
+              50.93326,
+              7.15215
+            ],
+            [
+              50.94317,
+              7.1446
+            ],
+            [
+              50.94089,
+              7.14374
+            ],
+            [
+              50.93839,
+              7.1418
+            ],
+            [
+              50.93537,
+              7.14088
+            ],
+            [
+              50.93357,
+              7.13963
+            ],
+            [
+              50.93247,
+              7.13967
+            ],
+            [
+              50.92793,
+              7.13657
+            ],
+            [
+              50.92653,
+              7.13733
+            ],
+            [
+              50.92612,
+              7.14047
+            ],
+            [
+              50.92721,
+              7.14321
+            ],
+            [
+              50.92754,
+              7.14899
+            ],
+            [
+              50.92715,
+              7.15084
+            ],
+            [
+              50.92784,
+              7.1546
+            ],
+            [
+              50.92765,
+              7.15861
+            ],
+            [
+              50.9281,
+              7.16289
+            ],
+            [
+              50.92705,
+              7.16502
+            ],
+            [
+              50.9232,
+              7.16419
+            ],
+            [
+              50.9223,
+              7.16572
+            ],
+            [
+              50.92258,
+              7.16767
+            ]
+          ]
+        },
+        {
+          "name": "A2 ab Parkplatz Forsbacher Mühle",
+          "start": "Parkplatz Forsbacher Mühle",
+          "distance": "4,7 km",
+          "duration": "ca. 1 Std. 10 Min.",
+          "difficulty": "Leicht",
+          "note": "Über Waldwege und den Forsthausweiher zur Forsbacher Mühle.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A2_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.9227,
+              7.16777
+            ],
+            [
+              50.92223,
+              7.16597
+            ],
+            [
+              50.92321,
+              7.16421
+            ],
+            [
+              50.92663,
+              7.16506
+            ],
+            [
+              50.92784,
+              7.16328
+            ],
+            [
+              50.92737,
+              7.16151
+            ],
+            [
+              50.92654,
+              7.16089
+            ],
+            [
+              50.92599,
+              7.15838
+            ],
+            [
+              50.92489,
+              7.15731
+            ],
+            [
+              50.92493,
+              7.15675
+            ],
+            [
+              50.92373,
+              7.15625
+            ],
+            [
+              50.92333,
+              7.15518
+            ],
+            [
+              50.92134,
+              7.1554
+            ],
+            [
+              50.92023,
+              7.15693
+            ],
+            [
+              50.91976,
+              7.15662
+            ],
+            [
+              50.91852,
+              7.15743
+            ],
+            [
+              50.91781,
+              7.1561
+            ],
+            [
+              50.91558,
+              7.15575
+            ],
+            [
+              50.91748,
+              7.16049
+            ],
+            [
+              50.91722,
+              7.16088
+            ],
+            [
+              50.91737,
+              7.16189
+            ],
+            [
+              50.91705,
+              7.16174
+            ],
+            [
+              50.91668,
+              7.16245
+            ],
+            [
+              50.91729,
+              7.16413
+            ],
+            [
+              50.91978,
+              7.16115
+            ],
+            [
+              50.91963,
+              7.16277
+            ],
+            [
+              50.92092,
+              7.16371
+            ],
+            [
+              50.92156,
+              7.16487
+            ],
+            [
+              50.92226,
+              7.16755
+            ],
+            [
+              50.92404,
+              7.16792
+            ],
+            [
+              50.92434,
+              7.16719
+            ]
+          ]
+        },
+        {
+          "name": "A3 ab Parkplatz Forsbacher Mühle",
+          "start": "Parkplatz Forsbacher Mühle",
+          "distance": "5,8 km",
+          "duration": "ca. 1 Std. 30 Min.",
+          "difficulty": "Leicht bis mittel",
+          "note": "Über Waldpfade, Mergelsberg und den Brück-Forsbacher Weg.",
+          "downloadUrl": "https://www.koelner-eifelverein.de/fileadmin/kev-koeln/GPS_Dateien/Rundwanderwege/KEV_RW_Forsbacher_M%C3%BChle_A3_Stand_201612.gpx",
+          "mapGeometry": [
+            [
+              50.9243,
+              7.16739
+            ],
+            [
+              50.92807,
+              7.1666
+            ],
+            [
+              50.92807,
+              7.16527
+            ],
+            [
+              50.93248,
+              7.1652
+            ],
+            [
+              50.93321,
+              7.1602
+            ],
+            [
+              50.93326,
+              7.1521
+            ],
+            [
+              50.92799,
+              7.1489
+            ],
+            [
+              50.92408,
+              7.14921
+            ],
+            [
+              50.92465,
+              7.15073
+            ],
+            [
+              50.92561,
+              7.15072
+            ],
+            [
+              50.92579,
+              7.15204
+            ],
+            [
+              50.92507,
+              7.15189
+            ],
+            [
+              50.92475,
+              7.15114
+            ],
+            [
+              50.9234,
+              7.15392
+            ],
+            [
+              50.92332,
+              7.15526
+            ],
+            [
+              50.92369,
+              7.15624
+            ],
+            [
+              50.92492,
+              7.15671
+            ],
+            [
+              50.9249,
+              7.15736
+            ],
+            [
+              50.92582,
+              7.15808
+            ],
+            [
+              50.92656,
+              7.16095
+            ],
+            [
+              50.92736,
+              7.16145
+            ],
+            [
+              50.92781,
+              7.16338
+            ],
+            [
+              50.92661,
+              7.16504
+            ],
+            [
+              50.92324,
+              7.16417
+            ],
+            [
+              50.92227,
+              7.16565
+            ],
+            [
+              50.92274,
+              7.16807
+            ],
+            [
+              50.92406,
+              7.16804
+            ],
+            [
+              50.92431,
+              7.16758
+            ]
+          ]
+        }
       ],
       "source": "Kölner Eifelverein – Rundwanderwege",
       "sourceUrl": "https://www.koelner-eifelverein.de/unsere-wanderwege/rundwanderwege/",
@@ -598,10 +1403,44 @@
     {
       "group": "Längere Wandertouren",
       "items": [
-        {"name": "Rundwanderung um den Königsforst", "start": "Noch nicht bestätigt", "distance": "21 km", "duration": "ca. 5 Std. 30 Min. bis 6 Std.", "difficulty": "Mittel bis anspruchsvoll", "note": "Mit Abkürzungen werden etwa 16,5 km oder 11 km genannt."},
-        {"name": "Rundwanderung ab Forsthaus Steinhaus", "start": "Forsthaus Steinhaus", "distance": "Noch nicht bestätigt", "duration": "ca. 3 Std.", "difficulty": "Mittel bis anspruchsvoll", "note": "Die Strecke enthält zwei längere Anstiege."},
-        {"name": "Wanderweg 4: Forsbach – Königsforst", "start": "Bushaltestelle Höhenweg, Rösrath-Forsbach", "distance": "knapp 9 km", "duration": "Nicht angegeben", "difficulty": "Nicht angegeben", "note": "Streckenwanderung über die Forsbacher Mühle bis zur Haltestelle Königsforst in Rath/Heumar.", "source": "koeln.de – Wanderweg 4", "sourceUrl": "https://www.koeln.de/freizeit/ausfluege/wandern/auf-dem-wanderweg-4-durch-den-koenigsforst/", "downloadUrl": "https://cdn01.koeln.de/geodaten/wandern_koenigsforst_forsbach-heumar.gpx"},
-        {"name": "Von Moitzfeld über den Monte Troodelöh nach Brück", "start": "Bushaltestelle Moitzfeld Kirche", "distance": "knapp 15 km", "duration": "Nicht angegeben", "difficulty": "Nicht angegeben", "note": "Streckenwanderung über Bensberg und den Monte Troodelöh bis zur Haltestelle Brück Mauspfad.", "source": "koeln.de – Von Moitzfeld nach Brück", "sourceUrl": "https://www.koeln.de/freizeit/ausfluege/wandern/wanderung-von-moitzfeld-nach-brueck-und-auf-koelns-hoechsten-berg/", "downloadUrl": "https://cdn01.koeln.de/geodaten/wandern_bergisches-land_moitzfeld-troodeloeh-brueck.gpx"}
+        {
+          "name": "Rundwanderung um den Königsforst",
+          "start": "Noch nicht bestätigt",
+          "distance": "21 km",
+          "duration": "ca. 5 Std. 30 Min. bis 6 Std.",
+          "difficulty": "Mittel bis anspruchsvoll",
+          "note": "Mit Abkürzungen werden etwa 16,5 km oder 11 km genannt."
+        },
+        {
+          "name": "Rundwanderung ab Forsthaus Steinhaus",
+          "start": "Forsthaus Steinhaus",
+          "distance": "Noch nicht bestätigt",
+          "duration": "ca. 3 Std.",
+          "difficulty": "Mittel bis anspruchsvoll",
+          "note": "Die Strecke enthält zwei längere Anstiege."
+        },
+        {
+          "name": "Wanderweg 4: Forsbach – Königsforst",
+          "start": "Bushaltestelle Höhenweg, Rösrath-Forsbach",
+          "distance": "knapp 9 km",
+          "duration": "Nicht angegeben",
+          "difficulty": "Nicht angegeben",
+          "note": "Streckenwanderung über die Forsbacher Mühle bis zur Haltestelle Königsforst in Rath/Heumar.",
+          "source": "koeln.de – Wanderweg 4",
+          "sourceUrl": "https://www.koeln.de/freizeit/ausfluege/wandern/auf-dem-wanderweg-4-durch-den-koenigsforst/",
+          "downloadUrl": "https://cdn01.koeln.de/geodaten/wandern_koenigsforst_forsbach-heumar.gpx"
+        },
+        {
+          "name": "Von Moitzfeld über den Monte Troodelöh nach Brück",
+          "start": "Bushaltestelle Moitzfeld Kirche",
+          "distance": "knapp 15 km",
+          "duration": "Nicht angegeben",
+          "difficulty": "Nicht angegeben",
+          "note": "Streckenwanderung über Bensberg und den Monte Troodelöh bis zur Haltestelle Brück Mauspfad.",
+          "source": "koeln.de – Von Moitzfeld nach Brück",
+          "sourceUrl": "https://www.koeln.de/freizeit/ausfluege/wandern/wanderung-von-moitzfeld-nach-brueck-und-auf-koelns-hoechsten-berg/",
+          "downloadUrl": "https://cdn01.koeln.de/geodaten/wandern_bergisches-land_moitzfeld-troodeloeh-brueck.gpx"
+        }
       ],
       "source": "Kölner Eifelverein; Stadtportal Köln; Wahner Heide & Königsforst",
       "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
@@ -609,9 +1448,255 @@
     {
       "group": "Radfahren",
       "items": [
-        {"name": "Tour 16 – Mit dem Rad im Königsforst", "start": "Stadtbahn-Endhaltestelle Königsforst, KVB-Linie 9", "distance": "ca. 17 km", "duration": "ca. 1 Std. 15 Min. bis 1 Std. 45 Min.", "difficulty": "Leicht bis mittel", "note": "Die Angabe von ca. 17 km schließt einen 1,2 km langen Abstecher zur Wassertretstelle ein.", "downloadUrl": "https://www.stadt-koeln.de/mediaasset/content/radtouren-geo/tour16-koenigsforst-2017.gpx", "mapGeometry": [[50.91976,7.09796],[50.92005,7.09807],[50.91992,7.0992],[50.92043,7.1019],[50.92023,7.10541],[50.92086,7.10878],[50.92762,7.1089],[50.93063,7.11039],[50.93107,7.10367],[50.93185,7.10405],[50.93415,7.10166],[50.93239,7.09836],[50.93312,7.09847],[50.93335,7.09795],[50.93242,7.09645],[50.93512,7.0947],[50.93713,7.09438],[50.93744,7.09371],[50.94594,7.0904],[50.94474,7.09876],[50.93974,7.10081],[50.93903,7.105],[50.94054,7.10841],[50.94156,7.10877],[50.94212,7.11029],[50.94338,7.11087],[50.94118,7.11318],[50.94338,7.11701],[50.94272,7.13126],[50.94444,7.13925],[50.94434,7.14368],[50.94366,7.14462],[50.94142,7.1441],[50.93857,7.14196],[50.93531,7.14093],[50.93388,7.13989],[50.93344,7.13204],[50.93377,7.12942],[50.93161,7.12882],[50.92772,7.13081],[50.91993,7.13163],[50.91939,7.13537],[50.92003,7.13963],[50.9194,7.13548],[50.91993,7.13163],[50.91935,7.12689],[50.91972,7.11686],[50.92102,7.10964],[50.92023,7.10541],[50.92043,7.1019],[50.91992,7.0992],[50.92005,7.09807],[50.91976,7.09796]]},
-        {"name": "Tour 6 – Königsforst und Wahner Heide", "start": "Stadtbahnhaltestelle Thielenbruch", "distance": "33 km", "duration": "Nicht angegeben", "difficulty": "Anspruchsvoll", "note": "Streckentour von Thielenbruch durch Brücker Hardt und Königsforst bis Porz-Wahn, mit Anstiegen und unbefestigten Abschnitten.", "source": "Stadt Köln – Königsforst und Wahner Heide", "sourceUrl": "https://www.stadt-koeln.de/artikel/05224/index.html", "downloadUrl": "https://www.stadt-koeln.de/mediaasset/content/radtouren-geo/tour06-koenigsforst-wahner-heide-2024.gpx", "downloadNote": "Die GPX-Datei ist als Tour 6 (2024) ausgewiesen. Bitte prüfe aktuelle Hinweise vor deiner Tour.", "image": "assets/Bilder/Wald-licht-web.jpg"},
-        {"name": "Radtour Wahner Heide und Königsforst", "start": "Bahnhof Porz-Wahn", "distance": "41,98 km", "duration": "ca. 2 Std. 50 Min.", "difficulty": "Leicht", "note": "Rundtour um den Flughafen Köln/Bonn entlang des Königsforsts und der Wahner Heide; das Besucherportal Gut Leidenhausen liegt in der Region.", "source": "Rhein-Sieg Tourismus – Radtour Wahner Heide & Königsforst", "sourceUrl": "https://www.meet-bonn-region.de/tour/radtour-wahner-heide-koenigsforst", "downloadUrl": "https://www.meet-bonn-region.de/?ndsajax=destination-data-proxy&template=gpx&limit=1&mkt=de&q=globalid%3At_100301245&elevations=true&times=true&no_cache=1", "downloadNote": "Die GPX-Datei stammt vom Tourenanbieter. Bitte prüfe aktuelle Hinweise vor deiner Tour.", "image": "assets/Bilder/Weg-2-web.jpg"}
+        {
+          "name": "Tour 16 – Mit dem Rad im Königsforst",
+          "start": "Stadtbahn-Endhaltestelle Königsforst, KVB-Linie 9",
+          "distance": "ca. 17 km",
+          "duration": "ca. 1 Std. 15 Min. bis 1 Std. 45 Min.",
+          "difficulty": "Leicht bis mittel",
+          "note": "Die Angabe von ca. 17 km schließt einen 1,2 km langen Abstecher zur Wassertretstelle ein.",
+          "downloadUrl": "https://www.stadt-koeln.de/mediaasset/content/radtouren-geo/tour16-koenigsforst-2017.gpx",
+          "mapGeometry": [
+            [
+              50.91976,
+              7.09796
+            ],
+            [
+              50.92005,
+              7.09807
+            ],
+            [
+              50.91992,
+              7.0992
+            ],
+            [
+              50.92043,
+              7.1019
+            ],
+            [
+              50.92023,
+              7.10541
+            ],
+            [
+              50.92086,
+              7.10878
+            ],
+            [
+              50.92762,
+              7.1089
+            ],
+            [
+              50.93063,
+              7.11039
+            ],
+            [
+              50.93107,
+              7.10367
+            ],
+            [
+              50.93185,
+              7.10405
+            ],
+            [
+              50.93415,
+              7.10166
+            ],
+            [
+              50.93239,
+              7.09836
+            ],
+            [
+              50.93312,
+              7.09847
+            ],
+            [
+              50.93335,
+              7.09795
+            ],
+            [
+              50.93242,
+              7.09645
+            ],
+            [
+              50.93512,
+              7.0947
+            ],
+            [
+              50.93713,
+              7.09438
+            ],
+            [
+              50.93744,
+              7.09371
+            ],
+            [
+              50.94594,
+              7.0904
+            ],
+            [
+              50.94474,
+              7.09876
+            ],
+            [
+              50.93974,
+              7.10081
+            ],
+            [
+              50.93903,
+              7.105
+            ],
+            [
+              50.94054,
+              7.10841
+            ],
+            [
+              50.94156,
+              7.10877
+            ],
+            [
+              50.94212,
+              7.11029
+            ],
+            [
+              50.94338,
+              7.11087
+            ],
+            [
+              50.94118,
+              7.11318
+            ],
+            [
+              50.94338,
+              7.11701
+            ],
+            [
+              50.94272,
+              7.13126
+            ],
+            [
+              50.94444,
+              7.13925
+            ],
+            [
+              50.94434,
+              7.14368
+            ],
+            [
+              50.94366,
+              7.14462
+            ],
+            [
+              50.94142,
+              7.1441
+            ],
+            [
+              50.93857,
+              7.14196
+            ],
+            [
+              50.93531,
+              7.14093
+            ],
+            [
+              50.93388,
+              7.13989
+            ],
+            [
+              50.93344,
+              7.13204
+            ],
+            [
+              50.93377,
+              7.12942
+            ],
+            [
+              50.93161,
+              7.12882
+            ],
+            [
+              50.92772,
+              7.13081
+            ],
+            [
+              50.91993,
+              7.13163
+            ],
+            [
+              50.91939,
+              7.13537
+            ],
+            [
+              50.92003,
+              7.13963
+            ],
+            [
+              50.9194,
+              7.13548
+            ],
+            [
+              50.91993,
+              7.13163
+            ],
+            [
+              50.91935,
+              7.12689
+            ],
+            [
+              50.91972,
+              7.11686
+            ],
+            [
+              50.92102,
+              7.10964
+            ],
+            [
+              50.92023,
+              7.10541
+            ],
+            [
+              50.92043,
+              7.1019
+            ],
+            [
+              50.91992,
+              7.0992
+            ],
+            [
+              50.92005,
+              7.09807
+            ],
+            [
+              50.91976,
+              7.09796
+            ]
+          ]
+        },
+        {
+          "name": "Tour 6 – Königsforst und Wahner Heide",
+          "start": "Stadtbahnhaltestelle Thielenbruch",
+          "distance": "33 km",
+          "duration": "Nicht angegeben",
+          "difficulty": "Anspruchsvoll",
+          "note": "Streckentour von Thielenbruch durch Brücker Hardt und Königsforst bis Porz-Wahn, mit Anstiegen und unbefestigten Abschnitten.",
+          "source": "Stadt Köln – Königsforst und Wahner Heide",
+          "sourceUrl": "https://www.stadt-koeln.de/artikel/05224/index.html",
+          "downloadUrl": "https://www.stadt-koeln.de/mediaasset/content/radtouren-geo/tour06-koenigsforst-wahner-heide-2024.gpx",
+          "downloadNote": "Die GPX-Datei ist als Tour 6 (2024) ausgewiesen. Bitte prüfe aktuelle Hinweise vor deiner Tour.",
+          "image": "assets/Bilder/Wald-licht-web.jpg"
+        },
+        {
+          "name": "Radtour Wahner Heide und Königsforst",
+          "start": "Bahnhof Porz-Wahn",
+          "distance": "41,98 km",
+          "duration": "ca. 2 Std. 50 Min.",
+          "difficulty": "Leicht",
+          "note": "Rundtour um den Flughafen Köln/Bonn entlang des Königsforsts und der Wahner Heide; das Besucherportal Gut Leidenhausen liegt in der Region.",
+          "source": "Rhein-Sieg Tourismus – Radtour Wahner Heide & Königsforst",
+          "sourceUrl": "https://www.meet-bonn-region.de/tour/radtour-wahner-heide-koenigsforst",
+          "downloadUrl": "https://www.meet-bonn-region.de/?ndsajax=destination-data-proxy&template=gpx&limit=1&mkt=de&q=globalid%3At_100301245&elevations=true&times=true&no_cache=1",
+          "downloadNote": "Die GPX-Datei stammt vom Tourenanbieter. Bitte prüfe aktuelle Hinweise vor deiner Tour.",
+          "image": "assets/Bilder/Weg-2-web.jpg"
+        }
       ],
       "source": "Stadt Köln – Mit dem Rad im Königsforst",
       "sourceUrl": "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/ferien-freizeit/mit-dem-rad-im-koenigsforst",
@@ -620,28 +1705,87 @@
     {
       "group": "Reitwege",
       "items": [
-        {"name": "Wegenetz Königsforst und nördliche Wahner Heide", "start": "Einzelne Einstiege und Eignung von Parkplätzen bitte prüfen", "distance": "Zusammenhängendes Wegenetz: ca. 30 km", "duration": "Noch nicht bestätigt", "difficulty": "Noch nicht bestätigt", "note": "Die Länge bezieht sich auf das Wegenetz, nicht auf eine einzelne Rundroute oder ausschließlich den Königsforst."}
+        {
+          "name": "Wegenetz Königsforst und nördliche Wahner Heide",
+          "start": "Einzelne Einstiege und Eignung von Parkplätzen bitte prüfen",
+          "distance": "Zusammenhängendes Wegenetz: ca. 30 km",
+          "duration": "Noch nicht bestätigt",
+          "difficulty": "Noch nicht bestätigt",
+          "note": "Die Länge bezieht sich auf das Wegenetz, nicht auf eine einzelne Rundroute oder ausschließlich den Königsforst."
+        }
       ],
       "source": "Heideportal Burg Wissem; Rheinisch-Bergischer Kreis",
       "sourceUrl": "https://www.heideportal-burgwissem.de/wahner-heide/reitwege/"
     }
   ],
   "animals": [
-    {"name": "Schwarzspecht", "detail": "Großer Specht; legt Höhlen in alten Bäumen an.", "status": "Quelle angegeben; aktuelles Vorkommen zu prüfen"},
-    {"name": "Mittelspecht", "detail": "Wird mit alten Eichen- und Buchenbeständen sowie Totholz in Verbindung gebracht.", "status": "Zu prüfen"},
-    {"name": "Grauspecht", "detail": "Wird mit älteren Wäldern und Totholz in Verbindung gebracht.", "status": "Zu prüfen"},
-    {"name": "Eisvogel", "detail": "Jagt an naturnahen Bächen und Gewässern.", "status": "Zu prüfen"},
-    {"name": "Feuersalamander", "detail": "Lebensraum: feuchte, schattige Wälder und Quellbäche.", "status": "Zu prüfen"},
-    {"name": "Kammmolch", "detail": "Wird mit Stillgewässern und Teichen in Verbindung gebracht.", "status": "Zu prüfen"},
-    {"name": "Wildschwein", "detail": "Freilebende Tiere nicht mit Tieren in Wildgehegen verwechseln; Begegnungshinweise sind noch nicht verifiziert.", "status": "Hinweise noch nicht bestätigt"}
+    {
+      "name": "Schwarzspecht",
+      "detail": "Großer Specht; legt Höhlen in alten Bäumen an.",
+      "status": "Quelle angegeben; aktuelles Vorkommen zu prüfen"
+    },
+    {
+      "name": "Mittelspecht",
+      "detail": "Wird mit alten Eichen- und Buchenbeständen sowie Totholz in Verbindung gebracht.",
+      "status": "Zu prüfen"
+    },
+    {
+      "name": "Grauspecht",
+      "detail": "Wird mit älteren Wäldern und Totholz in Verbindung gebracht.",
+      "status": "Zu prüfen"
+    },
+    {
+      "name": "Eisvogel",
+      "detail": "Jagt an naturnahen Bächen und Gewässern.",
+      "status": "Zu prüfen"
+    },
+    {
+      "name": "Feuersalamander",
+      "detail": "Lebensraum: feuchte, schattige Wälder und Quellbäche.",
+      "status": "Zu prüfen"
+    },
+    {
+      "name": "Kammmolch",
+      "detail": "Wird mit Stillgewässern und Teichen in Verbindung gebracht.",
+      "status": "Zu prüfen"
+    },
+    {
+      "name": "Wildschwein",
+      "detail": "Freilebende Tiere nicht mit Tieren in Wildgehegen verwechseln; Begegnungshinweise sind noch nicht verifiziert.",
+      "status": "Hinweise noch nicht bestätigt"
+    }
   ],
   "plants": [
-    {"name": "Hainsimsen-Buchenwald", "detail": "Ein charakteristischer Waldtyp.", "status": "Quelle angegeben"},
-    {"name": "Stieleiche", "detail": "Eichenbestände werden als Teil der Waldlandschaft beschrieben.", "status": "Quelle angegeben"},
-    {"name": "Sumpf-Dotterblume", "detail": "Gelbe Blüten in feuchten Lebensräumen, besonders im Frühjahr.", "status": "Vorkommen zu prüfen"},
-    {"name": "Schmalblättriges Wollgras", "detail": "Wird für feuchte Lebensräume beschrieben; die weißen Fruchtstände sind saisonal.", "status": "Saisonal; Vorkommen zu prüfen"},
-    {"name": "Südlicher Wasserschlauch", "detail": "Wasserpflanze, die kleine Wasserorganismen fängt.", "status": "Vorkommen zu prüfen"},
-    {"name": "Glockenheide", "detail": "Wird als saisonaler Hinweis auf ehemalige Heideflächen genannt.", "status": "Saisonal; zu prüfen"}
+    {
+      "name": "Hainsimsen-Buchenwald",
+      "detail": "Ein charakteristischer Waldtyp.",
+      "status": "Quelle angegeben"
+    },
+    {
+      "name": "Stieleiche",
+      "detail": "Eichenbestände werden als Teil der Waldlandschaft beschrieben.",
+      "status": "Quelle angegeben"
+    },
+    {
+      "name": "Sumpf-Dotterblume",
+      "detail": "Gelbe Blüten in feuchten Lebensräumen, besonders im Frühjahr.",
+      "status": "Vorkommen zu prüfen"
+    },
+    {
+      "name": "Schmalblättriges Wollgras",
+      "detail": "Wird für feuchte Lebensräume beschrieben; die weißen Fruchtstände sind saisonal.",
+      "status": "Saisonal; Vorkommen zu prüfen"
+    },
+    {
+      "name": "Südlicher Wasserschlauch",
+      "detail": "Wasserpflanze, die kleine Wasserorganismen fängt.",
+      "status": "Vorkommen zu prüfen"
+    },
+    {
+      "name": "Glockenheide",
+      "detail": "Wird als saisonaler Hinweis auf ehemalige Heideflächen genannt.",
+      "status": "Saisonal; zu prüfen"
+    }
   ],
   "destinations": [
     {
@@ -650,7 +1794,10 @@
       "text": "Mit 118,04 m der höchste geografische Punkt Kölns. Die sanfte Erhebung liegt im Wald und ist durch einen Findling und ein Holzkreuz mit Gipfelbuch markiert; ein weiter Aussichtspunkt ist nicht zu erwarten.",
       "details": "Der Name setzt sich aus Teilen der Nachnamen Troost, Dedden und Löhmer zusammen. Die drei gehörten zu einer Gruppe, die die damals wenig bekannte Erhebung 1999 erwandert hat. Der Punkt am Wolfsweg liegt an der Grenze zu Bergisch Gladbach; östlich davon steigt das Gelände außerhalb Kölns weiter an.",
       "category": "Gipfel",
-      "coordinates": [50.9386697, 7.1418833],
+      "coordinates": [
+        50.9386697,
+        7.1418833
+      ],
       "coordinateSource": "OpenStreetMap node 312533297",
       "status": "Quelle angegeben",
       "source": "Stadt Köln – Informationen zum Königsforst",
@@ -662,7 +1809,6 @@
       "text": "Das Wildgehege in der Brücker Hardt lässt sich mit einem Spaziergang durch den Wald verbinden. Aktuelle Besucherinformationen findest du bei den zuständigen Stellen.",
       "details": "Das Gehege wurde 1967 eröffnet und lässt sich mit einem Spaziergang durch die Brücker Hardt verbinden. In der Umgebung verläuft auch ein Baumlehrpfad. Welche Tiere aktuell zu sehen sind und welche Regeln für die Fütterung gelten, erfährst du über die Hinweise vor Ort.",
       "category": "Weitere Orte",
-      "status": "Zu prüfen",
       "source": "Wahner Heide & Königsforst",
       "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
     },
@@ -675,7 +1821,6 @@
       "text": "Kleiner Waldweiher im nördlichen Königsforst, nahe Bergisch Gladbach-Refrath. Aktuelle Bedingungen sind noch zu prüfen.",
       "details": "Der zweiteilige Weiher entstand durch den aufgestauten Wahlbach. Der obere Teil ist laut Projektdokumentation nicht über Wege zugänglich und dient als Rückzugsraum für Pflanzen und Tiere. Bitte bleibe auf den erlaubten Wegen und respektiere geschützte Bereiche.",
       "category": "Gewässer",
-      "status": "Zu prüfen",
       "source": "Lokale Routenbeschreibungen; Komoot-Referenzen",
       "sourceUrl": ""
     },
@@ -686,7 +1831,6 @@
       "details": "Für die Wassertretstelle wird der Giesbach in einem Becken gestaut. Die Stadt Köln beschreibt sie als Abstecher von ihrer Radtour durch den Königsforst. Ob das Becken aktuell nutzbar ist, solltest du vor Ort prüfen.",
       "category": "Gewässer",
       "featuredId": "wassertretstelle-giesbach",
-      "status": "Zu prüfen",
       "source": "Stadt Köln – Mit dem Rad im Königsforst",
       "sourceUrl": "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/ferien-freizeit/mit-dem-rad-im-koenigsforst"
     },
@@ -697,7 +1841,6 @@
       "details": "Das historische Forsthaus liegt am Nordostrand des Königsforsts bei Bergisch Gladbach-Moitzfeld. Es ist eines der Besucherportale für den Naturraum Königsforst und Wahner Heide und verbindet Waldinformation mit einem möglichen Startpunkt für Touren.",
       "category": "Weitere Orte",
       "featuredId": "forsthaus-steinhaus",
-      "status": "Zu prüfen",
       "source": "Wahner Heide & Königsforst",
       "sourceUrl": "https://www.wahnerheide-koenigsforst.de/"
     },
@@ -710,7 +1853,6 @@
       "text": "Historischer Hof am südlichen Rand des Königsforsts, nicht zwingend innerhalb des Waldes. Aktuelle Angebote und Einrichtungen bitte beim Betreiber prüfen.",
       "details": "Gut Leidenhausen ist eines der Besucherportale für den Naturraum Königsforst und Wahner Heide. Der Hof wird auch als Ort für Umweltbildungsangebote genannt. Für Veranstaltungen und einen Besuch lohnt sich ein Blick auf das aktuelle Programm des Betreibers.",
       "category": "Weitere Orte",
-      "status": "Zu prüfen",
       "source": "Gut Leidenhausen",
       "sourceUrl": "https://www.gut-leidenhausen.de/"
     },
@@ -720,7 +1862,6 @@
       "text": "Am Selbach liegt eine flache Bach- und Uferstelle mit Sand, Kieseln und Totholz. Sie eignet sich als Etappenziel für Familien; der Wasserstand kann variieren.",
       "details": "Die Stelle wird in der Projektdokumentation als naturnaher Zwischenstopp im westlichen Königsforst beschrieben. Sie bietet keinen festen Spielplatz mit Geräten. Bitte achte auf den Schutz des Bachufers und nimm deinen Müll wieder mit.",
       "category": "Gewässer",
-      "status": "Zu prüfen",
       "source": "Königsforst-Dokumentation"
     },
     {
@@ -729,7 +1870,10 @@
       "text": "Der Weiher liegt im westlichen Königsforst nahe Rath/Heumar. Ein kleiner Rundweg, Bänke und eine überdachte Schutzhütte liegen am Ufer.",
       "details": "Der Rather Weiher lässt sich gut in einen Spaziergang durch den Wald einbinden. Der markierte Rundwanderweg A2 ab der Forsbacher Straße führt laut Kölner Eifelverein am Weiher vorbei. Wie bei allen Touren können sich Wege und Bedingungen ändern.",
       "category": "Gewässer",
-      "coordinates": [50.9284318, 7.1178208],
+      "coordinates": [
+        50.9284318,
+        7.1178208
+      ],
       "coordinateSource": "OpenStreetMap relation 131289",
       "status": "Quelle angegeben",
       "source": "OpenStreetMap",
@@ -744,7 +1888,10 @@
       "text": "Mit 212 m die höchste Erhebung im Naturschutzgebiet Königsforst. Der Tütberg liegt nahe Bockenberg und Untereschbach.",
       "details": "Am Nordhang verläuft die historische Brüderstraße; dort führt auch ein Jakobsweg entlang. Quellen am nordwestlichen Hang vereinigen sich später zum Flehbach. Der Tütberg ist höher als der Monte Troodelöh, liegt aber nicht auf Kölner Stadtgebiet.",
       "category": "Gipfel",
-      "coordinates": [50.9438145, 7.1898513],
+      "coordinates": [
+        50.9438145,
+        7.1898513
+      ],
       "coordinateSource": "OpenStreetMap node 385458355",
       "status": "Quelle angegeben",
       "source": "FACTS.md – Tütberg; OpenStreetMap",
@@ -759,7 +1906,10 @@
       "text": "Historischer Gedenkbaum und Naturdenkmal nahe dem Brück-Forsbacher Weg. Die Quellen zur Pflanzungsgeschichte enthalten unterschiedliche Angaben.",
       "details": "Die Kaisereiche liegt im Bereich eines Wegekreuzes, das in der Dokumentation „Auf den sieben Wegen“ genannt wird. Sie erinnert an die Kaiserverehrung vergangener Zeiten. Zur ursprünglichen Pflanzung und zum heutigen Baum gibt es widersprüchliche Angaben; ein genaues Pflanzjahr wird deshalb hier nicht genannt.",
       "category": "Denkmäler",
-      "coordinates": [50.93325, 7.15211],
+      "coordinates": [
+        50.93325,
+        7.15211
+      ],
       "coordinateSource": "FACTS.md – Kaisereiche",
       "status": "Historie teilweise zu prüfen",
       "source": "FACTS.md – Kaisereiche"
@@ -773,7 +1923,10 @@
       "text": "Der kleine Gedenkstein trägt die Initialen H.O.A. und die Daten 13.1.1937–13.6.1964. Er liegt nahe eines Waldwegs und ist laut Dokumentation nicht ausgeschildert.",
       "details": "Die Initialen stehen laut Projektdokumentation für Hubertus Orla Arntzen. Der schlichte Stein erinnert an eine Person und wirkt anders als ein großes, weithin sichtbares Denkmal. Bitte bleibe bei der Suche auf den erlaubten Wegen.",
       "category": "Denkmäler",
-      "coordinates": [50.93722, 7.16491],
+      "coordinates": [
+        50.93722,
+        7.16491
+      ],
       "coordinateSource": "FACTS.md – Entdeckerroute",
       "status": "Quelle angegeben",
       "source": "FACTS.md – Gedenkstein Hubertus Orla Arntzen"

@@ -501,7 +501,7 @@ h3 { font-size: var(--font-feature); }
   margin: 0 0 12px;
   font-size: var(--font-title);
   font-weight: 800;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.03em;
   line-height: 0.98;
   color: var(--ink);
 }
