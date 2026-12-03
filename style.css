@@ -269,18 +269,23 @@ h3 { font-size: var(--font-feature); }
 
 .hero-title {
   position: absolute;
+  bottom: clamp(50px, 12vw, 140px);
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 10;
-  top: clamp(16px, 3vw, 32px);
-  right: clamp(16px, 3vw, 32px);
+  
+  
   margin: 0;
-  max-width: 90%;
-  font-size: clamp(32px, 6vw, 56px);
+  max-width: 100%;
+  font-size: var(--font-body);
+  letter-spacing: 0.13em;
   font-family: "duos-round-pro", sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.4;
   color: #ffffff;
   
-  text-align: right;
+  text-align: center;
 }
 
 .hero-edge {
@@ -484,6 +489,31 @@ h3 { font-size: var(--font-feature); }
   font-size: var(--font-body);
   line-height: 1.4;
   font-weight: 400;
+}
+
+.tagline-block {
+  margin: clamp(32px, 4vw, 56px) auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.tagline-main {
+  margin: 0 0 12px;
+  font-size: var(--font-title);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+.tagline-sub {
+  margin: 0;
+  font-size: var(--font-body);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.4;
 }
 
 .home-introduction {
@@ -1463,28 +1493,29 @@ h3 { font-size: var(--font-feature); }
 
   .notice-panel {
     top: 64px;
-    right: 16px;
+    right: 12px;
     bottom: auto;
-    left: 16px;
+    left: 12px;
     width: auto;
-    min-height: 60px;
+    min-height: 44px;
     max-height: calc(100% - 64px);
-    padding: 16px;
-    border-radius: 24px;
+    padding: 8px;
+    border-radius: 20px;
   }
 
-  .notice-panel.is-collapsed { transform: translateX(calc(-100% + 70px)); }
+  .notice-panel.is-collapsed { transform: translateX(calc(-100% + 60px)); }
 
-  .notice-toggle { right: 14px; bottom: 14px; }
+  .notice-toggle { right: 10px; bottom: 10px; width: 32px; height: 32px; font-size: 12px; }
 
   .notice-list li {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 6px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 4px;
+    font-size: 12px;
   }
 
   .notice-content { padding-bottom: 46px; }
-  .notice-mark { width: 36px; height: 36px; }
+  .notice-mark { width: 32px; height: 32px; }
 
   .quick-facts {
     width: calc(100% - 32px);
@@ -2869,4 +2900,52 @@ h3 { font-size: var(--font-feature); }
   .nature-card, .info-panel { border-radius: 24px; }
   .nature-card > div, .info-panel { padding: 20px; }
   .legal-section { padding-top: 48px; }
+}
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-shadow: 0 4px 12px rgba(126, 140, 23, 0.3);
+  touch-action: manipulation;
+}
+
+.scroll-to-top:not([hidden]) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-to-top:hover {
+  background: var(--forest);
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+.scroll-to-top:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 650px) {
+  .scroll-to-top {
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
 }

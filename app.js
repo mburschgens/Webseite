@@ -174,6 +174,30 @@ function initializeNoticePanel() {
 	}
 }
 
+function initializeScrollToTop() {
+	const button = document.querySelector("[data-scroll-to-top]");
+	if (!button) return;
+
+	const toggleVisibility = () => {
+		const isVisible = window.scrollY > 300;
+		if (isVisible) {
+			button.removeAttribute("hidden");
+		} else {
+			button.setAttribute("hidden", "");
+		}
+	};
+
+	button.addEventListener("click", () => {
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	});
+
+	window.addEventListener("scroll", toggleVisibility, { passive: true });
+	toggleVisibility();
+}
+
 function initializeMobileMenu() {
 	const header = document.querySelector(".site-header");
 	const toggle = header?.querySelector("[data-mobile-menu-toggle]");
@@ -1736,3 +1760,4 @@ initializeImageCarousel();
 initializeCarousels();
 loadFeatured();
 initializeRouteDirectory();
+initializeScrollToTop();
